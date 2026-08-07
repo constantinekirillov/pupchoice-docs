@@ -102,16 +102,30 @@ function laurelSvg(size = 150, ring = COLOR.yellow, compact = false) {
 }
 
 /**
- * Prefer the real logo if the team drops one at assets/logo.svg; otherwise use the
- * rebuilt laurel. Below ~170px the wordmark is illegible, so a compact lockup is used.
+ * The real logo, or nothing.
+ *
+ * Drop the production artwork at assets/logo.svg (or .png) and it is used everywhere.
+ * If it is absent we render NOTHING — a stand-in mark is worse than no mark, because
+ * it looks settled and ships a logo that isn't the brand's. `laurelSvg` above is kept
+ * only for layout tests; it is deliberately not wired in here.
  */
 function logoMark(size = 150) {
-  const custom = path.join(__dirname, '..', 'assets', 'logo.svg');
-  if (fs.existsSync(custom)) {
-    const raw = fs.readFileSync(custom).toString('base64');
-    return `<img src="data:image/svg+xml;base64,${raw}" style="width:${size}px;height:${size}px;object-fit:contain"/>`;
+  const dir = path.join(__dirname, '..', 'assets');
+  for (const [file, mime] of [['logo.svg', 'image/svg+xml'], ['logo.png', 'image/png']]) {
+    const p = path.join(dir, file);
+    if (fs.existsSync(p)) {
+      const raw = fs.readFileSync(p).toString('base64');
+      return `<img src="data:${mime};base64,${raw}" ` +
+             `style="width:${size}px;height:${size}px;object-fit:contain"/>`;
+    }
   }
-  return laurelSvg(size, COLOR.yellow, size < 170);
+  return '';
+}
+
+/** True when real logo artwork is present, so layouts can close up the gap. */
+function hasLogo() {
+  const dir = path.join(__dirname, '..', 'assets');
+  return ['logo.svg', 'logo.png'].some(f => fs.existsSync(path.join(dir, f)));
 }
 
 /** Base page chrome shared by every card: field colour, vignette, paw texture. */
@@ -133,5 +147,5 @@ function baseCss(W, H) {
 
 module.exports = {
   COLOR, FONT_FILES, fontFaceCss, pawPath, pawFieldCss,
-  laurelSvg, logoMark, baseCss,
+  laurelSvg, logoMark, hasLogo, baseCss,
 };

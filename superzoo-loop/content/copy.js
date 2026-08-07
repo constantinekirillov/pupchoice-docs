@@ -9,9 +9,21 @@
 
 const SLOGAN = { top: 'If you don’t tell them,', bottom: 'they’ll think it’s a', accent: 'treat.' };
 
+/**
+ * No booth number and no "come say hello" anywhere in here.
+ * This screen plays AT booth #3706 — the viewer is already standing in front of it.
+ * Screen time goes to what they can't get by looking around: the range, the proof,
+ * and what to ask a rep for.
+ */
 const SHOW = {
-  booth: 'SuperZoo 2026  •  Booth #3706',
   url: 'pupchoice.com',
+};
+
+/** Closing card — the one thing worth doing next while they are still standing there. */
+const CLOSER = {
+  eyebrow: 'Ask us about',
+  lines: ['Case packs, MOQ', '& first-order terms.'],
+  sub: '8 SKUs shipping now · 140-count jars · 90-day guarantee',
 };
 
 /**
@@ -136,7 +148,7 @@ const BEATS = [
   {
     id: 'stats',
     kind: 'stats',
-    eyebrow: 'Why buyers stop at 3706',
+    eyebrow: 'Why buyers pick it up',
     items: [
       { big: '4.6', small: 'RATING', sub: '1,800+ reviews' },
       { big: '140', small: 'DAYS', sub: 'in every chew jar' },
@@ -178,4 +190,4 @@ const BEATS = [
   },
 ];
 
-module.exports = { SLOGAN, SHOW, PRODUCTS, BEATS };
+module.exports = { SLOGAN, SHOW, CLOSER, PRODUCTS, BEATS };

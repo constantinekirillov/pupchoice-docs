@@ -6,7 +6,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { COLOR, baseCss, logoMark, pawPath } = require('./brand');
+const { COLOR, baseCss, logoMark, hasLogo, pawPath } = require('./brand');
 
 const MEDIA = path.join(__dirname, '..', 'media');
 
@@ -93,14 +93,12 @@ function sloganCard(W, H, { SLOGAN, SHOW }) {
   const css = `
   .wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 ${W * 0.09}px;text-align:center}
   .mark{margin-bottom:${H * 0.045}px}
-  .eb{font-size:${W * 0.030}px;margin-bottom:${H * 0.035}px}
   h1{font-weight:800;font-size:${W * 0.108}px;line-height:1.06;letter-spacing:-0.015em}
   .url{position:absolute;bottom:${H * 0.055}px;width:100%;text-align:center;
        font-size:${W * 0.030}px;font-weight:600;color:${COLOR.yellow};letter-spacing:.16em}`;
   return shell(W, H, css, `
     <div class="wrap">
-      <div class="mark">${logoMark(W * 0.20)}</div>
-      <div class="eyebrow eb">${SHOW.booth}</div>
+      ${hasLogo() ? `<div class="mark">${logoMark(W * 0.20)}</div>` : ''}
       <h1>${SLOGAN.top}<br>${SLOGAN.bottom} <span class="amber">${SLOGAN.accent}</span></h1>
     </div>
     <div class="url">${SHOW.url}</div>`);
@@ -138,7 +136,7 @@ function productCard(W, H, p) {
     : `<div class="ph">JAR RENDER<br>media/products/${p.id}.png</div>`;
 
   return shell(W, H, css, `
-    <div class="top">${logoMark(W * 0.085)}<div class="eyebrow eb">The range</div></div>
+    <div class="top">${hasLogo() ? logoMark(W * 0.085) : ''}<div class="eyebrow eb">The range</div></div>
     ${p.badge ? `<div class="badge"><b>${p.badge.label}</b><span>${p.badge.source}</span></div>` : ''}
     <div class="spot">${spotlightSvg(sw, sh)}<div class="jar">${jarBlock}</div></div>
     <div class="meta">
@@ -168,7 +166,7 @@ function statsCard(W, H, beat) {
         <div class="cell"><div class="big">${i.big}</div>
         <div class="small">${i.small}</div><div class="sub">${i.sub}</div></div>`).join('')}</div>
     </div>
-    <div class="mark">${logoMark(W * 0.105)}</div>`);
+    ${hasLogo() ? `<div class="mark">${logoMark(W * 0.105)}</div>` : ''}`);
 }
 
 /** Big statement card — a single idea, brochure headline treatment. */
@@ -190,29 +188,36 @@ function statementCard(W, H, beat) {
       <div class="rule"></div>
       <div class="sub">${beat.sub}</div>
     </div>
-    <div class="mark">${logoMark(W * 0.105)}</div>`);
+    ${hasLogo() ? `<div class="mark">${logoMark(W * 0.105)}</div>` : ''}`);
 }
 
-/** Closing card — where to find them on the floor. */
-function boothCard(W, H, { SHOW, SLOGAN }) {
+/**
+ * Closing card.
+ *
+ * Deliberately NOT a booth number or a "come say hello" — this screen plays at the
+ * booth, so the viewer is already standing in front of it. The last card instead
+ * names the thing a buyer would actually walk away and act on.
+ */
+function closerCard(W, H, { SHOW, CLOSER }) {
   const css = `
-  .wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 ${W * 0.08}px}
+  .wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 ${W * 0.085}px}
   .mark{margin-bottom:${H * 0.04}px}
-  .eb{font-size:${W * 0.030}px;margin-bottom:${H * 0.028}px}
-  .booth{font-size:${W * 0.175}px;font-weight:800;color:${COLOR.yellow};line-height:1;letter-spacing:-0.02em}
-  .show{margin-top:${H * 0.018}px;font-size:${W * 0.044}px;font-weight:700;letter-spacing:.10em}
-  .rule{width:${W * 0.20}px;height:${H * 0.006}px;background:${COLOR.border};border-radius:99px;margin:${H * 0.042}px 0}
-  .slog{font-size:${W * 0.038}px;font-weight:500;color:${COLOR.muted};line-height:1.4;max-width:${W * 0.76}px}
+  .eb{font-size:${W * 0.030}px;margin-bottom:${H * 0.032}px}
+  h2{font-weight:800;font-size:${W * 0.092}px;line-height:1.10;letter-spacing:-0.012em}
+  h2 .last{color:${COLOR.yellow}}
+  .rule{width:${W * 0.16}px;height:${H * 0.006}px;background:${COLOR.yellow};border-radius:99px;margin:${H * 0.040}px 0}
+  .sub{font-size:${W * 0.031}px;font-weight:500;color:${COLOR.muted};letter-spacing:.04em;line-height:1.5;max-width:${W * 0.78}px}
   .url{position:absolute;bottom:${H * 0.055}px;width:100%;text-align:center;font-size:${W * 0.034}px;
        font-weight:700;color:${COLOR.yellow};letter-spacing:.16em}`;
+  const lines = CLOSER.lines.map((l, i) =>
+    i === CLOSER.lines.length - 1 ? `<span class="last">${l}</span>` : l).join('<br>');
   return shell(W, H, css, `
     <div class="wrap">
-      <div class="mark">${logoMark(W * 0.19)}</div>
-      <div class="eyebrow eb">Come say hello</div>
-      <div class="booth">#3706</div>
-      <div class="show">SUPERZOO 2026</div>
+      ${hasLogo() ? `<div class="mark">${logoMark(W * 0.17)}</div>` : ''}
+      <div class="eyebrow eb">${CLOSER.eyebrow}</div>
+      <h2>${lines}</h2>
       <div class="rule"></div>
-      <div class="slog">${SLOGAN.top} ${SLOGAN.bottom} ${SLOGAN.accent}</div>
+      <div class="sub">${CLOSER.sub}</div>
     </div>
     <div class="url">${SHOW.url}</div>`);
 }
@@ -268,6 +273,6 @@ function slateCard(W, H, { slot, product, overlay, seconds }) {
 }
 
 module.exports = {
-  sloganCard, productCard, statsCard, statementCard, boothCard,
+  sloganCard, productCard, statsCard, statementCard, closerCard,
   overlayCard, slateCard, spotlightSvg, icon,
 };

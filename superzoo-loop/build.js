@@ -295,7 +295,7 @@ async function main() {
 
   for (const s of scenes) {
     if (s.type === 'slogan') s.png = await R.shot(cards.sloganCard(W, H, copy), 'slogan');
-    else if (s.type === 'booth') s.png = await R.shot(cards.boothCard(W, H, copy), 'booth');
+    else if (s.type === 'booth') s.png = await R.shot(cards.closerCard(W, H, copy), 'closer');
     else if (s.type === 'product') s.png = await R.shot(cards.productCard(W, H, s.product), `sku-${s.product.id}`);
     else if (s.type === 'beat') {
       const html = s.beat.kind === 'stats'
@@ -419,7 +419,7 @@ async function main() {
   console.log(`    ${mins}m ${String(secs).padStart(2, '0')}s · ${W}x${H} · ${sizeMb} MB · seamless loop\n`);
 
   fs.writeFileSync(path.join(OUT, `${args.name}-runsheet.json`), JSON.stringify({
-    builtFor: 'SuperZoo 2026 — booth #3706',
+    builtFor: 'SuperZoo 2026 booth screen',
     master: path.basename(finalMaster),
     resolution: `${W}x${H}`, fps: FPS, durationSeconds: info.dur,
     transition: { name: 'gold swoosh wipe', frames: trans.FRAMES, seconds: TRANS_DUR },
