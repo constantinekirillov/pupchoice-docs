@@ -1,0 +1,8 @@
+node_modules/
+.work/
+out/
+# Footage and product renders are large binaries — keep them out of the docs repo.
+media/ugc/**
+media/products/**
+!media/**/.gitkeep
+!media/**/README.md
