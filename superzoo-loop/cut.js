@@ -40,7 +40,14 @@ async function main() {
   const byId = {};
   for (const list of Object.values(shots)) for (const s of list) byId[s.id] = s;
 
-  fs.rmSync(UGC, { recursive: true, force: true });
+  // Clear previous cuts, but leave the checked-in docs in place.
+  if (fs.existsSync(UGC)) {
+    for (const e of fs.readdirSync(UGC, { withFileTypes: true })) {
+      if (e.isDirectory() || e.name === 'manifest.json') {
+        fs.rmSync(path.join(UGC, e.name), { recursive: true, force: true });
+      }
+    }
+  }
   const manifest = [];
   let n = 0;
 
