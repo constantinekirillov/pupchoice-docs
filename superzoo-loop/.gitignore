@@ -6,3 +6,4 @@ media/ugc/**
 media/products/**
 !media/**/.gitkeep
 !media/**/README.md
+media/source/

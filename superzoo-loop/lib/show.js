@@ -33,6 +33,20 @@ function scanFootage(mediaDir) {
   const pool = [];
   if (!fs.existsSync(root)) return { byProduct, pool, total: 0 };
 
+  // Preferred path: cut.js wrote a manifest, so we know each shot's true length and
+  // whether it is a caption-free plate that can take the brand overlay.
+  const manifestPath = path.join(root, 'manifest.json');
+  if (fs.existsSync(manifestPath)) {
+    const rows = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    for (const r of rows) {
+      const abs = path.isAbsolute(r.file) ? r.file : path.join(mediaDir, '..', r.file);
+      if (!fs.existsSync(abs)) continue;
+      (byProduct[r.product] ??= []).push({ file: abs, dur: r.dur, clean: !!r.clean, id: r.id });
+    }
+    const total = Object.values(byProduct).reduce((n, a) => n + a.length, 0);
+    return { byProduct, pool, total, fromManifest: true };
+  }
+
   for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
     const full = path.join(root, entry.name);
     if (entry.isDirectory()) {
@@ -103,23 +117,34 @@ function buildShow({ targetSeconds, mediaDir, clipsPerProduct = 3, cardsOnly = f
       scenes.push({ type: 'product', product: p, dur: DUR.product });
 
       const own = footage.byProduct[p.id] || [];
-      for (let i = 0; i < clipsPerProduct; i++) {
+      // A SKU with no footage still gets its card — it just does not get padded out
+      // with placeholder slates, which would only advertise the gap on the booth screen.
+      const slots = (own.length === 0 && footage.pool.length === 0 && footage.fromManifest)
+        ? 0 : clipsPerProduct;
+      for (let i = 0; i < slots; i++) {
         // Overlay line rotates with the pass so a re-used clip reads differently.
         const overlay = p.overlays[(i + pass) % p.overlays.length];
-        let file = null;
+        let pick = null;
         if (own.length) {
           const idx = (cursor[p.id] = (cursor[p.id] ?? 0));
-          file = own[idx % own.length];
+          pick = own[idx % own.length];
           if (idx >= own.length) reusedClips++;
           cursor[p.id] = idx + 1;
         } else if (footage.pool.length) {
-          file = footage.pool[poolCursor % footage.pool.length];
+          pick = footage.pool[poolCursor % footage.pool.length];
           if (poolCursor >= footage.pool.length) reusedClips++;
           poolCursor++;
         }
 
+        // Shots carry their own length when they came from cut.js; a bare file
+        // dropped in by hand falls back to the standard slot.
+        const file = typeof pick === 'string' ? pick : pick?.file;
+        const clipDur = (pick && pick.dur) ? pick.dur : DUR.clip;
+        const isClean = !!(pick && pick.clean);
+
         scenes.push(file
-          ? { type: 'clip', file, overlay, kicker: p.flavor, product: p, dur: DUR.clip }
+          ? { type: 'clip', file, overlay, kicker: p.flavor, product: p,
+              dur: clipDur, clean: isClean }
           : {
               type: 'slate', dur: DUR.clip, overlay, product: p,
               slot: `${p.id}\nclip ${i + 1}`,

@@ -1,0 +1,69 @@
+{
+  "note": "Source UGC in Google Drive. 'product' maps to content/copy.js ids. Excludes the 'Coat Glow-Up Challenge' folder (real customer submissions, PII in descriptions, separate consent question).",
+  "folders": {
+    "aiUgc": "1K5sOx5cniz_tTKh7deMZ3E3qWf9oaM0Y",
+    "omegaScenes": "1XSz5jB1Y043Vz8lLPoVk2kt2UokrZKL6",
+    "finishedAds": "10aj7GjUGOBDMPjvaWxzm9SpgXzpdY9SP"
+  },
+  "clips": [
+    { "id": "1grMHnDAAC-zbvuqYXzctHt1GfjMI99Kf", "product": "hip-joint",         "name": "hip_joint_01_stairs-again_sarah" },
+    { "id": "1W1EPmWEraIIA908Yi8TAjNwThEYjUKAD", "product": "hip-joint",         "name": "hip_joint_02_no-more-crying_brittney" },
+    { "id": "1jUeMa_pX7ZOkXbr7o82Qq6IcL_v0h2QL", "product": "hip-joint",         "name": "hip_joint_02_no-more-crying_brittney_b" },
+    { "id": "1kY_C_1whIk5KRfUlTEB0pWMRWK7RVYbl", "product": "hip-joint",         "name": "hip_joint_living_same_dog_vo" },
+    { "id": "1yNpww9BkdDH3YKKMuIwq-vHrF9jllwbX", "product": "hip-joint",         "name": "hip_joint_same_real_dog_product" },
+    { "id": "1hwFO820LRjvPISGB1eb6o72Y0-PB8zaK", "product": "hip-joint",         "name": "hip_joint_bedtime_test_brittney" },
+
+    { "id": "1knfYnaNvUDrbdiz_T_FHbFM00ZFCH1pv", "product": "skin-coat",         "name": "omega_01_itchy-skin-relief_brittney" },
+    { "id": "1mWCgMIbHmJSbWfB9V28tcIX-9ae-EcVO", "product": "skin-coat",         "name": "omega_01_itchy-skin-relief_sarah" },
+    { "id": "1ZMKaIvtB52qiqbuvy1srmGTurf2D02uh", "product": "skin-coat",         "name": "omega_04_nutritionist_mark" },
+    { "id": "1oiOA06lv2f4zNbMt2uMGVmyv0xp2OgjR", "product": "skin-coat",         "name": "omega_99_testimony_sarah" },
+    { "id": "1CecwRJztyIo2myrKUR8KpvDtb31flVg9", "product": "skin-coat",         "name": "omega_99_testimony_brittney" },
+    { "id": "19Hk81Vh6RdA8otvJnz_9qWmU3j0p5VEo", "product": "skin-coat",         "name": "omega_99_testimony_sarah_b" },
+    { "id": "1yKRlCAoDxcn8FMvl4upDPqsSIHLlPzex", "product": "skin-coat",         "name": "omega_testimony_samehero_brittney" },
+    { "id": "11W504D6RKtZcQ69z07hsD30WrrLzGvcX", "product": "skin-coat",         "name": "omega_redo_same_scene1_dog" },
+    { "id": "1jD6zSrIbrvZu0Hl2I1x9ge4PsXeuqRJu", "product": "skin-coat",         "name": "omega_newsetup_review" },
+    { "id": "1yhp6zbbzAOodr654gbBUA4Mrf_TrOJIM", "product": "skin-coat",         "name": "omega_realasset_v2" },
+    { "id": "1jyFdhMucWDK-TvpE9gfBARab1a_1Imt4", "product": "skin-coat",         "name": "omega_scene03_ear_scratch" },
+    { "id": "1SrVk-rp4-PwYXbXinTpmuOA96ZAGchnU", "product": "skin-coat",         "name": "omega_scene02_paw_lick" },
+    { "id": "1Ugn-QSCMPkxSkYdvP8vBAuDg-uqDBGeg", "product": "skin-coat",         "name": "omega_scene04_happy_treat_wag" },
+    { "id": "1AnvkteVrcE9YFF-GlHT-Q22IpKCVqnOK", "product": "skin-coat",         "name": "omega_scene05_eats_treat_wags" },
+    { "id": "1vhfflVSQ-7s1talBG-y54u_0d7sp_B9w", "product": "skin-coat",         "name": "omega_scene06_door_close" },
+    { "id": "1aWmBOckF0UGaMO2r8SjRdJ79mVOD5yw_", "product": "skin-coat",         "name": "omega_approved_motion_clip" },
+
+    { "id": "134YtJGOEmEGu4gXV8PT7n4BxSD9pjhBY", "product": "multivitamin-beef", "name": "multivitamin_01_simplify-shelf_brittney" },
+    { "id": "16qmhUUjl9NpvTiGyNiv0Z-n3wwMpAunC", "product": "multivitamin-beef", "name": "multivitamin_01_simplify-shelf_brittney_b" },
+    { "id": "1rpc_9G1sPCBTFxqLFfqAmESjrzJuBi5r", "product": "multivitamin-bacon","name": "multivitamin_01_simplify-shelf_mark" },
+    { "id": "1LXH4pUBJ-Y42ixWdlSyHERViZxATU_Pr", "product": "multivitamin-beef", "name": "multivitamin_02_old-boy-bounce-back_sarah" },
+    { "id": "1aFvQ3vz7_qt9kkpg65VejHMrEQchAVa9", "product": "multivitamin-bacon","name": "multivitamin_02_old-boy-bounce-back_sarah_b" },
+    { "id": "1GVX2e5fgLaulX4Udkw_vEhLtrNss3MY-", "product": "multivitamin-bacon","name": "multivitamin_02_old-boy-bounce-back_brittney" },
+    { "id": "1wKAJx3s7UpIigH9rOEsh-syZ2KDvnW0d", "product": "multivitamin-beef", "name": "multivitamin_02_old-boy-bounce-back_brittney_b" },
+
+    { "id": "15ZLxKgPeymEDq1vZ6FEz1oA2TC4SY-Hr", "product": "probiotics",        "name": "probiotic_02_embarrassed-smell_sarah" },
+    { "id": "1vBaqUqDTqCDD6zE1FmJNdA3uex5NKWP0", "product": "probiotics",        "name": "probiotic_02_embarrassed-smell_sarah_approved" },
+    { "id": "1hdAxWBcK6E9YMuQg_wOionsdT_nX2Xrn", "product": "probiotics",        "name": "probiotic_02_embarrassed-smell_brittney" },
+    { "id": "1ZE6RRUnNJMtteI8Z3Znx1EE6vo59L2mM", "product": "probiotics",        "name": "probiotic_03_senior-dog-worried_brittney" },
+    { "id": "1CaMuMLKabwCy3NLOA0A-oldUCSl_-aAK", "product": "probiotics",        "name": "probiotic_04_vet-authority_brittney" },
+
+    { "id": "14sNKuLpWtKk4QNgB84e5Fs-Ke64r5ceT", "product": "wild-catch",        "name": "salmon_01_picky-eater-finally_brittney" },
+    { "id": "1j2MQ5njp0-mF0IcXaV2lZOQ8r1KIg5BB", "product": "wild-catch",        "name": "salmon_01_picky-eater-finally_dakota" },
+    { "id": "1x1E5O8ODQ4kCAdKT4L4dagf3gSLaB1A7", "product": "wild-catch",        "name": "salmon_02_only-treat-she-eats_sarah" },
+    { "id": "1WhyABbPAfjXDiLwJ2NjI9t02XhoVUGhT", "product": "wild-catch",        "name": "salmon_02_only-treat-she-eats_sarah_b" },
+    { "id": "1LRxo836t5Iape1S0APw4TfTa7b9pdQ_h", "product": "wild-catch",        "name": "salmon_02_same_dog_api_clips" },
+    { "id": "1cFP0yFU3ANmnNONfeEjLWOLi1Y_iF_ZY", "product": "wild-catch",        "name": "salmon_same_dog_no_artifacts" },
+    { "id": "1zyrJ1Jhv-sVXl8bH_8eU31mBj_VJRv63", "product": "wild-catch",        "name": "salmon_02_reference_handheld" },
+    { "id": "1Om0QzBQB0t2ZJAl1S-K6E5-M2RsvNpmr", "product": "wild-catch",        "name": "salmon_02_static_reference" },
+    { "id": "1QMFaYe6si9c6IXtyghFFP4yj3w7Y0kiS", "product": "wild-catch",        "name": "salmon_qc_clean_voice" },
+
+    { "id": "1thYfKPtFmsWralK__ndYQUiGcFkcOXWr", "product": "urinary",           "name": "uti_scene1_squatting" },
+    { "id": "1ZdluRl9nEcfVKOXJa5IJySF9xvZxY_nL", "product": "urinary",           "name": "uti_scene2_guilty_dog" },
+    { "id": "1HSJtvuYAmTa_254p5GlleDbVyvOu49Yc", "product": "urinary",           "name": "uti_scene3_sniffs_chew" },
+    { "id": "1nJ6e96K_mSWkZ2xuUoR5n02i_B-kwWTd", "product": "urinary",           "name": "uti_scene4_happy_walk_away" },
+    { "id": "1r4bwZjaBxZ8NPX_J14sK9aII2k4UQpJJ", "product": "urinary",           "name": "uti_scene4_walk_toward_camera" },
+    { "id": "1AqsMEHfSDBjQOKYGjCKVyCxiKaxSt_pk", "product": "urinary",           "name": "uti_01_squatting_looking_for_help" },
+    { "id": "1gTEt_3y5BqQYITSS0V-WuBOcwHNxiNqn", "product": "urinary",           "name": "uti_02_guilty_dog_hand" },
+    { "id": "1kv7vihy8s0UmFsgFMZyU4ZpvHwweHPWv", "product": "urinary",           "name": "uti_04_sniffs_chew_asks_more" },
+    { "id": "1h7jUaXH1_AJEZFex_UcqNly4Rt_6tr-M", "product": "urinary",           "name": "uti_05_happy_walk_away_jar" },
+
+    { "id": "1BINhHquAhhL8zZRFoIU5QNFJCg6Lwd51", "product": "turkey-day",        "name": "turkey_day_treats" }
+  ]
+}

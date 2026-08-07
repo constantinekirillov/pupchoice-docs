@@ -179,6 +179,17 @@ async function renderSceneWindow(scene, startFrame, frames, outFile, ctx) {
   // The overlay is composited at constant alpha. A fade would be expressed in
   // window-time, so it would restart on every tail/head piece cut for the wipe —
   // the swoosh already reveals the finished frame, which reads as the entrance.
+  if (!scene.overlayPng) {
+    await run([
+      ...loopFlag, '-ss', start.toFixed(4), '-i', scene.file,
+      ...silent(frames),
+      '-filter_complex', `[0:v]${fit},fps=${FPS},format=yuv420p[v]`,
+      '-map', '[v]', '-map', '1:a', '-frames:v', String(frames), '-shortest',
+      ...encArgs(P), outFile,
+    ], `clip ${path.basename(outFile)}`);
+    return;
+  }
+
   await run([
     ...loopFlag, '-ss', start.toFixed(4), '-i', scene.file,
     '-loop', '1', '-framerate', String(FPS), '-i', scene.overlayPng,
@@ -292,7 +303,9 @@ async function main() {
         slot: s.slot.replace('\n', '<br>'), product: `${s.product.name.replace('\n', ' ')} — ${s.product.flavor}`,
         overlay: s.overlay, seconds: s.dur,
       }), 'slate');
-    } else if (s.type === 'clip') {
+    } else if (s.type === 'clip' && s.clean) {
+      // Only caption-free plates take the brand overlay — the rest of the UGC
+      // already carries burned-in subtitles and would end up double-texted.
       s.overlayPng = await R.shot(cards.overlayCard(W, H, s.overlay, s.kicker), 'ov', true);
     }
   }

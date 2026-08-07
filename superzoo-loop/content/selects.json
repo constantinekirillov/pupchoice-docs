@@ -1,0 +1,33 @@
+{
+  "note": "Shots picked by eye from .work/sheets/*.png. Ids come from .work/shots.json. 'clean' shots have no burned-in captions, so the brand overlay is burned onto those only — everything else already carries its own on-screen text and must not be double-texted.",
+  "clean": [
+    "hip-joint/09", "hip-joint/10", "hip-joint/11", "hip-joint/12", "hip-joint/13",
+    "skin-coat/00"
+  ],
+  "keep": [
+    "hip-joint/00", "hip-joint/01", "hip-joint/02", "hip-joint/03", "hip-joint/04",
+    "hip-joint/05", "hip-joint/06", "hip-joint/07", "hip-joint/08",
+    "hip-joint/09", "hip-joint/10", "hip-joint/11", "hip-joint/12", "hip-joint/13",
+
+    "multivitamin-beef/00", "multivitamin-beef/01", "multivitamin-beef/02",
+    "multivitamin-beef/03", "multivitamin-beef/04", "multivitamin-beef/05",
+    "multivitamin-beef/06", "multivitamin-beef/07", "multivitamin-beef/08",
+
+    "multivitamin-bacon/00", "multivitamin-bacon/01", "multivitamin-bacon/02",
+    "multivitamin-bacon/03", "multivitamin-bacon/04",
+
+    "skin-coat/00",
+
+    "wild-catch/00", "wild-catch/01", "wild-catch/02", "wild-catch/03", "wild-catch/04",
+
+    "urinary/02", "urinary/03", "urinary/06", "urinary/07", "urinary/08"
+  ],
+  "rejected": {
+    "skin-coat/01": "extreme close-up, soft focus — unusable at 70in",
+    "skin-coat/02": "extreme close-up, soft focus — unusable at 70in",
+    "urinary/00": "dog squatting to urinate — not for a buyer-facing loop",
+    "urinary/01": "guilty dog / owner scolding, and a puddle is visible",
+    "urinary/04": "dog squatting to urinate — not for a buyer-facing loop",
+    "urinary/05": "puddle on the floor in frame"
+  }
+}
