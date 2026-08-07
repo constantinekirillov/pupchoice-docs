@@ -73,9 +73,36 @@ const rotate = (arr, n) => arr.slice(n % arr.length).concat(arr.slice(0, n % arr
  * @param {string} opts.mediaDir
  * @param {number} opts.clipsPerProduct how many UGC clips to hang off each SKU card
  */
-function buildShow({ targetSeconds, mediaDir, clipsPerProduct = 3, cardsOnly = false }) {
+function buildShow({ targetSeconds, mediaDir, clipsPerProduct = 3, cardsOnly = false, teaser = null }) {
   const footage = scanFootage(mediaDir);
   const scenes = [];
+
+  // Teaser: a handful of named shots topped and tailed with the brand cards.
+  // Used to approve the look on a 30-second render instead of a ten-minute one.
+  if (teaser && teaser.length) {
+    const all = Object.values(footage.byProduct).flat();
+    scenes.push({ type: 'slogan', dur: DUR.slogan });
+    for (const id of teaser) {
+      const clip = all.find(c => c.id === id);
+      if (!clip) { console.warn(`  ! teaser shot ${id} not found`); continue; }
+      const p = PRODUCTS.find(x => x.id === id.split('/')[0]) || PRODUCTS[0];
+      scenes.push({
+        type: 'clip', file: clip.file, dur: clip.dur, clean: clip.clean,
+        overlay: p.overlays[0], kicker: p.flavor, product: p,
+      });
+    }
+    scenes.push({ type: 'booth', dur: DUR.booth });
+    return {
+      scenes, footage,
+      stats: {
+        passes: 1, reusedClips: 0, uniqueFootageSeconds: 0,
+        totalSeconds: scenes.reduce((s, x) => s + x.dur, 0),
+        clipScenes: scenes.filter(s => s.type === 'clip').length,
+        slateScenes: 0,
+        cardScenes: scenes.filter(s => s.type !== 'clip').length,
+      },
+    };
+  }
 
   // Cards-only: the brand spine on its own — no UGC slots, so nothing is a
   // placeholder. Every frame is finished, which makes it the reel to show for

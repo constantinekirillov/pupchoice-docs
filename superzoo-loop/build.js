@@ -45,7 +45,7 @@ function parseArgs(argv) {
   const a = {
     target: 12, preset: '1080', clipsPerProduct: 3,
     wrap: 'none', audio: null, concurrency: 3, keepWork: false, name: 'pupchoice-superzoo-loop',
-    cardsOnly: false,
+    cardsOnly: false, teaser: null,
   };
   for (let i = 2; i < argv.length; i++) {
     const k = argv[i];
@@ -59,6 +59,7 @@ function parseArgs(argv) {
       case '--concurrency': a.concurrency = parseInt(v, 10); i++; break;
       case '--name': a.name = v; i++; break;
       case '--cards-only': a.cardsOnly = true; break;
+      case '--teaser': a.teaser = v.split(',').map(x => x.trim()).filter(Boolean); i++; break;
       case '--keep-work': a.keepWork = true; break;
       case '--help': case '-h': a.help = true; break;
     }
@@ -88,6 +89,8 @@ Pup Choice — SuperZoo booth loop builder
   --name <stem>               output filename stem
   --cards-only                brand spine only, no UGC slots — every frame is
                               finished, so it doubles as the style reel
+  --teaser <id,id,...>        short proof cut: slogan + these shot ids + booth
+                              card, e.g. --teaser hip-joint/12,wild-catch/01
   --keep-work                 keep intermediate segments in .work/
 
   Drop footage in  media/ugc/<product-id>/*.mp4   (per SKU)
@@ -269,6 +272,7 @@ async function main() {
   const show = buildShow({
     targetSeconds, mediaDir: MEDIA,
     clipsPerProduct: args.clipsPerProduct, cardsOnly: args.cardsOnly,
+    teaser: args.teaser,
   });
   const { scenes, footage, stats } = show;
   const req = footageRequirement(targetSeconds, args.clipsPerProduct);
