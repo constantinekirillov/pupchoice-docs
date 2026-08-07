@@ -59,9 +59,33 @@ const rotate = (arr, n) => arr.slice(n % arr.length).concat(arr.slice(0, n % arr
  * @param {string} opts.mediaDir
  * @param {number} opts.clipsPerProduct how many UGC clips to hang off each SKU card
  */
-function buildShow({ targetSeconds, mediaDir, clipsPerProduct = 3 }) {
+function buildShow({ targetSeconds, mediaDir, clipsPerProduct = 3, cardsOnly = false }) {
   const footage = scanFootage(mediaDir);
   const scenes = [];
+
+  // Cards-only: the brand spine on its own — no UGC slots, so nothing is a
+  // placeholder. Every frame is finished, which makes it the reel to show for
+  // sign-off on the look before any footage exists.
+  if (cardsOnly) {
+    scenes.push({ type: 'slogan', dur: DUR.slogan });
+    PRODUCTS.forEach((p, i) => {
+      scenes.push({ type: 'product', product: p, dur: DUR.product });
+      if (i % 2 === 1) {
+        scenes.push({ type: 'beat', beat: BEATS[Math.floor(i / 2) % BEATS.length], dur: DUR.beat });
+      }
+    });
+    scenes.push({ type: 'beat', beat: BEATS[BEATS.length - 1], dur: DUR.beat });
+    scenes.push({ type: 'booth', dur: DUR.booth });
+    return {
+      scenes, footage,
+      stats: {
+        passes: 1, reusedClips: 0, uniqueFootageSeconds: 0,
+        totalSeconds: scenes.reduce((s, x) => s + x.dur, 0),
+        clipScenes: 0, slateScenes: 0, cardScenes: scenes.length,
+      },
+    };
+  }
+
   const cursor = {};                 // per-product read position, so passes advance
   let poolCursor = 0;
   let pass = 0;

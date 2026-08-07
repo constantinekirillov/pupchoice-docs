@@ -45,6 +45,7 @@ function parseArgs(argv) {
   const a = {
     target: 12, preset: '1080', clipsPerProduct: 3,
     wrap: 'none', audio: null, concurrency: 3, keepWork: false, name: 'pupchoice-superzoo-loop',
+    cardsOnly: false,
   };
   for (let i = 2; i < argv.length; i++) {
     const k = argv[i];
@@ -57,6 +58,7 @@ function parseArgs(argv) {
       case '--audio': a.audio = v; i++; break;
       case '--concurrency': a.concurrency = parseInt(v, 10); i++; break;
       case '--name': a.name = v; i++; break;
+      case '--cards-only': a.cardsOnly = true; break;
       case '--keep-work': a.keepWork = true; break;
       case '--help': case '-h': a.help = true; break;
     }
@@ -84,6 +86,8 @@ Pup Choice — SuperZoo booth loop builder
   --audio <file>              music bed; looped and faded to length
   --concurrency <n>           parallel ffmpeg jobs                 (default 3)
   --name <stem>               output filename stem
+  --cards-only                brand spine only, no UGC slots — every frame is
+                              finished, so it doubles as the style reel
   --keep-work                 keep intermediate segments in .work/
 
   Drop footage in  media/ugc/<product-id>/*.mp4   (per SKU)
@@ -251,7 +255,10 @@ async function main() {
   console.log(`  target     ${args.target} min`);
 
   // ---- 1. running order -----------------------------------------------------
-  const show = buildShow({ targetSeconds, mediaDir: MEDIA, clipsPerProduct: args.clipsPerProduct });
+  const show = buildShow({
+    targetSeconds, mediaDir: MEDIA,
+    clipsPerProduct: args.clipsPerProduct, cardsOnly: args.cardsOnly,
+  });
   const { scenes, footage, stats } = show;
   const req = footageRequirement(targetSeconds, args.clipsPerProduct);
 
@@ -394,7 +401,7 @@ async function main() {
   console.log(`\n  ✓ ${path.relative(ROOT, finalMaster)}`);
   console.log(`    ${mins}m ${String(secs).padStart(2, '0')}s · ${W}x${H} · ${sizeMb} MB · seamless loop\n`);
 
-  fs.writeFileSync(path.join(OUT, 'runsheet.json'), JSON.stringify({
+  fs.writeFileSync(path.join(OUT, `${args.name}-runsheet.json`), JSON.stringify({
     builtFor: 'SuperZoo 2026 — booth #3706',
     master: path.basename(finalMaster),
     resolution: `${W}x${H}`, fps: FPS, durationSeconds: info.dur,

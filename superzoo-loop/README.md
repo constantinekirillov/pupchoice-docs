@@ -12,10 +12,28 @@ seam at the wrap.
 
 ```bash
 npm install
-node build.js --target 12 --preset 1080
+npm run build          # the 12-minute loop, 1080x1920
+npm run reel           # 70s style reel — brand cards only, no placeholders
+npm run plan           # print the running order without encoding anything
+npm run 4k             # 12-minute loop at 2160x3840
 ```
 
-Output lands in `out/`, along with `runsheet.json` — the full scene-by-scene edit list.
+Output lands in `out/`, along with `<name>-runsheet.json` — the full scene-by-scene
+edit list.
+
+`plan.js` is the fast way to work: it prints every scene, its timecode and the exact
+overlay line that lands on it, in about a second, so you can settle the copy and the
+timings before spending ten minutes on a render.
+
+```
+    0:00  slogan   slogan
+    0:05  product  multivitamin-beef
+    0:09  slate    multivitamin-beef clip 1     "One chew. Twenty-four actives."
+    0:16  slate    multivitamin-beef clip 2     "The jar that replaced five others."
+```
+
+`RUNSHEET.md` in this folder is that output for the default 12-minute build,
+committed so it can be reviewed without running anything.
 
 ---
 
@@ -60,8 +78,15 @@ If footage is tight, the better move is `--target 8` with everything unique rath
 --audio <file>            music bed, looped and faded
 --concurrency <n>         parallel ffmpeg jobs                 (default 3)
 --name <stem>             output filename stem
+--cards-only              brand spine only, no UGC slots
 --keep-work               keep intermediate segments in .work/
 ```
+
+`--cards-only` builds just the brand spine — opening slogan, the eight SKU cards, the
+stat/trust/wholesale beats, the closing booth card. No UGC slots, so **nothing in it is
+a placeholder**: it is finished output, and it is the reel to show for sign-off on the
+look before any footage exists. It is also roughly 40% of the final loop's screen time,
+so none of it is throwaway work.
 
 ---
 

@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node build.js --target 12 --preset 1080",
     "4k": "node build.js --target 12 --preset 4k",
-    "demo": "node build.js --target 2 --preset 1080 --name pupchoice-style-demo",
+    "reel": "node build.js --cards-only --preset 1080 --name pupchoice-style-reel",
+    "plan": "node plan.js --target 12",
     "cards": "node preview-cards.js"
   },
   "author": "",
