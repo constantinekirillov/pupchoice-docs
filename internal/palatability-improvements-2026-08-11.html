@@ -1,0 +1,279 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pup Choice — Palatability Improvement Suggestions</title>
+<style>
+  @page { size: Letter; margin: 16mm 15mm 18mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.6pt; line-height: 1.45; color: #1a1d1a; margin: 0;
+  }
+  h1 { font-size: 21pt; line-height: 1.12; margin: 0 0 4px; letter-spacing: -0.4px; }
+  h2 {
+    font-size: 12.2pt; margin: 22px 0 8px; padding-bottom: 5px;
+    border-bottom: 1.5px solid #16A34A; color: #14532d; letter-spacing: -0.2px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 10.2pt; margin: 14px 0 4px; color: #14532d; page-break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul { margin: 4px 0 8px; padding-left: 17px; }
+  li { margin-bottom: 3px; }
+  .kicker { font-size: 8pt; letter-spacing: 1.6px; text-transform: uppercase; color: #16A34A; font-weight: 700; margin-bottom: 6px; }
+  .sub { color: #52605a; font-size: 9pt; margin-bottom: 14px; }
+  .rule { height: 3px; background: #16A34A; margin: 0 0 16px; }
+
+  .note {
+    background: #f4f7f4; border-left: 3px solid #16A34A; padding: 9px 12px;
+    margin: 0 0 16px; font-size: 8.8pt; color: #33403a;
+  }
+  .note strong { color: #14532d; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 8.7pt; }
+  tr { page-break-inside: avoid; }
+  th {
+    text-align: left; background: #14532d; color: #fff; padding: 6px 8px;
+    font-size: 7.6pt; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 700;
+  }
+  td { padding: 6px 8px; border-bottom: 1px solid #dfe6e0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8faf8; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .flag { color: #b91c1c; font-weight: 700; }
+  .good { color: #15803d; font-weight: 700; }
+
+  .rec { margin: 0 0 13px; page-break-inside: avoid; }
+  .rec-head { font-weight: 700; font-size: 10pt; color: #14532d; margin-bottom: 2px; }
+  .rec-head .n {
+    display: inline-block; background: #16A34A; color: #fff; width: 17px; height: 17px;
+    border-radius: 50%; text-align: center; line-height: 17px; font-size: 8pt; margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .why { font-size: 8.6pt; color: #52605a; margin: 3px 0 0; }
+  .why b { color: #33403a; }
+
+  .cols { display: flex; gap: 14px; }
+  .cols > div { flex: 1; }
+  .stat {
+    border: 1px solid #dfe6e0; border-top: 3px solid #16A34A; padding: 9px 10px; background: #fbfdfb;
+  }
+  .stat .big { font-size: 17pt; font-weight: 700; color: #14532d; line-height: 1; }
+  .stat .lbl { font-size: 7.8pt; color: #52605a; margin-top: 4px; line-height: 1.3; }
+
+  footer {
+    margin-top: 20px; padding-top: 8px; border-top: 1px solid #dfe6e0;
+    font-size: 7.6pt; color: #7a8880;
+  }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="kicker">Pup Choice &middot; Internal &middot; 11 August 2026</div>
+<h1>Palatability — improvement suggestions</h1>
+<div class="sub">Reducing “my dog won’t eat it” — the single largest cause of product complaints, and the largest cause of praise.</div>
+<div class="rule"></div>
+
+<div class="note">
+<strong>What this is built from.</strong> The 636 full-text Chewy reviews across all six live SKUs (pulled 2026-08-03);
+the 1,167-review cross-channel corpus behind the review pages; the competitor review mining of 8,146 reviews
+across 29 dental-powder products; and inbound customer service email from the first week of August 2026.
+Figures are “of reviews we could read,” never “of buyers.”
+</div>
+
+<div class="cols" style="margin-bottom:16px;">
+  <div class="stat"><div class="big">71%</div><div class="lbl">of 4–5★ reviews mention taste or eating (384 of 543) — our strongest attribute</div></div>
+  <div class="stat"><div class="big">41%</div><div class="lbl">of product complaints are “dog refused it” (19 of 46) — the largest single cause</div></div>
+  <div class="stat"><div class="big">4.40★</div><div class="lbl">Omega-3 Skin &amp; Coat — lowest-rated SKU, 21 one-star reviews, the palatability outlier</div></div>
+</div>
+
+<h2>1. Where the problem actually sits</h2>
+
+<p>Palatability is simultaneously our best and worst attribute. That is not a contradiction — it means we are
+mostly winning on the category’s decisive risk, and the losses are concentrated, not spread evenly. The
+per-SKU spread tells you where:</p>
+
+<table>
+<tr><th>SKU</th><th class="num">Reviews</th><th class="num">Avg</th><th class="num">1★</th><th class="num">1★ share</th><th>Read</th></tr>
+<tr><td>Freeze-Dried Turkey</td><td class="num">64</td><td class="num">4.89</td><td class="num">0</td><td class="num">0.0%</td><td><span class="good">Ceiling</span> — single protein, no palatant needed</td></tr>
+<tr><td>Freeze-Dried Salmon</td><td class="num">84</td><td class="num">4.71</td><td class="num">1</td><td class="num">1.2%</td><td>Strong, but 61% of Chewy text reviews are incentivized — discount the signal</td></tr>
+<tr><td>Hip &amp; Joint Mobility</td><td class="num">171</td><td class="num">4.70</td><td class="num">6</td><td class="num">3.5%</td><td>Healthy</td></tr>
+<tr><td>Cranberry Urinary</td><td class="num">40</td><td class="num">4.62</td><td class="num">0</td><td class="num">0.0%</td><td>Bacon base; small n</td></tr>
+<tr><td>24-in-1 Multivitamin</td><td class="num">288</td><td class="num">4.58</td><td class="num">15</td><td class="num">5.2%</td><td>Bought <em>for</em> taste (61 of 78 positives cite palatability)</td></tr>
+<tr><td>Probiotic Digestive</td><td class="num">277</td><td class="num">4.53</td><td class="num">23</td><td class="num">8.3%</td><td>Strongest “thinks it’s a treat” signal, yet a heavy 1★ tail</td></tr>
+<tr><td>Omega-3 Skin &amp; Coat</td><td class="num">243</td><td class="num">4.40</td><td class="num">21</td><td class="num">8.6%</td><td><span class="flag">Priority</span> — worst average, worst tail</td></tr>
+</table>
+
+<p>Two SKUs — Omega-3 and Probiotic — carry 44 of the portfolio’s 66 one-star reviews. Any palatability work
+that is not aimed at those two first is aimed at the wrong place.</p>
+
+<h3>The three distinct failure mechanisms behind “won’t eat it”</h3>
+<p>They get filed as one complaint, but they need different fixes, and we currently cannot tell them apart:</p>
+<ul>
+  <li><b>Formula</b> — the dog rejects the taste or smell on first offer. Fixed in the formulation.</li>
+  <li><b>Degradation</b> — the chew was acceptable and stopped being so: oxidized oil, staleness, hardening
+      near end of shelf life. Fixed in spec, antioxidant system and shelf-life testing.</li>
+  <li><b>Logistics</b> — the chews arrived melted or fused. <em>“They arrived melted together, it’s been hard to
+      get her to eat them now.”</em> (customer email, 2 Aug 2026). Fixed in packaging and summer shipping.</li>
+</ul>
+
+<h2>2. Formulation</h2>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">1</span>Treat Omega-3 as an oxidation problem, not a flavor problem</div>
+  <p class="why">The lowest-rated SKU is the one carrying fish oil. Oxidized marine oil produces exactly the
+  “off / fishy” smell dogs reject, and it develops over time — which is why the complaint pattern looks
+  intermittent and lot-dependent rather than universal. <b>Ask the manufacturer for peroxide value, anisidine
+  value and TOTOX on incoming oil and on finished chews at release, 6 months and 12 months; specify a maximum
+  TOTOX at release and at end of shelf life; verify the antioxidant system (mixed tocopherols, and rosemary
+  extract if not already in);</b> and price microencapsulated EPA/DHA as an alternative. Competitor review
+  mining puts “fishy smell” at 3.2% of negatives — real, and concentrated in exactly this product type.</p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">2</span>Standardize on the palatants our own data already validates</div>
+  <p class="why">Bacon appears <b>only</b> in positive mentions across the competitor corpus, and our Bacon
+  Multivitamin is bought for taste more than for any benefit (61 of 78 positive reviews cite palatability).
+  Chicken skews negative — both on palatability and because chicken sensitivity is the loudest complaint in
+  the owner communities we monitor. Peppermint is a proven refusal driver (the highest “won’t eat” rate,
+  12%, in the competitor set belonged to the peppermint product). <b>House rule: bacon or hydrolyzed pork
+  liver as the default palatant; no chicken; no mint in any SKU, including future dental.</b></p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">3</span>Name every flavor and carrier component on the label</div>
+  <p class="why">We already hold this line on the Dental Glow spec — no undisclosed “natural flavor.” Apply it
+  portfolio-wide. It costs nothing, it is the honest position, and for the ingredient-conscious half of the
+  buyer base it converts a palatability claim into a trust claim.</p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">4</span>Two flavors per SKU, so a refusal becomes a swap</div>
+  <p class="why">The multivitamin already runs beef and bacon. Where a SKU has one flavor, a refusal has only
+  one outcome: refund and churn. With two, support can send the alternate. <b>Make “launches in two flavors”
+  a standing requirement for new SKUs</b>, and evaluate a second flavor for Omega-3 and Probiotic first.</p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">5</span>Watch the GI trade-off when raising active load</div>
+  <p class="why">From the competitor mining: GI upset is 17.5% of negatives — roughly twice the “won’t eat”
+  rate (8.3%) — and it rises with probiotic and prebiotic load. The Probiotic SKU’s 8.3% one-star tail is
+  plausibly part palatability and part tolerance. Keep FOS and MCT modest, and ask the lab for the
+  GI-gentlest effective dose rather than the highest claimable one.</p>
+</div>
+
+<h2>3. Physical format and shelf life</h2>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">6</span>Set and test a hardness spec — “soft and chewy” is the promise</div>
+  <p class="why">“Soft and chewy” and “chewy texture” appear 26 times in organic positive reviews; it is the
+  texture customers are buying. A chew that hardens by month 8 reads to the owner as “he suddenly won’t eat
+  them,” and it will never be reported as a texture problem. <b>Define a hardness range at release, test
+  retained samples at 6 and 12 months, and treat drift out of range as a lot failure.</b></p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">7</span>Fix summer melt before next season</div>
+  <p class="why">Fused chews are a palatability failure with a purely logistical cause, and they are arriving
+  now. <b>June–September protocol: heat-shielded mailer or insulated liner for DTC, jars shipped upright,
+  desiccant verified, and a higher-melt binder specified if the manufacturer can offer one.</b> Pair it with
+  an automatic no-questions replacement for melt reports — the customer has already lost trust in the chew
+  even after it is replaced, so the recovery has to be effortless.</p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">8</span>Offer a smaller chew for small dogs</div>
+  <p class="why">A single chew size across a 10 lb to 90 lb range guarantees refusals at the bottom end.
+  A score line or a small-dog count is the cheap version; a genuinely smaller chew is the real one. Worth
+  quantifying first — see recommendation 10, which would tell us the weight distribution of refusing dogs.</p>
+</div>
+
+<h2>4. Process — make acceptance a gate, not an opinion</h2>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">9</span>Run a canine acceptance panel on every new or reformulated SKU</div>
+  <p class="why">BPW offers a palatability / acceptance panel and it is currently listed as an optional line
+  item in our RFQs. <b>Make it a required gate before any production run.</b> Specify what we will accept:
+  two-bowl preference plus first-choice and consumption ratio, n ≥ 20 dogs, and — because roughly half our
+  buyers have a senior dog (96 senior vs 102 adult across 218 profiled dogs) — at least a third of the panel
+  senior. This is the correct decision point for the dental powder samples now in production.</p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">10</span>Instrument refusals — the cheapest item on this list</div>
+  <p class="why">Today a refusal reaches us as free text with no lot code, no dog weight and no storage
+  history, which is why we cannot separate the three failure mechanisms above. <b>Add three fields to the
+  support macro and the post-purchase check-in: lot code, dog weight, and how long the jar has been open.</b>
+  Within one quarter this turns “41% of complaints are refusals” into “refusals cluster in lots X and Y” or
+  “refusals are concentrated in dogs under 20 lb” — which is an actionable finding rather than a headline.</p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">11</span>Track a refusal rate per SKU per month</div>
+  <p class="why">Refusal-coded contacts plus refusal-coded reviews, over orders, by SKU and by lot where
+  known. Absolute level matters less than direction and outliers; the point is that the interventions above
+  become measurable instead of arguable. Baseline the metric before changing anything, or none of this can
+  be evaluated.</p>
+</div>
+
+<h2>5. Customer-side moves that convert refusals without touching the formula</h2>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">12</span>A first-week introduction protocol, on-pack and in email</div>
+  <p class="why">Offer it by hand as a treat rather than buried in food; break it in half for the first few
+  days; introduce gradually over seven days. The gradual introduction is also the single best defense against
+  the GI complaints that make up the other large quit driver — one instruction addresses both.</p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">13</span>Replace the refund path with a flavor-swap guarantee</div>
+  <p class="why">“Won’t eat it? We’ll send the other flavor free” retains a subscriber where a refund ends the
+  relationship, and it costs less than the refund. This depends on recommendation 4 — a second flavor has to
+  exist for the SKU.</p>
+</div>
+
+<div class="rec">
+  <div class="rec-head"><span class="n">14</span>State a time-to-result</div>
+  <p class="why">Adjacent, not palatability, but it is the second-largest product complaint (“no visible
+  effect,” 37% of product complaints) and the reviews read as impatience more than inefficacy — one names
+  four chews as the trial. A “give it 4–6 weeks” line on the PDP and in the post-purchase flow is honest,
+  free, and converts a one-star into a patient customer.</p>
+</div>
+
+<h2>6. Suggested sequence</h2>
+
+<table>
+<tr><th>#</th><th>Action</th><th>Effort</th><th>Where it lands</th></tr>
+<tr><td class="num">10</td><td>Add lot code / dog weight / jar age to refusal capture</td><td>Low</td><td>Makes everything else measurable — do first</td></tr>
+<tr><td class="num">12, 14</td><td>Introduction protocol + time-to-result copy</td><td>Low</td><td>Both large complaint categories, zero COGS</td></tr>
+<tr><td class="num">7</td><td>Summer melt packaging protocol</td><td>Low–Med</td><td>Active complaints, current season</td></tr>
+<tr><td class="num">1</td><td>Oxidation spec on Omega-3 (PV / AnV / TOTOX)</td><td>Medium</td><td>Worst SKU, 21 one-stars</td></tr>
+<tr><td class="num">9</td><td>Acceptance panel as a production gate</td><td>Medium</td><td>Prevents the next one — dental samples now</td></tr>
+<tr><td class="num">6</td><td>Hardness spec and aged-retain testing</td><td>Medium</td><td>Protects the core “soft and chewy” promise</td></tr>
+<tr><td class="num">2, 3</td><td>Palatant standard, all components named</td><td>Medium</td><td>Portfolio-wide, applies at next reformulation</td></tr>
+<tr><td class="num">4, 13</td><td>Second flavor on Omega-3 / Probiotic + swap guarantee</td><td>High</td><td>Turns the residual refusals into retention</td></tr>
+<tr><td class="num">8</td><td>Small-dog format</td><td>High</td><td>Only after 10 quantifies the gap</td></tr>
+</table>
+
+<h2>Caveats worth keeping attached</h2>
+<ul>
+  <li>The 71% / 41% figures are Chewy full-text reviews only (636 of ~900 ratings). Star-only ratings are
+      unreachable and are likely more neutral than the text set.</li>
+  <li>Theme counts are keyword incidence, not sentiment analysis.</li>
+  <li>The competitor mining sample averages 3.15★ against a real category average of 4.0–4.6★, so it
+      over-represents critical reviews. Use its <em>relative</em> theme ranking, not its absolute rates.</li>
+  <li>The Freeze-Dried Salmon reviews are 61% incentivized on Chewy — do not use that SKU as a palatability
+      benchmark for the others.</li>
+  <li>The oxidation hypothesis for Omega-3 is inference from the rating pattern and the category evidence,
+      not from our own lab data. Recommendation 1 is what would confirm or kill it.</li>
+</ul>
+
+<footer>
+Pup Choice / Brainiac Brands — internal working document. Sources: 636 Chewy full-text reviews (2026-08-03);
+1,167-review cross-channel corpus; 8,146-review competitor dental-powder analysis; customer service
+correspondence, August 2026. Figures are drawn from reviews carrying text, not from all buyers.
+</footer>
+
+</body>
+</html>
