@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Pup Choice",
-  "description": "Pup Choice dog supplements & treats \u2014 knowledge base for AI agents",
+  "description": "Pup Choice dog supplements and treats: ingredients, doses, review data and where to buy",
   "colors": {
     "primary": "#16A34A",
     "light": "#07C983",
@@ -45,7 +45,7 @@
         ]
       },
       {
-        "group": "Real Customer Reviews",
+        "group": "Review data",
         "pages": [
           "reviews/methodology",
           "reviews/omega-3-skin-coat-chews",

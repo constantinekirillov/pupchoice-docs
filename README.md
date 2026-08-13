@@ -1,55 +1,39 @@
-# Mintlify Starter Kit
+# pupchoice-docs
 
-Use the starter kit to get your docs deployed and ready to customize.
+Source for the Pup Choice product reference at [docs.pupchoice.com](https://pupchoice.com), built with [Mintlify](https://mintlify.com).
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+This is a reference site, not the storefront. It carries the things that are tedious to find on a product page: full ingredient lists with doses, per-channel review statistics, manufacturing details, and buy links for every channel we sell on. The storefront at pupchoice.com is where you actually buy.
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+## What lives where
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+| Path | Contents |
+|---|---|
+| `index.mdx` | Catalog table and entry points |
+| `products/` | One page per SKU — key facts, ingredients, buy links |
+| `guides/` | Six concern-based pages (skin, gut, joints, urinary, daily, treats) |
+| `reviews/` | Per-product review statistics plus `methodology.mdx` |
+| `brand.mdx` | Manufacturing, credentials, sales channels |
+| `docs.json` | Navigation, theme, site config |
 
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
+## Working on it
 
 ```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the [AI tools guides](/ai-tools) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
 npm i -g mint
+mint dev          # http://localhost:3000
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+Run `mint dev` from the repo root, where `docs.json` lives, or pages 404.
 
-```
-mint dev
-```
+Pushing to `main` deploys. Everything else goes through a PR.
 
-View your local preview at `http://localhost:3000`.
+## House rules
 
-## Publishing changes
+Read `AGENTS.md` before editing — it covers terminology, the claims policy, and what not to write. The short version:
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+- **No disease claims.** We support normal function; we don't treat, cure, prevent, or relieve anything. This is not stylistic — unapproved animal drug claims are an FDA and ad-platform problem.
+- **Credentials belong to whoever earned them.** GMP and NASC belong to the manufacturing facility, not to Pup Choice.
+- **Review numbers must trace to a source.** Every count on this site is marketplace-derived and reconcilable against `reviews/methodology.mdx`. If you change a number, change the methodology page too.
 
-## Need help?
+## Review data
 
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Per-product statistics come from a scheduled pull against our own Amazon and Chewy listings. The totals across `reviews/*.mdx` sum to the corpus figure quoted in `reviews/methodology.mdx` — if they stop summing, the pull broke.
