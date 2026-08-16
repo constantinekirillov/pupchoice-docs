@@ -1,0 +1,19 @@
+Hi {{ contact.FIRSTNAME | default : "there" }},
+
+Constantine from Pup Choice — booth #3706 at SuperZoo last week. You scanned in with us, and I wanted to reach out while the show is still fresh rather than let it turn into a spreadsheet row.
+
+I'm not going to pitch you in a cold email. Our trade brochure is here, and it's a two-minute read — the full range and what's in each chew:
+
+https://drive.google.com/file/d/1IYiPC6hV5ZdFpDEbLg74Xh8y0UlaI43l/view
+
+The short version, if you never open it: 8 SKUs shipping now, made in the USA in a GMP-certified, NASC-member facility, third-party tested with COAs on request, and a 90-day guarantee on every SKU we ship. 1,800+ verified reviews averaging 4.6 stars, and an Editor's Choice from Dog Food Advisor.
+
+Case packs and MOQ are ready whenever you want them, and we run a MAP policy — so we're not a brand that puts your retailers in a fight with our own pricing.
+
+What I'd rather not do is guess at what's useful to you. If there's a conversation worth having here, tell me how you'd normally evaluate a line like ours — the process, the timing, who's involved — and I'll send exactly that and nothing else.
+
+And if the timing is wrong, that's genuinely fine. I'd still rather you have the brochure on file for whenever it isn't.
+
+Constantine Kyrylov
+Director, Pup Choice
+woof@pupchoice.com · pupchoice.com

@@ -1,0 +1,13 @@
+Hi {{ contact.FIRSTNAME | default : "there" }},
+
+Constantine from Pup Choice — you stopped by our booth at SuperZoo last week, so I wanted to follow up properly rather than let it sit in a spreadsheet.
+
+Short version of who we are: a US dog-wellness brand with seven SKUs. Five daily soft-chew supplements — skin & coat, digestive, hip & joint, 24-in-1 multivitamin, cranberry urinary — and two freeze-dried raw treats, salmon and turkey. Made in the USA at a GMP-compliant, NASC-participating facility. The catalog carries 1,167 verified customer reviews across Amazon and Chewy, so there's real sell-through history behind it rather than a launch story.
+
+One question, and it's the only thing I need from you right now: who does {{ contact.COMPANY }} currently order through? Once I know that, I can get the line sheet and program terms to you the right way instead of cluttering your inbox with them.
+
+If you'd rather just see the products first, the full catalog with ingredients and review data is at pupchoice.com.
+
+Constantine Kyrylov
+Director, Pup Choice
+woof@pupchoice.com · pupchoice.com

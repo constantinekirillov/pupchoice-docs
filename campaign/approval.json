@@ -1,0 +1,17 @@
+{
+  "_comment": "Sending gate for the SuperZoo 2026 campaign. No script will send to a segment unless it is set true here AND approved_by is filled in. Edit this file by hand; the change is auditable in git history.",
+  "approved_by": null,
+  "approved_at": null,
+  "segments": {
+    "T1_tonight": false,
+    "A_retail_buyers": false,
+    "A_vet_committee": false,
+    "B_general_nurture": false,
+    "B_groomers_shelf": false,
+    "B_trainers_pro": false,
+    "B_vet_staff": false,
+    "C_creators": false,
+    "C_press": false,
+    "D_channel_phone_first": false
+  }
+}
