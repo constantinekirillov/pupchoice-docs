@@ -5,3 +5,6 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# A stand-alone web app, not part of the docs site
+out-of-static/

@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Out of static</title>
+<meta name="claude:search" content="Random static grows into living pictures through five kinds of physics: microscopic tissue, colonies, nebulae, landscapes and planets. A real vision model in the browser names what it sees, mutation and selection push a world further, and every name found goes into a field guide of 1,000.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #09090b; }
+body { font: 400 16px/1.45 "Instrument Sans", system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+[data-ink] { --ink: #fff; --dim: rgba(255, 255, 255, .78); --line: rgba(255, 255, 255, .3); --fill: rgba(255, 255, 255, .15); --over: rgba(255, 255, 255, .25); --on: #111; --halo: 0 0 14px rgba(0, 0, 0, .6), 0 1px 3px rgba(0, 0, 0, .4); color: var(--ink); }
+[data-ink="dark"] { --ink: #14120e; --dim: rgba(20, 18, 14, .78); --line: rgba(20, 18, 14, .32); --fill: rgba(20, 18, 14, .1); --over: rgba(20, 18, 14, .18); --on: #fff; --halo: 0 0 18px rgba(244, 242, 236, .95), 0 0 8px rgba(244, 242, 236, .9), 0 0 3px rgba(244, 242, 236, .85), 0 0 2px rgba(244, 242, 236, .8); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+p, h1, h2, h3 { margin: 0; font-weight: 400; }
+:focus-visible { outline: 3px solid var(--ink, #fff); outline-offset: 3px; }
+#screen { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#screen:active { cursor: grabbing; }
+
+header { position: fixed; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); pointer-events: none; }
+header nav { display: flex; gap: 8px; }
+header button, main button { pointer-events: auto; }
+h1, #plate > p, #order span, #lead, .tag { text-shadow: var(--halo); }
+#plate > #fresh { text-shadow: none; }
+h1 { font: 400 28px/1 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
+
+main { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px 48px; padding: 0 max(24px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); pointer-events: none; }
+#plate { max-width: 560px; container-type: inline-size; }
+#name { font: italic 400 44px/1 "Instrument Serif", Georgia, serif; font-size: clamp(28px, 11.5cqw, 64px); letter-spacing: -.015em; margin: 2px 0 8px -2px; text-wrap: balance; overflow-wrap: anywhere; }
+#odds b { font-weight: 600; }
+#fresh { display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 99px; background: var(--ink); color: var(--on); font-size: 15px; font-weight: 600; }
+#fresh[hidden] { display: none; }
+#order { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 15px; color: var(--dim); }
+#order i { flex: 0 0 120px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+#order b { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: 0 0; }
+#order span:last-child { font-variant-numeric: tabular-nums; min-width: 3ch; }
+#law { margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--dim); text-wrap: pretty; }
+
+#bench { --dish: 84px; --gap: 16px; min-width: 0; width: calc(6 * var(--dish) + 5 * var(--gap)); }
+#lead { font-size: 15px; color: var(--ink); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+#dishes { display: grid; grid-template-columns: repeat(6, var(--dish)); gap: var(--gap); justify-content: space-between; }
+.dish { display: block; width: 100%; min-width: 0; padding: 0; border: 0; background: none; text-align: center; border-radius: 12px; }
+.dish:focus-visible { outline-offset: 6px; }
+.glass { display: block; aspect-ratio: 1; }
+.tag { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; height: 2.5em; margin: 9px -6px 0; font-size: 13px; line-height: 1.25; color: var(--dim); overflow-wrap: break-word; }
+.dish.new .tag { color: var(--ink); font-weight: 600; }
+#acts { display: flex; gap: 8px; margin-top: 12px; }
+
+.btn { height: 46px; min-width: 46px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--fill); font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn:hover { background: var(--over); }
+.btn.main { background: var(--ink); color: var(--on); }
+.btn.main:hover { opacity: .88; }
+.btn.icon { padding: 0; width: 46px; flex: none; }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--on); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#more { min-width: 0; flex: 1 1 0; }
+#more span { overflow: hidden; text-overflow: ellipsis; }
+#count { font-variant-numeric: tabular-nums; }
+claude-share:not([hidden]) { display: inline-flex; } /* drawn only where the viewer offers sharing */
+.bare header, .bare main { visibility: hidden; }
+#note { position: fixed; left: 50%; top: 72px; transform: translateX(-50%); max-width: min(92vw, 560px); padding: 10px 18px; border-radius: 16px; background: #fff; color: #111; font-weight: 500; pointer-events: none; }
+#note[hidden] { display: none; }
+
+dialog { width: min(1120px, 100vw); height: min(860px, 100dvh); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 24px; background: #17171a; color: #f4f3f0; --ink: #f4f3f0; --dim: #b3b1ac; --line: #3a3a40; --fill: #2a2a2f; --over: #37373d; --on: #17171a; overflow: hidden; }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog[open] { display: flex; flex-direction: column; }
+.bar { display: flex; align-items: center; gap: 12px; padding: 20px 20px 16px 28px; }
+.bar h2 { font: 400 34px/1 "Instrument Serif", Georgia, serif; flex: 1; }
+.roll { flex: 1; overflow-y: auto; padding: 0 28px 32px; overscroll-behavior: contain; }
+#hunt { width: 100%; height: 50px; padding: 0 20px; border: 1px solid var(--line); border-radius: 99px; background: #0f0f11; font-size: 17px; }
+#hunt::placeholder { color: #98968f; opacity: 1; }
+.roll h3 { font-size: 17px; font-weight: 600; margin: 26px 0 4px; }
+.roll h3 + p { color: var(--dim); font-size: 15px; margin-bottom: 14px; }
+#finds { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 22px 16px; }
+.find { padding: 0; border: 0; background: none; text-align: left; border-radius: 12px; min-width: 0; align-self: start; }
+.find img { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #0b0b0d; image-rendering: auto; }
+.find b { display: block; font: italic 400 21px/1.1 "Instrument Serif", Georgia, serif; margin-top: 10px; text-align: center; overflow-wrap: anywhere; }
+.find span { display: block; font-size: 14px; color: var(--dim); text-align: center; margin-top: 2px; }
+#names { display: flex; flex-wrap: wrap; gap: 8px; }
+#names button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: none; font-size: 15px; }
+#names button:hover { background: var(--fill); }
+#help { width: min(760px, 100vw); }
+.help p { margin: 0 0 14px; }
+.help dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 18px; }
+.help dt { font: italic 400 20px/1.3 "Instrument Serif", Georgia, serif; }
+.help dd { margin: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+#code { flex: 1 1 220px; min-width: 0; height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: #0f0f11; font-size: 16px; }
+kbd { font: 600 14px/1 "Instrument Sans", system-ui, sans-serif; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; }
+
+@media (max-width: 1080px) { #bench { --dish: 74px; --gap: 14px; } main { column-gap: 28px; } #acts .btn:not(.icon) { padding: 0 16px; } }
+@media (max-height: 699px) { #law { display: none; } #bench { --dish: 66px; --gap: clamp(14px, 6vw - 44px, 34px); } #name { font-size: clamp(28px, 11.5cqw, 46px); } }
+@media (max-width: 920px) and (min-height: 700px), (max-width: 719px) { /* one column: a tablet or phone held upright */
+  main { grid-template-columns: minmax(0, 1fr); }
+  #plate { max-width: 640px; }
+  #bench { --dish: minmax(0, 96px); width: auto; }
+}
+@media (max-width: 620px) {
+  header { padding-left: 16px; padding-right: 12px; }
+  h1 { font-size: 24px; }
+  main { gap: 14px; padding: 0 14px max(14px, env(safe-area-inset-bottom)); }
+  #name { margin-bottom: 4px; }
+  #law { display: none; }
+  #bench { --dish: minmax(0, 1fr); --gap: 12px; }
+  #dishes { grid-template-columns: repeat(5, var(--dish)); }
+  .dish:nth-child(6), .wide, .wide:not([hidden]) { display: none; }
+  #acts .btn { padding: 0 16px; }
+  #acts .btn.icon { padding: 0; }
+  #next, #more { flex: 1 1 auto; }
+  dialog { border-radius: 0; height: 100dvh; }
+  .bar { padding: 14px 12px 12px 18px; } .roll { padding: 0 18px 28px; }
+  #finds { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+}
+@media (max-width: 620px) and (max-height: 720px) { #order { display: none; } #odds { font-size: 15px; } #name { font-size: clamp(28px, 10cqw, 38px); } #lead { margin-bottom: 6px; } }
+@media (max-width: 349px) { h1 { display: none; } header { justify-content: flex-end; } }
+@media (max-height: 520px) and (min-width: 560px) { /* a phone on its side */
+  header { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; }
+  main { grid-template-columns: minmax(0, 1fr) auto; gap: 20px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  #bench { --dish: 54px; --gap: 14px; width: calc(6 * var(--dish) + 5 * var(--gap)); } #dishes { grid-template-columns: repeat(6, var(--dish)); } .dish:nth-child(6) { display: block; }
+  #name { font-size: clamp(26px, 11cqw, 38px); margin-bottom: 4px; } #odds { font-size: 15px; line-height: 1.3; } #order, #lead, #wish { display: none; }
+  .tag { margin-top: 6px; } #acts { margin-top: 8px; } #acts .btn { height: 44px; padding: 0 16px; } #acts .btn.icon { padding: 0; }
+}
+@media (max-height: 520px) and (max-width: 559px) { #order, #lead, #fresh { display: none; } #name { font-size: 30px; } #odds { font-size: 15px; } .tag { display: none; } main { gap: 10px; } }
+@media (max-height: 340px) { #sees, #fresh { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="screen" tabindex="-1" aria-label="A world growing out of random static. Drag to disturb it, scroll to zoom."></canvas>
+
+<header data-ink="light">
+  <h1>Out of static</h1>
+  <nav>
+    <button class="btn" id="guideBtn">Field guide <span id="count"></span></button>
+    <button class="btn icon" id="saveBtn" aria-label="Save picture" title="Save picture (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.500-4.500M5 19.500h14"/></svg></button>
+    <button class="btn icon wide" id="soundBtn" aria-label="Sound" aria-pressed="false" title="Sound (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg></button>
+    <claude-share class="wide" hidden><button class="btn">Share</button></claude-share>
+    <button class="btn icon" id="helpBtn" aria-label="How it works" title="How it works (?)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.800 9.200a3.300 3.300 0 1 1 4.900 2.900c-1.100.7-1.700 1.300-1.700 2.700M12 18.300v.1"/></svg></button>
+  </nav>
+</header>
+
+<main data-ink="light">
+  <section id="plate" aria-label="What the AI sees">
+    <p id="sees">Starting from pure static</p>
+    <p id="name">static</p>
+    <p id="odds">Nothing in it yet.</p>
+    <p id="fresh" hidden></p>
+    <div id="order"><span>Randomness left</span><i><b id="mess"></b></i><span id="left">100%</span></div>
+    <p id="law"></p>
+  </section>
+  <section id="bench" aria-label="Dishes">
+    <p id="lead">Six more are growing from static. Pick one.</p>
+    <div id="dishes"></div>
+    <div id="acts">
+      <button class="btn icon" id="backBtn" aria-label="Back to the last one" title="Back (left arrow)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.500m5.500-6L5 12l6 6"/></svg></button>
+      <button class="btn main" id="next">Grow another</button>
+      <button class="btn" id="more" disabled><span>More of this</span></button>
+      <button class="btn wide" id="wish">Grow me a…</button>
+    </div>
+  </section>
+</main>
+
+<p id="note" role="status" hidden></p>
+<p id="aloud" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+
+<dialog id="guide" aria-labelledby="guideT">
+  <div class="bar"><h2 id="guideT">Field guide</h2><button class="btn" data-close>Close</button></div>
+  <div class="roll">
+    <input id="hunt" type="search" placeholder="Search 1,000 names, or wish for one" aria-label="Search the names" autocomplete="off" spellcheck="false">
+    <h3 id="findsT">Found so far</h3><p id="findsP"></p>
+    <div id="finds"></div>
+    <h3 id="namesT">Not found yet</h3><p id="namesP"></p>
+    <div id="names"></div>
+  </div>
+</dialog>
+
+<dialog id="help" aria-labelledby="helpT">
+  <div class="bar"><h2 id="helpT">How it works</h2><button class="btn" data-close>Close</button></div>
+  <div class="roll help">
+    <p>Every world starts as random numbers, and its rules are random too. Nobody draws anything, and there is no target picture. One of five kinds of physics runs on the static until something holds together:</p>
+    <dl><dt>Tissue</dt><dd>spots copy their neighbours and oppose the ones farther out</dd><dt>Colony</dt><dd>specks follow each other's trails</dd><dt>Nebula</dt><dd>specks jump by rules picked at random</dd><dt>Land</dt><dd>rock rises and rain cuts it down</dd><dt>Planet</dt><dd>winds stir storms on a spinning ball</dd></dl>
+    <p>A real vision model runs in your browser and says which of 1,000 things it sees. It learned from about a million photos, so it's often confidently wrong, and that's half the fun.</p>
+    <p><b>More</b> copies the rules of this world with small random mistakes and keeps any copy the AI is surer about. That is evolution: blind mutation, then selection. <b>Grow me a…</b> does the same toward any name you pick, starting from the closest of many thousand worlds grown earlier.</p>
+    <p>Drag the picture to disturb it. Scroll or pinch to go closer. The AI keeps looking, so poking a world can change its mind.</p>
+    <div class="row"><button class="btn" id="autoBtn" aria-pressed="false">Autoplay</button><button class="btn" id="soundBtn2" aria-pressed="false">Sound</button><button class="btn" id="fullBtn">Full screen</button><button class="btn" id="bareBtn">Hide the controls</button></div>
+    <h3>Share a world</h3><p>The code holds the rules and the static. The same code grows the same kind of world anywhere. Fine detail can differ between devices.</p>
+    <div class="row"><claude-share hidden><button class="btn">Share this page</button></claude-share><button class="btn main" id="copyBtn">Copy this world's code</button><input id="code" aria-label="Paste a code" placeholder="Paste a code and press Enter" autocomplete="off" spellcheck="false"></div>
+    <h3>Keys</h3><p><kbd>Space</kbd> grow another, <kbd>E</kbd> more of this, <kbd>1</kbd> to <kbd>6</kbd> open a dish, <kbd>←</kbd> back, <kbd>G</kbd> field guide, <kbd>S</kbd> save, <kbd>A</kbd> autoplay, <kbd>M</kbd> sound, <kbd>F</kbd> full screen, <kbd>H</kbd> hide the controls</p>
+    <p id="tech"></p>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+{
+// ───────────── Graphics plumbing (WebGL2) ─────────────
+// Two kinds of texture do all the work:
+//   bits: full 32-bit numbers stored in an integer texture. Every WebGL2 device can draw into these, phones included.
+//   half: 16-bit floats that can be blended and smoothly sampled. Used for light, trails and heights.
+function createGL(canvas) {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  if (!gl) throw new Error('This browser has no WebGL2.');
+  if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('This graphics chip cannot draw into light buffers.');
+  const side = gl.getExtension('KHR_parallel_shader_compile');
+  gl.bindVertexArray(gl.createVertexArray());
+  const FULL = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}';
+  const HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp usampler2D;\n#define BITS(t,i) uintBitsToFloat(texelFetch(t,i,0))\n';
+  const all = new Set();
+
+  const part = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); return s; };
+  // Starts compiling at once and only waits for the result when the program is first used.
+  function prog(frag, vert) {
+    const p = gl.createProgram(), a = part(gl.VERTEX_SHADER, vert ? HEAD + vert : FULL), b = part(gl.FRAGMENT_SHADER, HEAD + frag);
+    gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p);
+    return { p, a, b, u: null };
+  }
+  // True once a whole set of programs has finished compiling in the background
+  const compiled = set => !side || Object.values(set).every(pr => pr.u || gl.getProgramParameter(pr.p, side.COMPLETION_STATUS_KHR));
+  function ready(pr) {
+    if (pr.u) return;
+    if (!gl.getProgramParameter(pr.p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error('Shader: ' + (gl.getShaderInfoLog(pr.a) || gl.getShaderInfoLog(pr.b) || gl.getProgramInfoLog(pr.p)));
+    pr.u = {};
+    for (let i = 0, n = gl.getProgramParameter(pr.p, gl.ACTIVE_UNIFORMS) || 0; i < n; i++) {
+      const a = gl.getActiveUniform(pr.p, i);
+      pr.u[a.name.replace('[0]', '')] = { at: gl.getUniformLocation(pr.p, a.name), type: a.type, many: a.size > 1 };
+    }
+  }
+
+  const KIND = { bits: [gl.RGBA32UI, gl.RGBA_INTEGER, gl.UNSIGNED_INT, gl.NEAREST], half: [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, gl.LINEAR], byte: [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR] };
+  function tex(w, h, kind, wrap) {
+    const [inner, fmt, type, filter] = KIND[kind], t = gl.createTexture(), fb = gl.createFramebuffer();
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, inner, w, h);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap && wrap !== 'y' ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap === true ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    const o = { t, fb, w, h, kind, fmt, type }; all.add(o); return o;
+  }
+  const pair = (...a) => [tex(...a), tex(...a)];
+  const free = list => { for (const o of list.flat()) if (o && all.delete(o)) { gl.deleteTexture(o.t); gl.deleteFramebuffer(o.fb); } };
+  function clear(o) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, o.fb); gl.viewport(0, 0, o.w, o.h); gl.disable(gl.SCISSOR_TEST);
+    if (o.kind === 'bits') gl.clearBufferuiv(gl.COLOR, 0, [0, 0, 0, 0]); else gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]);
+  }
+
+  // Draw one full-screen pass, or `points` dots that add up. `box` limits drawing to part of the screen, where see-through edges are allowed.
+  function run(pr, target, uni, points, box) {
+    ready(pr); gl.useProgram(pr.p); gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fb : null);
+    if (box) gl.viewport(...box); else gl.viewport(0, 0, target ? target.w : canvas.width, target ? target.h : canvas.height);
+    let unit = 0;
+    for (const k in uni) {
+      const u = pr.u[k], v = uni[k]; if (!u || v === undefined) continue;
+      switch (u.type) {
+        case gl.SAMPLER_2D: case gl.UNSIGNED_INT_SAMPLER_2D: gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, v.t); gl.uniform1i(u.at, unit++); break;
+        case gl.INT: case gl.BOOL: gl.uniform1i(u.at, v); break;
+        case gl.FLOAT: u.many ? gl.uniform1fv(u.at, v) : gl.uniform1f(u.at, v); break;
+        case gl.FLOAT_VEC2: gl.uniform2fv(u.at, u.many ? v.flat() : v); break;
+        case gl.FLOAT_VEC3: gl.uniform3fv(u.at, u.many ? v.flat() : v); break;
+        case gl.FLOAT_VEC4: gl.uniform4fv(u.at, u.many ? v.flat() : v); break;
+        case gl.FLOAT_MAT3: gl.uniformMatrix3fv(u.at, false, v); break;
+      }
+    }
+    if (points) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.POINTS, 0, points); gl.disable(gl.BLEND); }
+    else if (box) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); }
+    else gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  // Read pixels without stalling the picture: ask now, collect a few frames later through poll().
+  const waiting = [];
+  function read(target, w, h, done) {
+    const Type = { bits: Float32Array, half: Uint16Array, byte: Uint8Array }[target.kind], bytes = w * h * 4 * Type.BYTES_PER_ELEMENT, b = gl.createBuffer();
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.bufferData(gl.PIXEL_PACK_BUFFER, bytes, gl.STREAM_READ);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.fb); gl.readPixels(0, 0, w, h, target.fmt, target.type, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    waiting.push({ b, done, out: new Type(w * h * 4), sync: gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) }); gl.flush();
+  }
+  function poll() {
+    while (waiting.length) {
+      const q = waiting[0], s = gl.clientWaitSync(q.sync, 0, 0);
+      if (s === gl.TIMEOUT_EXPIRED) return;
+      waiting.shift(); gl.deleteSync(q.sync);
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, q.b); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, new Uint8Array(q.out.buffer)); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.deleteBuffer(q.b);
+      if (s !== gl.WAIT_FAILED) q.done(q.out);
+    }
+  }
+  const G = { gl, canvas, prog, ready, compiled, tex, pair, free, clear, run, read, poll };
+  // Smooth enlarging, for refining a small world into a big one
+  G.enlarge = prog(`uniform sampler2D T; uniform vec2 px; out vec4 o; void main(){ vec2 s=vec2(textureSize(T,0)),p=gl_FragCoord.xy*px*s-.5,i=floor(p),f=p-i; vec2 w0=(1.-f)*(1.-f)*(1.-f),w1=4.-6.*f*f+3.*f*f*f,w3=f*f*f,w2=6.-w0-w1-w3,g0=w0+w1,g1=w2+w3,a=(i-.5+w1/g0)/s,b=(i+1.5+w3/g1)/s; g0/=6.; g1/=6.;
+ o=g0.y*(g0.x*textureLod(T,a,0.)+g1.x*textureLod(T,vec2(b.x,a.y),0.))+g1.y*(g0.x*textureLod(T,vec2(a.x,b.y),0.)+g1.x*textureLod(T,b,0.)); }`);
+  return G;
+}
+
+// Shared shader pieces
+const GLSL_HASH = `
+float hash(uvec3 v){ v=v*1664525u+1013904223u; v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; v^=v>>16u; v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; return float(v.x>>8u)/16777216.; }
+float hash(vec2 p){ uvec2 q=uvec2(ivec2(floor(p))+32768); uint h=q.x*374761393u+q.y*668265263u; h=(h^(h>>13u))*1274126177u; return float((h^(h>>16u))>>8u)/16777216.; }
+float noise(vec2 p){ vec2 i=floor(p),f=p-i; f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*noise(p); p=mat2(1.6,1.2,-1.2,1.6)*p+17.3; a*=.5; } return s; }
+`;
+// Body plans: 0 none (the world wraps around), 1 left mirrors right, 2 mirrored around a centre. Lengths: shorter screen side = 1.
+const GLSL_BODY = `
+uniform int plan; uniform float sides; uniform vec2 span;
+vec2 fold(vec2 p){ if(plan==0) return p; p.x=abs(p.x); if(plan==1) return p; float a=atan(p.x,p.y),w=3.14159265/sides,r=length(p); a=mod(a,2.*w); a=min(a,2.*w-a); return r*vec2(sin(a),cos(a)); }
+vec2 uvOf(vec2 p){ return fold(p)/span+.5; }
+uniform vec4 touch; uniform vec2 drag; // finger: place, reach, strength; and how it moves
+mat2 turnOf(vec2 p){ vec2 o=fold(p); return mat2(fold(p+vec2(1e-3,0))-o,fold(p+vec2(0,1e-3))-o)*1e3; }
+float near(vec2 p){ if(touch.w<=0.) return 0.; vec2 q=plan==0?p-touch.xy:fold(p)-fold(touch.xy); if(plan==0) q-=span*floor(q/span+.5); return touch.w*exp(-dot(q,q)/(touch.z*touch.z)); }
+vec2 pushed(vec2 p){ float k=near(p); if(k<.004) return vec2(0); return plan==0?drag*k:transpose(turnOf(p))*(turnOf(touch.xy)*drag)*k; }
+`;
+
+// ───────────── Genes: what a world is made of ─────────────
+// A world is a list of genes (numbers from 0 to 4095) plus the seed of its static.
+// Each kind of physics reads its genes in a fixed order and always reads all of them, so a mutated gene keeps its meaning.
+function reader(genes) {
+  let i = 0;
+  const next = () => (genes[i++] + .5) / 4096;
+  return {
+    u: (a, b) => a + (b - a) * next(),
+    log: (a, b) => a * Math.pow(b / a, next()),
+    pick: list => list[Math.floor(next() * list.length)],
+    chance: p => next() < p,
+    maybe(p, value) { return next() < p ? value : 0; },
+    used: () => i,
+  };
+}
+// A small seeded random generator: the same seed always gives the same numbers.
+function dice(seed) {
+  let a = seed >>> 0;
+  const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  r.bell = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2831853 * r());
+  return r;
+}
+const randomGenes = (n, r) => Uint16Array.from({ length: n }, () => Math.floor(r() * 4096));
+// Small copying mistakes: most genes stay, some drift, a few are rolled again.
+function mutate(genes, r, heat = 1) {
+  const g = genes.slice(), rate = .05 + .4 * r() * r(), size = (.015 + .25 * r() * r()) * heat;
+  let changed = 0;
+  do for (let i = 0; i < g.length; i++) {
+    if (r() > rate) continue;
+    let v = r() < .07 * heat ? r() * 4096 : g[i] + r.bell() * size * 4096;
+    if (v < 0) v = -v; if (v > 4095) v = 8190 - v;
+    v = Math.round(Math.min(4095, Math.max(0, v))); if (v !== g[i]) { g[i] = v; changed++; }
+  } while (!changed);
+  return g;
+}
+const breed = (a, b, r) => a.map((v, i) => r() < .5 ? v : b[i]);
+
+// Codes: a letter for the kind, two characters per gene, then the seed of the static.
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+const encode = w => KINDS[w.kind].letter + Array.from(w.genes, v => B64[v >> 6] + B64[v & 63]).join('') + '.' + (w.seed >>> 0).toString(36);
+function decode(code) {
+  const m = /^([A-Z])([\w-]+)\.([0-9a-z]{1,7})$/.exec(String(code).trim()); if (!m) return fromLink(String(code).trim());
+  const kind = ORDER.find(k => KINDS[k].letter === m[1]); if (!kind || m[2].length !== KINDS[kind].genes * 2) return null;
+  const genes = Uint16Array.from({ length: m[2].length / 2 }, (_, i) => B64.indexOf(m[2][i * 2]) * 64 + B64.indexOf(m[2][i * 2 + 1]));
+  return { kind, genes, seed: parseInt(m[3], 36) >>> 0 };
+}
+// Links: an address may carry 128 characters, so there the same numbers are packed bit by bit. A nebula has the most genes; in a link each of them loses its last three bits.
+const linkBits = kind => kind === 'nebula' ? 9 : 12;
+// Two sets of rules too close for the eye to tell apart
+const alike = (a, b) => typeof a === 'number' ? Math.abs(a - b) <= .03 * Math.max(.5, Math.abs(a), Math.abs(b)) : a && typeof a === 'object' ? Object.keys(a).every(k => alike(a[k], b[k])) : a === b;
+function linkOf(w) {
+  const n = linkBits(w.kind), lost = 12 - n, short = Array.from(w.genes, g => g >> lost);
+  if (lost) { // rounding can tip a choice that was on the brink: then the next value along keeps it
+    const L = lawOf(w), genes = w.genes.slice(), put = (i, v) => { genes[i] = v << lost | 1 << (lost - 1); return alike(L, lawOf({ kind: w.kind, genes })); };
+    for (let i = 0; i < genes.length; i++) { const v = short[i], keeps = [v, v + 1, v - 1].filter(x => x >= 0 && x < 1 << n).find(x => put(i, x)); if (keeps === undefined) return ''; short[i] = keeps; }
+  }
+  const bits = short.map(g => g.toString(2).padStart(n, '0')).join('') + (w.seed >>> 0).toString(2).padStart(32, '0');
+  return KINDS[w.kind].letter + bits.match(/.{1,6}/g).map(b => B64[parseInt(b.padEnd(6, '0'), 2)]).join('');
+}
+function fromLink(text) {
+  const kind = ORDER.find(k => KINDS[k].letter === text[0]); if (!kind || !/^[\w-]+$/.test(text)) return null;
+  const n = linkBits(kind), count = KINDS[kind].genes, need = n * count + 32; if (text.length !== 1 + Math.ceil(need / 6)) return null;
+  const bits = Array.from(text.slice(1), c => B64.indexOf(c).toString(2).padStart(6, '0')).join(''), at = i => parseInt(bits.slice(i * n, i * n + n), 2), lost = 12 - n;
+  return { kind, genes: Uint16Array.from({ length: count }, (_, i) => at(i) << lost | (lost ? 1 << (lost - 1) : 0)), seed: parseInt(bits.slice(n * count, need), 2) >>> 0 };
+}
+// A short name tag for a code
+function tag(w) {
+  let h = 2166136261; for (const c of encode(w)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+  return Array.from({ length: 4 }, (_, i) => 'ACDEFGHJKLMNPQRTUVWXY34679'[Math.floor(h / 26 ** i) % 26]).join('');
+}
+
+// ───────────── Colours ─────────────
+const rgb = s => [1, 3, 5].map(i => Math.pow(parseInt(s.slice(i, i + 2), 16) / 255, 2.2));
+const ramps = text => text.trim().split('\n').map(l => l.trim().split(' ').map(rgb));
+// dark ground to bright light
+const GLOW = ramps(`
+#020309 #0b1f45 #1b6f9a #7fe3d4 #fdfbe8
+#050204 #3a0a1a #b0302a #f59a4a #fff3cf
+#030604 #0f2f22 #3c7d3e #b9d36a #fbfbe0
+#060310 #2c1152 #8d2f8a #f287a6 #fff0e4
+#060608 #26262c #6f6a66 #cfc4b2 #fffaf0
+#04080a #123238 #2d7f78 #e0a25c #fff1d6
+#070304 #3d1420 #a8455a #f0a890 #fff4e6
+#02060c #0d2b4f #3d7fb8 #a9dcf2 #ffffff
+#060402 #3b1d06 #a85a0c #f2b633 #fff8d8
+#03070a #0e3a4a #1f8a8a #ff8a70 #fff0dc
+#07040c #34164a #6c3f8f #a6c84c #f8ffd8
+#050203 #2a0608 #7d1414 #d84a2c #ffd9b0
+#01040a #06264a #0a5f8f #31c6c2 #f6ffd0
+#050607 #1c2328 #55656d #b4c5c8 #ffffff
+#08040c #3a1a4a #a33a5a #ff8f5a #ffe9b0
+#030805 #0a3a2a #1f8f5a #a8f07a #fbffe8
+#03040c #141f6a #4a5fd0 #f5b08a #fff3e4
+#080306 #4a1630 #c0507a #f7b3c2 #fffafa
+#040302 #2f1a08 #d0600c #ffb24a #fffbe8
+#02050a #0b2c44 #16907a #86e8a0 #f4d9ff`);
+// pale paper to dark ink, like stained slides
+const PAPER = ramps(`
+#f6eee6 #f0c4cf #c65a8c #5a2a7a #1c0d33
+#f7f1e1 #ecc98a #c97a34 #7a2f1c #2a0d10
+#eef5f3 #b5dcd8 #4fa3b0 #1f5577 #0c1c35
+#f5efe2 #dccaa4 #a98a5c #5e4630 #231812
+#f3f0f6 #cfc0e6 #8a6cc0 #3f2d7e #170f33
+#f3f6e9 #cfe0a8 #86ac52 #3d6a34 #11261a
+#fbf1ec #f3bfae #dd6a58 #94242c #330a14
+#f4f2ec #c9c9c6 #84878c #3c4149 #0e1116`);
+// the same, with indigo instead of grey, for ink in water
+const INK = [...PAPER.slice(0, 7), ...ramps('#f1f3f4 #b9c8e0 #5c7fc0 #24418f #0b1440')];
+
+// ───────────── Colony: specks that follow each other's trails ─────────────
+// Every speck smells the trail ahead, left and right, turns toward (or away from) it, steps, and leaves more trail.
+const colony = {
+  letter: 'C', name: 'Colony', need: 380,
+  law(r) {
+    const plan = r.pick([0, 0, 1, 1, 1, 1, 2, 2, 2, 2]), sides = r.pick([2, 3, 3, 4, 5, 5, 6, 7, 8]), g = new Array(24).fill(0);
+    g[0] = r.log(2, 40); g[1] = r.maybe(.7, r.u(-.35, 1) * r.log(4, 70)); g[2] = r.log(.5, 8);      // how far ahead it smells
+    g[3] = r.log(.1, 2.4); g[4] = r.maybe(.6, r.u(-1, 1.5)); g[5] = r.log(.5, 8);                     // how wide apart its noses are
+    g[6] = r.log(.05, 2); g[7] = r.maybe(.5, r.u(-1, 1)); g[8] = r.log(.5, 8);                         // how sharply it turns
+    g[9] = r.log(.4, 3); g[10] = r.maybe(.6, r.u(-.3, 3)); g[11] = r.log(.5, 6);                       // how far it steps
+    g[12] = r.maybe(.5, r.log(.01, .5)); const rim = r.u(.28, .42); g[13] = plan ? rim : 0;
+    g[14] = r.maybe(.5, r.log(.1, 4)); g[15] = r.log(.5, 4);
+    g[16] = r.maybe(.3, r.u(.1, 1.2)); g[17] = r.u(.5, 4); g[18] = r.u(0, 40); g[19] = r.maybe(.2, r.u(-3, 3)); g[20] = r.maybe(.4, r.u(.5, 3));
+    g[21] = r.u(-.2, .2); g[22] = r.u(-.2, .2); g[23] = r.u(-.14, .14);                                // outline of the body
+    const kinds = r.pick([1, 1, 2, 3]), cut = r.u(.3, .7), mixed = Array.from({ length: 9 }, () => r.u(-1, .6));
+    const split = kinds === 1 ? [2, 2] : kinds === 2 ? [cut, 2] : [.34, .67];
+    const like = [0, 1, 2].map(i => [0, 1, 2].map(j => kinds === 1 || i === j ? 1 : mixed[i * 3 + j]));
+    const start = r.pick([0, 1, 1, 2]), rad = r.u(.05, .4), keep = r.log(.8, .985), spread = r.log(.3, 2.2);
+    const paper = r.chance(.24), dark = r.pick(GLOW), light = r.pick(PAPER), pal = paper ? light : dark, other = r.pick(GLOW);
+    const expo = r.log(.25, 1.6), relief = r.maybe(.5, r.u(.1, 1)), hue = r.u(.4, 1), glow = r.u(.05, .5);
+    return { plan, sides, g, like, split, kinds, start, rad, keep, spread, paper, look: { pal, tint: [pal[2], paper ? pal[3] : pal[3], other[2]], expo, relief, hue: kinds === 1 ? 0 : hue, glow: paper ? 0 : glow } };
+  },
+  say: (L, sim) => `${sim.many().toLocaleString('en')} specks, ${L.kinds === 1 ? 'all alike' : L.kinds + ' rival kinds'}. Each one smells the trail ahead, turns up to ${Math.max(1, Math.round(L.g[6] * 57) % 360)}° to follow it, and leaves more behind.`,
+  make(G, size) {
+    const P = G.colony ||= {
+      init: G.prog(GLSL_HASH + `uniform int seed,start; uniform vec2 span; uniform float rad; out uvec4 o; void main(){ uvec3 k=uvec3(gl_FragCoord.xy,seed); float a=hash(k),b=hash(k+91u),c=hash(k+177u),d=hash(k+311u); vec2 p; if(start==0) p=(vec2(a,b)-.5)*span; else { float r=start==1?sqrt(a)*rad:rad*(.7+.3*a); p=r*vec2(cos(6.2831853*b),sin(6.2831853*b)); } o=floatBitsToUint(vec4(p,6.2831853*c,d)); }`),
+      move: G.prog(GLSL_HASH + GLSL_BODY + `uniform usampler2D S; uniform sampler2D T; uniform int frame; uniform float g[24]; uniform vec3 like[3]; uniform vec2 split; uniform float gain,time; out uvec4 o;
+vec3 trail(vec2 p){ return textureLod(T,uvOf(p),0.).rgb; }
+void main(){ ivec2 id=ivec2(gl_FragCoord.xy); vec4 a=BITS(S,id); int n=id.x+id.y*textureSize(S,0).x; float q=a.w; vec3 L=q<split.x?like[0]:q<split.y?like[1]:like[2];
+ vec2 p=a.xy; float h=a.z; vec2 d=vec2(cos(h),sin(h));
+ float x=clamp(dot(trail(p),vec3(1))*gain*g[15],0.,1.);
+ float sd=(g[0]+g[1]*pow(x,g[2]))*.001,sa=g[3]+g[4]*pow(x,g[5]),ra=g[6]+g[7]*pow(x,g[8]),md=(g[9]+g[10]*pow(x,g[11]))*.001;
+ float c=dot(trail(p+sd*d),L),l=dot(trail(p+sd*vec2(cos(h+sa),sin(h+sa))),L),r=dot(trail(p+sd*vec2(cos(h-sa),sin(h-sa))),L);
+ float r1=hash(uvec3(n,frame,7)),r2=hash(uvec3(n,frame,11));
+ if(c>l&&c>r){} else if(c<l&&c<r) h+=r1<.5?ra:-ra; else if(l>r) h+=ra; else if(r>l) h-=ra;
+ h+=(r2-.5)*g[12]; float R=length(p);
+ if(g[13]>0.){ float f=plan==1?atan(abs(p.x),p.y):0.; float rim=g[13]*(plan==1?1.+g[21]*cos(f)+g[22]*cos(2.*f)+g[23]*cos(3.*f):1.); float over=smoothstep(rim,rim+.1,R),back=mod(atan(-p.y,-p.x)-h+3.14159265,6.2831853)-3.14159265; h+=back*over*.25; }
+ vec2 v=vec2(cos(h),sin(h))*md; v+=(R>1e-4?p/R:vec2(0))*g[16]*sin(time*g[17]-R*g[18])*.001+vec2(-p.y,p.x)*g[19]*.001; v+=pushed(p); h+=(r1-.5)*near(p)*.6; p+=v;
+ if(plan==0) p=(fract(p/span+.5)-.5)*span; else if(max(abs(p.x),abs(p.y))>.495){ float t=6.2831853*r1,k=.05*sqrt(r2); p=k*vec2(cos(t),sin(t)); h=t; }
+ if(r2>1.-g[14]*.001){ float t=6.2831853*fract(r1*97.),k=sqrt(fract(r1*31.))*max(g[13],.2); p=k*vec2(cos(t),sin(t)); h=6.2831853*fract(r1*53.); }
+ o=floatBitsToUint(vec4(p,mod(h,6.2831853),a.w)); }`),
+      fade: G.prog(GLSL_BODY + `uniform sampler2D T; uniform vec2 px; uniform float mixb,gap,time,keep; uniform float g[24]; out vec4 o;
+void main(){ vec2 p=(gl_FragCoord.xy*px-.5)*span; float R=length(p); p-=(R>1e-4?p/R:vec2(0))*g[16]*sin(time*g[17]-R*g[18])*.001+vec2(-p.y,p.x)*g[19]*.001+pushed(p);
+ vec2 e=px*span*gap; vec4 c=textureLod(T,uvOf(p),0.),s=c*.25; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ if(x==0&&y==0)continue; s+=((x==0||y==0)?.125:.0625)*textureLod(T,uvOf(p+vec2(x,y)*e),0.); }
+ vec4 b=mix(c,s,mixb); float sum=dot(b.rgb,vec3(1)); o=vec4(b.rgb*keep/(1.+max(0.,sum*g[20]-1.)*.15),mix(b.a,sum,.02)); }`),
+      drop: G.prog('in vec3 c; out vec4 o; void main(){ o=vec4(c,0); }', GLSL_BODY + `uniform usampler2D S; uniform vec2 split; uniform float w; out vec3 c; void main(){ int n=gl_VertexID,W=textureSize(S,0).x; vec4 a=BITS(S,ivec2(n%W,n/W)); float q=a.w; c=w*(q<split.x?vec3(1,0,0):q<split.y?vec3(0,1,0):vec3(0,0,1)); gl_Position=vec4(uvOf(a.xy)*2.-1.,0,1); gl_PointSize=1.; }`),
+      // every speck becomes many, close together; the trail picture is enlarged
+      more: G.prog(GLSL_HASH + `uniform usampler2D S; uniform float cell; uniform int seed; out uvec4 o; void main(){ ivec2 i=ivec2(gl_FragCoord.xy),m=textureSize(S,0); vec4 a=BITS(S,i%m); uvec3 k=uvec3(i,seed); if(i.x>=m.x||i.y>=m.y) a.xyz+=(vec3(hash(k),hash(k+91u),hash(k+177u))-.5)*vec3(2.*cell,2.*cell,.5); o=floatBitsToUint(a); }`),
+      view: G.prog(GLSL_BODY + `uniform sampler2D T; uniform vec2 res; uniform vec4 cam; uniform vec3 pal[5],tint[3]; uniform float expo,relief,hue; out vec4 o;
+vec4 F(vec2 p){ if(plan==0) return textureLod(T,uvOf(p),0.); vec2 q=fold(p),a=max(abs(p),abs(q)); float m=max(a.x,a.y); return m>.497?vec4(0):textureLod(T,q/span+.5,0.)*(1.-smoothstep(.43,.497,m)); } // fades before the edge; far corners fold past it
+void main(){ vec2 p=(gl_FragCoord.xy-.5*res)/min(res.x,res.y); p.y-=cam.w; p=p/cam.z+cam.xy; float e=max(span.y/float(textureSize(T,0).y),.7/(min(res.x,res.y)*cam.z));
+ vec4 c=F(p); float s=dot(c.rgb,vec3(1)); vec2 gr=vec2(dot(F(p+vec2(e,0)).rgb-F(p-vec2(e,0)).rgb,vec3(1)),dot(F(p+vec2(0,e)).rgb-F(p-vec2(0,e)).rgb,vec3(1)));
+ float v=1.-exp(-s*expo),m=1.-exp(-c.a*expo*.8),t=clamp(mix(m,v,.65),0.,1.)*4.; int i=int(min(floor(t),3.)); vec3 col=mix(pal[i],pal[i+1],smoothstep(0.,1.,t-float(i)));
+ vec3 mc=(tint[0]*c.r+tint[1]*c.g+tint[2]*c.b)/max(s,1e-5); col=mix(col,mc*v*1.3,hue*smoothstep(.02,.3,v));
+ vec3 N=normalize(vec3(-gr*expo*relief*6.,1.)),L=normalize(vec3(-.5,.7,.6)); float dif=dot(N,L)/L.z,sp=pow(max(0.,dot(N,normalize(L+vec3(0,0,1)))),40.);
+ col*=mix(1.,clamp(dif,.25,1.8),.75*step(.001,relief)); col+=sp*v*relief*.35; o=vec4(max(col,0.),1); }`),
+    };
+    const { run } = G, plan = size.grow; let L, f = 0, S, T, span, n, m, rank, w, h, seed0, touch = [0, 0, .06, 0], drag = [0, 0];
+    function shape(to) {
+      const N = Math.round(to.n * Math.sqrt(span[0] * span[1])), W = Math.round(to.m * span[0]), H = Math.round(to.m * span[1]);
+      if (N !== n) { if (S) G.free(S); S = G.pair(n = N, N, 'bits'); } if (W !== w || H !== h) { if (T) G.free(T); T = G.pair(w = W, h = H, 'half', true); } m = to.m;
+    }
+    function refine() {
+      const s = S, t = T, cell = 1 / m; S = T = null; n = w = h = 0; shape(plan[++rank]);
+      run(P.more, S[0], { S: s[0], cell, seed: seed0 }); run(G.enlarge, T[0], { T: t[0], px: [1 / w, 1 / h] }); G.free([s, t]);
+    }
+    return {
+      reset(law, seed) {
+        L = law; f = 0; rank = 0; seed0 = seed & 0x7fffffff; span = L.plan ? [1, 1] : [size.sx, size.sy]; shape(plan[0]);
+        T.forEach(G.clear); run(P.init, S[0], { seed: seed0, start: L.start, rad: L.rad, span });
+      },
+      step(k) {
+        const base = { plan: L.plan, sides: L.sides, span, g: L.g, split: L.split, touch, drag }, copies = L.plan === 0 ? 1 : L.plan === 1 ? 2 : 2 * L.sides;
+        const area = L.plan ? Math.PI * L.g[13] ** 2 * h * h : w * h, dose = area / (copies * n * n), sig = () => L.spread * m * .001;
+        for (; k-- > 0;) {
+          if (rank + 1 < plan.length && f >= plan[rank].till) { refine(); return this.step(k + 1); }
+          f++; const time = f / 60;
+          run(P.move, S[1], { ...base, S: S[0], T: T[0], frame: f, like: L.like, gain: (1 - L.keep) / 4, time }); S.reverse();
+          run(P.fade, T[1], { ...base, T: T[0], px: [1 / w, 1 / h], mixb: Math.min(1, sig() ** 2 / .5), gap: Math.max(1, sig() * 1.414), keep: L.keep, time }); T.reverse();
+          run(P.drop, T[0], { ...base, S: S[0], w: dose }, n * n);
+        }
+      },
+      view(target, cam) { const K = L.look; run(P.view, target, { T: T[0], plan: L.plan, sides: L.sides, span, res: [target.w, target.h], cam, pal: K.pal, tint: K.tint, expo: K.expo * (1 - L.keep), relief: K.relief, hue: K.hue, touch: [0, 0, 1, 0], drag: [0, 0] }); },
+      finger(x, y, dx, dy, power) { touch = [x, y, .07, power]; drag = [dx, dy]; },
+      many: () => n * n, steps: () => f, need: plan[plan.length - 1].till, free() { G.free([S, T]); S = T = null; n = w = h = 0; },
+    };
+  },
+};
+
+// ───────────── Nebula: the chaos game ─────────────
+// Every speck keeps jumping by one of a few rules, picked at random. No speck knows the picture: it was hiding in the rules.
+const nebula = {
+  letter: 'N', name: 'Nebula', need: 150, ink: 72, // the gene that turns it into ink on paper, if it is small
+  law(r) {
+    const plan = r.pick([0, 0, 0, 0, 1, 1, 1, 2]), sides = r.pick([2, 3, 4, 5, 6, 8]), K = r.pick([2, 3, 3, 3, 4, 4, 5]), favour = r.pick([0, 0, 0, 1, 2, 3, 4, 9, 10, 11, 13, 13, 15, 16, 17, 20, 22, 23]), A = [], V = []; let sum = 0;
+    for (let i = 0; i < 5; i++) {
+      const t = r.u(0, 6.2832), s = r.log(.35, 1.15), q = s * r.log(.5, 1.3), lean = r.u(-.5, .5), x = r.u(-.9, .9), y = r.u(-.9, .9);
+      const own = r.chance(.45), bend = r.u(0, 25), w = r.u(.7, 1.1), two = r.chance(.4), second = r.u(0, 25), mix = r.u(-.25, .5), odds = r.log(.3, 1);
+      if (i < K) sum += odds;
+      A.push(s * Math.cos(t), -q * Math.sin(t + lean), x, s * Math.sin(t), q * Math.cos(t + lean), y);
+      V.push(own ? Math.floor(bend) : favour, two ? w * .6 : w, Math.floor(second), two ? w * mix : 0, odds, i / Math.max(1, K - 1) * .9 + .05);
+    }
+    for (let i = 0; i < K; i++) V[i * 6 + 4] /= sum;
+    A.fill(0, K * 6); V.fill(0, K * 6); // rules that aren't used
+    // rules that shrink too much leave only dust: open them up until the copies can fill a shape
+    let area = 0; for (let i = 0; i < K; i++) area += Math.abs(A[i * 6] * A[i * 6 + 4] - A[i * 6 + 1] * A[i * 6 + 3]);
+    const open = Math.max(1, Math.sqrt(.9 / area)); for (let i = 0; i < 30; i++) if (i % 3 < 2) A[i] *= open;
+    const off = r.u(0, 1), sway = r.maybe(.8, r.u(.02, .1)), paper = r.chance(.08), pal = (paper ? r.pick(INK) : r.pick(GLOW)), flip = r.chance(.5), gain = r.log(.5, 2), gam = r.u(1.1, 1.9), glow = r.u(.05, .35), stars = r.maybe(.35, r.u(.3, 1));
+    return { plan, sides, K, A, V, off, sway, paper, look: { pal: flip ? [pal[0], ...pal.slice(1).reverse()] : pal, gain, gam, glow: paper ? 0 : glow, stars: paper ? 0 : stars } };
+  },
+  say: (L, sim) => `${sim.many().toLocaleString('en')} specks, each jumping by one of ${L.K} rules picked at random, every frame. No speck knows the picture. It was hiding in the rules.`,
+  make(G, size) {
+    const MAPS = GLSL_HASH + `
+uniform int plan,K; uniform float sides; uniform float A[30],V[30]; uniform vec4 frame4; uniform float born,time,sway; uniform vec2 bend;
+vec2 vary(int k,vec2 p,float r1){ float q=dot(p,p),r=sqrt(q)+1e-6,a=atan(p.x,p.y),b=atan(p.y,p.x);
+ if(k==0) return p; if(k==1) return sin(p); if(k==2) return p/(q+1e-3); if(k==3) return vec2(p.x*sin(q)-p.y*cos(q),p.x*cos(q)+p.y*sin(q)); if(k==4) return vec2((p.x-p.y)*(p.x+p.y),2.*p.x*p.y)/r;
+ if(k==5) return vec2(a/3.14159,r-1.); if(k==6) return r*vec2(sin(a+r),cos(a-r)); if(k==7) return r*vec2(sin(a*r),-cos(a*r)); if(k==8) return a/3.14159*vec2(sin(3.14159*r),cos(3.14159*r)); if(k==9) return vec2(cos(a)+sin(r),sin(a)-cos(r))/r;
+ if(k==10) return vec2(sin(a)/r,r*cos(a)); if(k==11) return vec2(sin(a)*cos(r),cos(a)*sin(r)); if(k==12){ float m=sin(a+r),n=cos(a-r); m=m*m*m; n=n*n*n; return r*vec2(m+n,m-n); }
+ if(k==13){ float t=a*.5+(r1<.5?0.:3.14159265); return sqrt(r)*vec2(cos(t),sin(t)); } if(k==14) return vec2(p.x<0.?2.*p.x:p.x,p.y<0.?p.y*.5:p.y); if(k==15) return 2./(r+1.)*p.yx; if(k==16) return p+.3*sin(tan(clamp(3.*p.yx,-20.,20.)));
+ if(k==17) return exp(min(p.x-1.,3.))*vec2(cos(3.14159*p.y),sin(3.14159*p.y)); if(k==18) return pow(r,sin(a))*vec2(cos(a),sin(a)); if(k==19) return vec2(cos(3.14159*p.x)*cosh(min(abs(p.y),4.)),-sin(3.14159*p.x)*sinh(clamp(p.y,-4.,4.))); if(k==20) return 4./(q+4.)*p; if(k==21) return vec2(sin(p.x),p.y);
+ if(k==22){ float t=(b+6.2831853*floor(r1*3.))/3.; return pow(r,1./3.)*vec2(cos(t),sin(t)); } if(k==23){ float t=(b+6.2831853*floor(r1*5.))/5.; return pow(r,-.6)*vec2(cos(t),sin(t)); } return r*(.6+.4*sin(4.*a))*vec2(sin(a),cos(a)); }
+vec2 rule(int i,vec2 p,float r1){ int o=i*6; float w=sway*sin(time*.23+float(i)*1.7)+bend.x*(i==0?1.:-.4),c=cos(w),s=sin(w); vec2 q=vec2(A[o]*p.x+A[o+1]*p.y+A[o+2],A[o+3]*p.x+A[o+4]*p.y+A[o+5]); q=vec2(c*q.x-s*q.y,s*q.x+c*q.y)+(i==1?vec2(0,bend.y):vec2(0));
+ vec2 z=V[o+1]*vary(int(V[o]),q,r1); if(V[o+3]!=0.) z+=V[o+3]*vary(int(V[o+2]),q,r1); return z; }
+`;
+    const P = G.nebula ||= {
+      init: G.prog(MAPS + `uniform int seed; uniform vec2 span; out uvec4 o; void main(){ uvec3 k=uvec3(gl_FragCoord.xy,seed); vec2 u=vec2(hash(k),hash(k+91u))-.5; o=floatBitsToUint(vec4(u*span/frame4.z+frame4.xy,hash(k+177u),hash(k+311u))); }`),
+      move: G.prog(MAPS + `uniform usampler2D S; uniform int tick; out uvec4 o; void main(){ ivec2 id=ivec2(gl_FragCoord.xy); vec4 a=BITS(S,id); uint n=uint(id.x+id.y*textureSize(S,0).x); float r0=hash(uvec3(n,tick,3)),r1=hash(uvec3(n,tick,5)),r2=hash(uvec3(n,tick,9)); int k=K-1; float sum=0.; for(int i=0;i<K;i++){ sum+=V[i*6+4]; if(r0<sum){ k=i; break; } }
+ vec2 p=mix(a.xy,rule(k,a.xy,r1),born); float c=mix(a.z,V[k*6+5],.5*born); if(!(dot(p,p)<400.)){ p=(vec2(r1,r2)-.5)*2.; c=r0; } o=floatBitsToUint(vec4(p,c,a.w)); }`),
+      drop: G.prog('in vec4 c; out vec4 o; void main(){ o=c; }', MAPS + `uniform usampler2D S; uniform vec2 span; uniform int tick; uniform vec3 pal[5]; out vec4 c; void main(){ int n=gl_VertexID,W=textureSize(S,0).x; vec4 a=BITS(S,ivec2(n%W,n/W)); vec2 p=(a.xy-frame4.xy)*frame4.z;
+ if(plan>0){ float h=hash(uvec3(n,tick,21)); if(plan==1){ if(h<.5) p.x=-p.x; } else { float k=floor(h*sides*2.); if(k>=sides){ p.x=-p.x; k-=sides; } float t=6.2831853*k/sides; p=mat2(cos(t),sin(t),-sin(t),cos(t))*p; } }
+ float t=clamp(a.z,0.,1.)*3.; int i=int(min(floor(t),2.)); c=vec4(mix(pal[i+1],pal[i+2],t-float(i)),1.); gl_Position=vec4((p+vec2(0,frame4.w))/span*2.,0,1); gl_PointSize=1.; }`),
+      gather: G.prog(`uniform usampler2D H; uniform sampler2D F; uniform float a; out uvec4 o; void main(){ ivec2 i=ivec2(gl_FragCoord.xy); o=floatBitsToUint(BITS(H,i)*(1.-a)+texelFetch(F,i,0)*a); }`),
+      half: G.prog(`uniform usampler2D H; uniform sampler2D T; uniform bool first; out vec4 o; void main(){ ivec2 i=ivec2(gl_FragCoord.xy)*2; if(first){ ivec2 m=textureSize(H,0)-1; o=.25*(BITS(H,min(i,m))+BITS(H,min(i+ivec2(1,0),m))+BITS(H,min(i+ivec2(0,1),m))+BITS(H,min(i+1,m))); } else { ivec2 m=textureSize(T,0)-1; o=.25*(texelFetch(T,min(i,m),0)+texelFetch(T,min(i+ivec2(1,0),m),0)+texelFetch(T,min(i+ivec2(0,1),m),0)+texelFetch(T,min(i+1,m),0)); } }`),
+      // Where few specks land, look at a wider patch: thin gas comes out smooth while bright threads stay sharp
+      view: G.prog(GLSL_HASH + `uniform usampler2D H; uniform sampler2D D1,D2,D3; uniform vec2 res; uniform vec4 cam; uniform vec2 span; uniform vec3 ground; uniform float k,gam,paper,stars,many; out vec4 o;
+vec4 at(ivec2 i){ return BITS(H,clamp(i,ivec2(0),textureSize(H,0)-1)); }
+vec4 soft(sampler2D T,vec2 u,float cell){ vec2 s=vec2(textureSize(T,0)),p=u/cell-.5,i=floor(p),f=p-i; vec2 w0=(1.-f)*(1.-f)*(1.-f),w1=4.-6.*f*f+3.*f*f*f,w3=f*f*f,w2=6.-w0-w1-w3,g0=w0+w1,g1=w2+w3,a=(i-.5+w1/g0)/s,b=(i+1.5+w3/g1)/s; g0/=6.; g1/=6.;
+ return g0.y*(g0.x*textureLod(T,a,0.)+g1.x*textureLod(T,vec2(b.x,a.y),0.))+g1.y*(g0.x*textureLod(T,vec2(a.x,b.y),0.)+g1.x*textureLod(T,b,0.)); }
+// the finer picture counts where the wide one expects plenty of specks, or where the two clearly disagree: something sharp is close by
+// An empty patch says more than a full one, so gaps count sooner.
+float trust(float wide,float fine,float sure,float gap){ float e=wide*many,n=fine*many,d=(n-e)/sqrt(e+.5); return max(smoothstep(3.,26.,e),smoothstep(sure,sure*2.,d<0.?-d*gap:d)); }
+void main(){ vec2 s=vec2(textureSize(H,0)),p=(gl_FragCoord.xy-.5*res)/min(res.x,res.y)*cam.z; p.y+=cam.w; vec2 u=(p/span+.5)*s,v=u-.5; ivec2 i=ivec2(floor(v)); vec2 f=v-floor(v);
+ vec4 c3=soft(D3,u,8.),c2=soft(D2,u,4.),c1=soft(D1,u,2.),c0=mix(mix(at(i),at(i+ivec2(1,0)),f.x),mix(at(i+ivec2(0,1)),at(i+1),f.x),f.y);
+ vec4 c=mix(c3,c2,trust(c3.a*16.,c2.a*16.,1.15,2.5)); c=mix(c,c1,trust(c2.a*4.,c1.a*4.,1.35,2.2)); c=mix(c,c0,trust(c1.a,c0.a,1.9,1.));
+ float d=c.a*k,L=pow(log(1.+d)/5.,gam); vec3 hue=c.rgb/max(c.a,1e-7); vec3 col=ground*.6+hue*L*1.7+.25*max(0.,L-.75);
+ if(stars>0.){ for(int j=0;j<3;j++){ vec2 q=p*(38.+40.*float(j))+float(j)*19.,e=fract(q)-.5; float h=hash(q); col+=stars*step(.982,h)*exp(-dot(e,e)*60.)*pow(hash(q+7.),3.)*vec3(.8,.9,1.)*2.; } }
+ if(paper>.5){ float g=dot(hue,vec3(.3,.5,.2)); col=ground*.93*pow(clamp(mix(vec3(g),hue,1.25),.01,.97),vec3(2.8*pow(L,.8))); } // ink in water: each layer takes out more of the other colours
+ o=vec4(max(col,0.),1); }`),
+    };
+    const { run, gl } = G, n = size.n, span = [size.sx, size.sy], w = size.W, h = size.H; let L, f = 0, S, F, H, D, scouts, kept = 1, grain = 1, box = [0, 0, 1, 0], ok = false, cover = .1, bend = [0, 0], aim = [0, 0], turn = 0, pan = [0, 0, 1, 1, 0], moved = 0, seed0 = 0;
+    const sway = f => { const t = Math.max(0, f / 60 - 7); return t * t / (t + 4); }; // it stands still until it has been named, then slowly comes alive
+    const base = () => ({ plan: L.plan, sides: L.sides, K: L.K, A: L.A, V: L.V, sway: L.sway, frame4: [box[0] + pan[0] / box[2], box[1] + pan[1] / box[2], box[2] * pan[2] * pan[3], pan[4]], span, bend });
+    return {
+      reset(law, seed) {
+        L = law; f = 0; ok = false; bend = [0, 0]; aim = [0, 0]; moved = 0; seed0 = seed & 0x7fffffff; const my = ++turn;
+        if (!S) { scouts = G.pair(64, 64, 'bits'); S = G.pair(n, n, 'bits'); F = G.tex(w, h, 'half'); H = G.pair(w, h, 'bits'); D = [2, 4, 8].map(k => G.tex(Math.ceil(w / k), Math.ceil(h / k), 'half')); }
+        // a quick scouting run finds where the picture will be, so it can be framed. The same 4,096 scouts everywhere: a world looks the same in a dish and on the stage
+        box = [0, 0, .5, 0]; run(P.init, scouts[0], { ...base(), seed: seed0 });
+        for (let i = 1; i <= 30; i++) { run(P.move, scouts[1], { ...base(), S: scouts[0], born: 1, time: 0, tick: i }); scouts.reverse(); }
+        const m = 64;
+        G.read(scouts[0], m, m, b => {
+          if (my !== turn || !S) return; const X = [], Y = []; for (let i = 0; i < m * m; i++) { X.push(b[i * 4]); Y.push(b[i * 4 + 1]); }
+          const at = (a, t) => a.slice().sort((p, q) => p - q)[Math.floor(t * (a.length - 1))], x0 = at(X, .02), x1 = at(X, .98), y0 = at(Y, .02), y1 = at(Y, .98);
+          if (L.plan === 0) box = [(x0 + x1) / 2, (y0 + y1) / 2, .84 / Math.max(x1 - x0, y1 - y0, 1e-3), 0];
+          else { const cx = L.plan === 1 ? at(X, .5) * L.off : 0, cy = L.plan === 1 ? (y0 + y1) / 2 : 0, R = X.map((x, i) => Math.max(Math.abs(x - cx), Math.abs(Y[i] - cy))); box = [cx, cy, .44 / Math.max(at(R, .97), 1e-3), 0]; }
+          // how much of the frame it covers, to set the exposure
+          const bins = new Map(); for (let i = 0; i < X.length; i++) { const k = Math.floor((X[i] - box[0]) * box[2] * 32) * 999 + Math.floor((Y[i] - box[1]) * box[2] * 32); bins.set(k, (bins.get(k) || 0) + 1); }
+          let e = 0; for (const c of bins.values()) { const p = c / X.length; e -= p * Math.log(p); } cover = Math.exp(e) / 1024;
+          run(P.init, S[0], { ...base(), seed: seed0 }); H.forEach(G.clear); ok = true;
+        });
+      },
+      step(k, quick) {
+        if (!ok) return 0; let done = 0;
+        for (; k-- > 0; done++) {
+          f++; const born = quick ? 1 : Math.min(1, (f / 85) ** 2); bend = bend.map((b, i) => b + (aim[i] - b) * .12); if (Math.abs(aim[0] - bend[0]) + Math.abs(aim[1] - bend[1]) > .002) moved = 10;
+          run(P.move, S[1], { ...base(), S: S[0], born, time: quick ? 0 : sway(f), tick: f + 40 }); S.reverse();
+          G.clear(F); run(P.drop, F, { ...base(), S: S[0], tick: f, pal: L.look.pal }, n * n);
+          const calm = L.sway && !quick && f > 420 ? .03 : .012; kept = born < 1 ? 4 : moved > 0 ? 8 : quick && f <= 20 ? 1 : Math.min(kept + 1, 1 / calm); const a = 1 / kept; grain = quick ? 1 : 1 + 400 * (1 - born) ** 2; moved--;
+          run(P.gather, H[1], { H: H[0], F, a: f === 1 || (quick && f === 20) ? 1 : a }); H.reverse();
+        }
+        return done;
+      },
+      view(target, cam, moving, square) { cam = square ? [0, 0, pan[3], pan[4]] : [0, 0, 1, 0]; const K = L.look, px = w * h / (span[0] * span[1]); D.forEach((t, i) => run(P.half, t, { H: H[0], T: D[i - 1] || D[2], first: !i })); run(P.view, target, { H: H[0], D1: D[0], D2: D[1], D3: D[2], many: kept * grain, res: [target.w, target.h], cam, span, ground: K.pal[0], k: K.gain * px / (n * n) * (.25 + 3.2 * Math.min(.6, cover)) * 3.2, gam: K.gam, paper: L.paper ? 1 : 0, stars: K.stars }); },
+      // x, y, z: where the viewer looks; fit, lift: how the picture sits on the screen
+      look(x, y, z, fit = 1, lift = 0) { const to = [x, y, z, fit, lift]; if (to.some((v, i) => Math.abs(v - pan[i]) > 1e-4)) { pan = to; moved = 14; } }, ownZoom: true,
+      finger(x, y, dx, dy, power) { aim = power > 0 ? [Math.max(-1.2, Math.min(1.2, aim[0] + dx * 2.2)), Math.max(-.8, Math.min(.8, aim[1] + dy * 1.6))] : aim; },
+      many: () => n * n, steps: () => f, free() { turn++; if (S) G.free([scouts, S, F, H, D]); S = F = H = D = scouts = null; },
+    };
+  },
+};
+
+// ───────────── Tissue: layered Turing patterns ─────────────
+// Each spot copies its near neighbours and opposes the ones farther out, at several sizes at once. The calmest size wins.
+const tissue = {
+  letter: 'T', name: 'Tissue', need: 170,
+  law(r) {
+    const plan = r.pick([0, 0, 0, 1, 1, 1, 2]), sides = r.pick([2, 3, 4, 5, 6]), N = r.pick([2, 3, 3, 4, 4, 5]), six = [0, 1, 2, 3, 4, 5];
+    const rank = six.map(() => r.u(0, 1)), pull = six.map(() => r.log(.6, 1.7)), mirror = six.map(l => r.chance(l >= 3 ? .9 : .35)), dye = six.map(() => r.pick([1, 2, 2, 3, 3, 4]));
+    const lv = six.slice().sort((a, b) => rank[b] - rank[a]).slice(0, N).sort((a, b) => a - b), pad = (a, z) => a.concat(Array(8 - a.length).fill(z));
+    const big = r.log(.02, .09), small = r.log(.01, .05), amt = lv.map((l, i) => big + (small - big) * (1 - i / Math.max(1, N - 1))), ease = r.u(.6, 1.2);
+    const mode = r.pick([0, 0, 0, 1, 1, 2]), dark = r.pick(GLOW), light = r.pick(PAPER), second = r.pick(GLOW), two = r.chance(.5), pal = mode === 2 ? light : dark;
+    const rim = r.maybe(.5, r.u(.33, .45)), dive = r.maybe(.35, r.log(.0006, .0026)), spin = r.maybe(.15, r.u(-.003, .003)), rate = r.log(.01, .08);
+    const shine = r.u(.03, .2), look = { mode, ground: mode === 2 ? pal[0] : pal[0].map((v, i) => v * .5 + pal[1][i] * .16), relief: r.log(1, 4.5), gloss: r.maybe(.7, r.u(.1, .9)), ao: r.log(.4, 2), dye: r.u(0, .5), blur: r.maybe(.7, r.u(.4, 1)), glow: mode === 2 ? 0 : shine };
+    const col = lv.map((l, i) => two && i % 2 ? second[dye[l]] : pal[dye[l]]);
+    return { plan, sides, N, lv: pad(lv, 0), amt: pad(amt, 0), sym: pad(lv.map(l => plan && mirror[l] ? 1 : 0), 0), bias: pad(lv.map(l => pull[l]), 1), col: pad(col, [0, 0, 0]), leak: 1 / (1 + Math.max(...amt) * ease), rate, dive, spin, rim: plan ? rim : 0, paper: mode === 2, look };
+  },
+  say: L => `Every spot copies its close neighbours and opposes the ones farther out, at ${L.N} sizes at once. Nothing else is going on.`,
+  make(G, size) {
+    const LAYERS = `uniform sampler2D L0,L1,L2,L3,L4,L5,L6,L7,L8;
+float tap(sampler2D T,vec2 uv){ vec2 s=vec2(textureSize(T,0)),p=uv*s-.5,i=floor(p),f=p-i; vec2 w0=(1.-f)*(1.-f)*(1.-f),w1=4.-6.*f*f+3.*f*f*f,w3=f*f*f,w2=6.-w0-w1-w3,g0=w0+w1,g1=w2+w3,a=(i-.5+w1/g0)/s,b=(i+1.5+w3/g1)/s; g0/=6.; g1/=6.;
+ return g0.y*(g0.x*textureLod(T,a,0.).a+g1.x*textureLod(T,vec2(b.x,a.y),0.).a)+g1.y*(g0.x*textureLod(T,vec2(a.x,b.y),0.).a+g1.x*textureLod(T,b,0.).a); }
+float level(int i,vec2 uv){ if(i<=0) return textureLod(L0,uv,0.).a; if(i==1) return tap(L1,uv); if(i==2) return tap(L2,uv); if(i==3) return tap(L3,uv); if(i==4) return tap(L4,uv); if(i==5) return tap(L5,uv); if(i==6) return tap(L6,uv); if(i==7) return tap(L7,uv); return tap(L8,uv); }
+`;
+    const P = G.tissue ||= {
+      init: G.prog(GLSL_HASH + `uniform int seed,N; uniform vec2 res; uniform vec3 col[8]; out vec4 o; void main(){ uvec3 k=uvec3(ivec3(ivec2(gl_FragCoord.xy)-ivec2(res)/2+128,seed)); o=vec4(col[int(hash(k+5u)*float(N))],hash(k)*2.-1.); }`),
+      half: G.prog(`uniform sampler2D T; uniform vec2 px; out vec4 o; void main(){ vec2 u=gl_FragCoord.xy*px,h=px*.375; o=.25*(textureLod(T,u-h,0.)+textureLod(T,u+h,0.)+textureLod(T,u+vec2(h.x,-h.y),0.)+textureLod(T,u+vec2(-h.x,h.y),0.)); }`),
+      grow: G.prog(GLSL_HASH + GLSL_BODY + LAYERS + `uniform vec2 res,into; uniform int N,tick,shift; uniform float lv[8],amt[8],sym[8],bias[8]; uniform vec3 col[8]; uniform float leak,rate,dive,spin,rim; out vec4 o;
+void main(){ vec2 p=(gl_FragCoord.xy/res-.5)*span; float k=near(p); p-=pushed(p); float c=cos(spin),s=sin(spin); vec2 z=into+mat2(c,s,-s,c)*(p-into)*(1.-dive),q=z/span+.5,fu=fold(z)/span+.5; vec4 me=textureLod(L0,q,0.);
+ float best=1e9,dv=0.; vec3 cc=me.rgb; for(int i=0;i<N;i++){ vec2 w=sym[i]>.5?fu:q; int l=int(lv[i])+shift; float a=level(l,w),b=level(l+1,w),v=abs(a-b)*bias[i]; if(v<best){ best=v; dv=a>b?amt[i]:-amt[i]; cc=col[i]; } }
+ float h=(me.a+dv)*leak; if(k>.02) h=mix(h,hash(uvec3(gl_FragCoord.xy,tick))*2.-1.,min(1.,k)); float R=length(p); if(rim>0.) h=mix(h,-1.,smoothstep(rim,rim+.05,R)*.2); o=vec4(mix(me.rgb,cc,rate),clamp(h,-1.,1.)); }`),
+      view: G.prog(GLSL_HASH + LAYERS + `uniform int mode,plan,shift; uniform vec2 res,span; uniform vec4 cam; uniform float relief,gloss,ao,rim,dye,blur; uniform vec3 ground; out vec4 o;
+vec2 slope(int i,vec2 q,vec2 e){ i+=i>0?shift:0; return vec2(level(i,q+vec2(e.x,0))-level(i,q-vec2(e.x,0)),level(i,q+vec2(0,e.y))-level(i,q-vec2(0,e.y))); }
+void main(){ vec2 p=(gl_FragCoord.xy-.5*res)/min(res.x,res.y); p.y-=cam.w; p=p/cam.z+cam.xy; vec2 q=p/span+.5,e=1./(256.*span); float fine=float(1<<shift),R=length(p),soft=blur*clamp((R-.2)*2.2,0.,1.);
+ vec4 c=mix(textureLod(L0,q,0.),shift==0?textureLod(L2,q,0.):shift==1?textureLod(L3,q,0.):textureLod(L4,q,0.),soft); vec2 g0=slope(0,q,e/fine)*pow(fine,.75),g=(g0*.9*(1.-soft)+slope(2,q,e*3.)*.9+slope(3,q,e*6.)*.7*soft)*relief; vec3 n=normalize(vec3(-g,1.)),L=normalize(vec3(-.55,.65,.55)),H=normalize(L+vec3(0,0,1));
+ float h=c.a*.5+.5,dif=max(0.,dot(n,L)),cav=clamp(1.+(c.a-level(3+shift,q))*ao,.15,1.6); vec3 col;
+ if(mode==1){ float edge=pow(1.-n.z,.9),l=(.02+.16*dif*cav+.34*edge)*cav*mix(.3,1.,smoothstep(-.1,.8,h)); l=l*l*3.2+l*.35; l*=1.+(hash(gl_FragCoord.xy)-.5)*.12; col=mix(vec3(l)*vec3(1.,.985,.95),l*c.rgb*2.6,dye); }
+ else if(mode==2){ float body=smoothstep(-.2,.9,h),wall=smoothstep(.05,.9,length(g)*.5); col=ground*exp(-(body*(1.05-c.rgb)*1.25+wall*(1.1-c.rgb*.6)*.75)); }
+ else { float low=smoothstep(-.1,.9,h); vec3 a=mix(ground,c.rgb,low); col=a*(.18+1.3*dif)*cav+gloss*pow(max(0.,dot(n,H)),60.)*.8+gloss*.12*pow(1.-n.z,2.)*vec3(.6,.8,1.)+a*a*.3*smoothstep(0.,-.6,dot(n.xy,L.xy)); }
+ if(rim>0.){ vec3 bg=mode==2?ground:ground*.2; col=mix(col,bg,smoothstep(rim,rim+.035,R)); } o=vec4(max(col,0.),1); }`),
+    };
+    const { run } = G, plan = size.grow; let L, V, Y = [], span, w, h, f = 0, rank = 0, shift = 0, fine = null, rush = 0, into = [0, 0], touch = [0, 0, .05, 0], drag = [0, 0];
+    const stack = () => { const o = { L0: V[0] }; Y.forEach((t, i) => o['L' + (i + 1)] = t); return o; };
+    const pyramid = () => { let s = V[0]; for (const t of Y) { run(P.half, t, { T: s, px: [1 / t.w, 1 / t.h] }); s = t; } };
+    function shape(m) {
+      shift = Math.round(Math.log2(m / 256)); const k = 1 << shift, W = Math.round(4 * span[0]) * 64 * k, H = Math.round(4 * span[1]) * 64 * k;
+      if (W !== w || H !== h) { if (V) G.free([V, Y]); V = G.pair(w = W, h = H, 'half', true); Y = []; let a = W, b = H; for (let i = 0; i < 8; i++) Y.push(G.tex(a = Math.max(1, a >> 1), b = Math.max(1, b >> 1), 'half', true)); }
+      // a big version has room for finer wrinkles, if this tissue is wrinkled at all
+      const extra = L.lv[0] <= 1 ? shift : 0, cut = (a, more) => more.slice(0, extra).concat(a).slice(0, 8), i = L.lv[0];
+      fine = { N: L.N + extra, lv: cut(L.lv, shift === 2 ? [-2, -1] : [-1]), amt: cut(L.amt, shift === 2 ? [L.amt[0] * .35, L.amt[0] * .5] : [L.amt[0] * .5]), sym: cut(L.sym, [L.sym[0], L.sym[0]]), bias: cut(L.bias, [L.bias[0] * 1.15, L.bias[0] * 1.1]), col: cut(L.col, [L.col[0], L.col[0]]) };
+    }
+    function refine() { const v = V, y = Y; V = null; w = h = 0; Y = []; shape(plan[++rank].m); run(G.enlarge, V[0], { T: v[0], px: [1 / w, 1 / h] }); G.free([v, y]); pyramid(); }
+    return {
+      reset(law, seed) {
+        L = law; f = 0; rank = 0; rush = 0; into = [0, 0]; span = L.rim > 0 ? [1, 1] : [Math.ceil(size.sx * 4 - .01) / 4, Math.ceil(size.sy * 4 - .01) / 4]; // without an outline it fills the window
+        shape(plan[0].m);
+        run(P.init, V[0], { seed: seed & 0x7fffffff, res: [w, h], col: L.col, N: L.N }); pyramid();
+      },
+      step(k) {
+        for (; k-- > 0;) { if (rank + 1 < plan.length && f >= plan[rank].till) refine(); f++; rush *= .96; run(P.grow, V[1], { ...stack(), plan: L.plan, sides: L.sides, span, touch, drag, res: [w, h], into, ...fine, tick: f, shift, leak: L.leak, rate: L.rate, dive: (f > 60 ? Math.max(L.dive, f > this.need ? size.drift || 0 : 0) : 0) + rush, spin: L.spin, rim: rush > .0015 ? 0 : L.rim }); V.reverse(); pyramid(); }
+      },
+      view(target, cam) { const K = L.look; run(P.view, target, { ...stack(), plan: L.plan, shift, mode: K.mode, res: [target.w, target.h], span, cam, relief: K.relief, gloss: K.gloss, ao: K.ao, rim: rush > .0015 ? 0 : L.rim, dye: K.dye, blur: K.blur, ground: K.ground }); },
+      wheel(d, x, y) { rush = Math.max(-.02, Math.min(.03, rush + d * .004)); if (!L.plan) into = [x, y]; }, ownZoom: true,
+      finger(x, y, dx, dy, power) { touch = [x, y, .05, power]; drag = [dx * .8, dy * .8]; },
+      steps: () => f, need: plan[plan.length - 1].till, free() { G.free([V, Y]); V = null; Y = []; w = h = 0; },
+    };
+  },
+};
+
+// ───────────── Land: erosion ─────────────
+// Static is raw rock. It rises, rain runs downhill, and running water cuts valleys. The patch wraps around, so you can fly forever.
+const SKY = [['#1d4f9c', '#b4cfe8', '#fff3dc', .6, 0], ['#27407a', '#e9ad86', '#ffb36b', .2, 0], ['#1a1f4b', '#cf7f82', '#ff9a6a', .14, 0], ['#060b24', '#1c2c55', '#9db6ff', .5, 1.2], ['#3a2a5e', '#c795bb', '#ffd0c0', .28, 0], ['#33565a', '#cfd8bf', '#fff0c0', .4, 0], ['#3f5f86', '#dfe3e6', '#fff6ea', .45, 0]]
+  .map(([zen, hor, sun, high, stars]) => ({ zen: rgb(zen), hor: rgb(hor), sun: rgb(sun), high, stars }));
+const SOIL = [['#52692f', '#857b6e', '#c9b68c', '#0c4356', '#4d7f92', 0], ['#7b6f3c', '#a0684c', '#d9ad7c', '#155a63', '#5f8c90', 0], ['#3f5c48', '#666b75', '#9a9a90', '#12384e', '#6590a6', 0], ['#8a4066', '#675588', '#d9a0b0', '#1a6a70', '#58c8b8', 0], ['#2a2320', '#3a302d', '#4a3a34', '#1a0d0c', '#ff5a14', 1], ['#dfe6ee', '#6f7a88', '#c9d4de', '#1d5f86', '#a9d4ea', 0], ['#b98a3e', '#b5794a', '#e8cf9a', '#1f6d72', '#4f9a96', 0], ['#2f5a3a', '#4f5a52', '#8f9a7c', '#0b3a3c', '#4b8a80', 0]]
+  .map(([grass, rock, sand, sea, river, hot]) => ({ grass: rgb(grass), rock: rgb(rock), sand: rgb(sand), sea: rgb(sea), river: rgb(river), hot }));
+const land = {
+  letter: 'L', name: 'Land', need: 600,
+  law(r) {
+    const sky = r.pick(SKY), soil = r.pick(SOIL), a = r.u(0, 6.2832), side = r.u(.5, 2.4) * (r.chance(.5) ? 1 : -1), high = sky.high * r.u(.8, 1.3), K = r.log(.05, .2);
+    const up = { base: r.pick([2, 2, 3, 3, 4]), warp: r.u(.1, .5), ridge: r.u(0, 1), land: r.u(.5, .85), rough: r.u(.05, .5) };
+    const rest = { ex: r.u(2, 6), K, m: r.u(.43, .53), kd: r.log(.003, .03), lift: K * r.log(3, 8) / 256, talus: r.u(.8, 1.5), snow: r.chance(.68) ? r.u(.04, .15) : (r.u(0, 1), 9) };
+    const cam = { x: r.u(0, 1), y: r.u(0, 1), a, h: r.log(.035, .1), p: r.u(-.3, -.1), f: r.u(1.25, 1.8) };
+    return { plan: 0, up, ...rest, sun: [Math.cos(a + side), Math.sin(a + side), high], cam, look: { zen: sky.zen, hor: sky.hor, sunCol: sky.sun, stars: sky.stars, fogk: r.log(.15, .6), mist: r.maybe(.6, r.log(.3, 3)), grass: soil.grass, rock: soil.rock, sand: soil.sand, seaCol: soil.sea, river: soil.river, hot: soil.hot, glow: .06 } };
+  },
+  say: (L, sim) => `The static is raw rock. It rises, rain runs downhill, and running ${L.look.hot ? 'lava' : 'water'} cuts the valleys, ${sim.need} rounds of it.`,
+  make(G, size) {
+    const P = G.land ||= {
+      up: G.prog(GLSL_HASH + `uniform float seed,base,warp,ridge,land,rough; uniform vec2 res; out uvec4 o;
+float ring(vec2 p,float P,float s){ vec2 i=floor(p),f=p-i; f=f*f*f*(f*(f*6.-15.)+10.); vec2 a=mod(i,P)+s,b=mod(i+1.,P)+s; return mix(mix(hash(a),hash(vec2(b.x,a.y)),f.x),mix(hash(vec2(a.x,b.y)),hash(b),f.x),f.y); }
+float rolls(vec2 p,float P,float s,int n){ float a=.5,t=0.,w=0.; for(int i=0;i<n;i++){ t+=a*ring(p*P,P,s); w+=a; P*=2.; a*=.5; s+=37.; } return t/w; }
+void main(){ vec2 p=gl_FragCoord.xy/res,w=p+warp*(vec2(rolls(p,3.,seed+200.,3),rolls(p,3.,seed+400.,3))-.5); float a=rolls(w,base,seed,3),r=1.-abs(2.*rolls(w,base,seed+90.,3)-1.),u=mix(a,r*r,ridge); u=smoothstep(1.-land,1.42-land,u*1.25)*(1.-rough+2.*rough*rolls(p,9.,seed+50.,3)); o=floatBitsToUint(vec4(u,.45+1.1*rolls(p,14.,seed+70.,3),0,1)); }`),
+      init: G.prog(GLSL_HASH + `uniform float seed; out uvec4 o; void main(){ o=floatBitsToUint(vec4(hash(gl_FragCoord.xy+seed*71.)*.05-.015,1,0,0)); }`),
+      flow: G.prog(`uniform usampler2D Z; uniform float ex; out uvec4 o; void main(){ ivec2 i=ivec2(gl_FragCoord.xy),m=textureSize(Z,0); vec4 c=BITS(Z,i); float s=0.,lo=1e9; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ if(x==0&&y==0)continue; float q=BITS(Z,(i+ivec2(x,y)+m)%m).r,d=(x!=0&&y!=0)?1.4142:1.; s+=pow(max(1e-9,c.r-q)/d,ex)*step(q,c.r); lo=min(lo,q); } o=floatBitsToUint(vec4(c.r<=lo&&c.r>0.?lo+1e-5:c.r,c.g,s,0)); }`),
+      cut: G.prog(`uniform usampler2D Z,U; uniform float ex,K,m,kd,lift,talus; out uvec4 o; void main(){ ivec2 i=ivec2(gl_FragCoord.xy),b=textureSize(Z,0); vec4 c=BITS(Z,i),u=BITS(U,i); float a=1.,zr=c.r,best=0.,dr=1.,lap=0.;
+ for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ if(x==0&&y==0)continue; vec4 q=BITS(Z,(i+ivec2(x,y)+b)%b); float d=(x!=0&&y!=0)?1.4142:1.; if(q.r>c.r&&q.b>1e-30) a+=q.g*min(1.,pow((q.r-c.r)/d,ex)/q.b); float s=(c.r-q.r)/d; if(s>best){ best=s; zr=q.r; dr=d; } lap+=(q.r-c.r)*(d>1.?.5:1.)/3.; }
+ float z; if(u.r<=0.) z=mix(c.r,-.03,.01)+.2*lap; else { float k=K*u.g*pow(a,m)/dr; z=(c.r+lift*u.r+k*max(zr,0.))/(1.+k)+kd*lap; z=max(min(z,zr+talus*dr/float(b.x)),-.03); } o=floatBitsToUint(vec4(z,mix(c.g,a,.9),0,0)); }`),
+      more: G.prog(GLSL_HASH + `uniform usampler2D Z; uniform float big; out uvec4 o; vec4 w4(float f){ return vec4(f*(-.5+f*(1.-.5*f)),1.+f*f*(-2.5+1.5*f),f*(.5+f*(2.-1.5*f)),f*f*(-.5+.5*f)); }
+void main(){ ivec2 m=textureSize(Z,0); vec2 p=gl_FragCoord.xy/big-.5,i=floor(p),f=p-i; vec4 wx=w4(f.x),wy=w4(f.y),c=vec4(0); for(int y=0;y<4;y++)for(int x=0;x<4;x++) c+=BITS(Z,(ivec2(i)+ivec2(x-1,y-1)+m)%m)*wx[x]*wy[y]; o=floatBitsToUint(vec4(c.r+(hash(gl_FragCoord.xy)-.5)*.0012*step(0.,c.r),max(1.,c.g*big*big),0,0)); }`),
+      pack: G.prog(`uniform usampler2D Z; uniform vec3 sun; out vec4 o; float H(ivec2 i){ ivec2 m=textureSize(Z,0); return BITS(Z,(i%m+m)%m).r; } void main(){ float n=float(textureSize(Z,0).x); ivec2 i=ivec2(gl_FragCoord.xy); float h=H(i),sh=1.,t=sun.z/length(sun.xy); vec2 d=normalize(sun.xy); for(int k=1;k<64;k++){ float r=float(k)*(1.+float(k)*.035)*n/256.,over=(H(i+ivec2(d*r))-h)*n-t*r; sh=min(sh,1.-clamp(over/(.6+r*.1),0.,1.)); } o=vec4(h,vec2(H(i+ivec2(1,0))-H(i-ivec2(1,0)),H(i+ivec2(0,1))-H(i-ivec2(0,1)))*.5*n,sh); }`),
+      wet: G.prog(`uniform usampler2D Z; out vec4 o; void main(){ ivec2 i=ivec2(gl_FragCoord.xy),m=textureSize(Z,0); float a=0.,b=0.,h=BITS(Z,i).r,n=float(m.x)/256.; for(int y=-3;y<4;y++)for(int x=-3;x<4;x++){ vec4 q=BITS(Z,(i+ivec2(x,y)+m)%m); if(abs(x)<2&&abs(y)<2) a=max(a,q.g*(x==0&&y==0?1.:.5)); b+=q.r/49.; } o=vec4(log(a/(n*n)+1.),(h-b)*n,0,1); }`),
+      high: G.prog(`uniform usampler2D Z; out uvec4 o; void main(){ int s=textureSize(Z,0).x/32; ivec2 i=ivec2(gl_FragCoord.xy)*s; float m=0.; for(int y=0;y<s;y++)for(int x=0;x<s;x++) m=max(m,BITS(Z,i+ivec2(x,y)).r); o=floatBitsToUint(vec4(m,0,0,0)); }`),
+      view: G.prog(GLSL_HASH + `uniform sampler2D P,W; uniform vec2 res; uniform vec3 sun,eye,sunCol,zen,hor,rock,grass,sand,seaCol,river; uniform float snow,cells,fogk,mist,focal,time,hot,stars,top,born,lift; uniform mat3 way; out vec4 o;
+vec4 T(vec2 p){ return textureLod(P,p,0.); }
+vec3 sky(vec3 d){ float t=clamp(d.z,0.,1.),s=max(0.,dot(d,sun)); vec3 c=mix(hor,zen,pow(t,.5)); c+=sunCol*(.3*pow(s,6.)+.7*pow(s,60.)+12.*smoothstep(.9993,.9997,s)); if(stars>0.&&d.z>0.){ vec2 q=d.xy/(d.z+.35)*210.; float h=hash(q); vec2 f=fract(q)-.5; c+=stars*step(.988,h)*smoothstep(.04,.4,d.z)*pow(hash(q+9.),3.)*exp(-dot(f,f)*30.)*3.; }
+ float k=smoothstep(.48,.85,fbm(d.xy/(d.z+.14)*1.5+3.+time*.01)); return mix(c,hor*.55+sunCol*.5,k*.5*smoothstep(0.,.22,d.z)); }
+// Small ribs and gullies that run downhill, made of little waves that each follow the slope where they start
+vec3 ribs(vec2 p,float size,float amount){ vec2 q=p*size,i=floor(q),f=q-i; vec3 s=vec3(0); float w=0.; for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ vec2 o=vec2(x,y),c=i+o,d=f-o-vec2(hash(c),hash(c+71.)); vec2 g=T((c+.5)/size).gb; float st=length(g); vec2 a=vec2(-g.y,g.x)/(st+.08); float k=exp(-2.2*dot(d,d)),ph=dot(d,a)*5.2+6.2831853*hash(c+13.)*.35; s+=k*min(1.,st*1.5)*vec3(cos(ph),-sin(ph)*5.2*a); w+=k; } return s/w*amount; }
+vec3 ground(vec3 p,float t,out vec3 n){ vec4 a=T(p.xy); vec2 w=textureLod(W,p.xy,0.).rg,q=p.xy*1500.; float near=1./(1.+t*7.),det=1./(1.+t*1.5),d1=fbm(p.xy*70.),d2=fbm(p.xy*330.+7.),h=p.z;
+ vec3 r1=ribs(p.xy,70.,1.)*det,r2=ribs(p.xy+.37,190.,1.)*mix(near,det,.4),r3=ribs(p.xy+.71,520.,1.)*near; float rib=r1.x*.5+r2.x*.35+r3.x*.3;
+ vec2 g=a.gb+r1.yz*.13+r2.yz*.15+r3.yz*.17+(vec2(fbm(p.xy*130.+3.),fbm(p.xy*130.+31.))-.48)*.5*det+(vec2(noise(q),noise(q+50.))-.5)*.7*near; n=normalize(vec3(-g,1.));
+ float crest=clamp(w.y*150.,-.6,1.),sl=1.-normalize(vec3(-a.gb,1.)).z+.3*max(0.,crest),beds=noise(vec2(h*420.+d1*5.,d1*3.))*.6+noise(vec2(h*1500.+d2*6.,d2*4.))*.4*near+.2;
+ vec3 r=rock*(.5+d1)*(.6+.75*beds)*(.5+d2)*(1.+.55*rib); float green=1.-smoothstep(.10,.27,sl+.16*(d1-.5)+h*.5+.05*rib); vec3 veg=grass*(.5+1.5*d2*d1);
+ // woods: one small crown per cell, lit from the sun's side, merging into a darker green far away
+ float woods=green*smoothstep(.46,.60,fbm(p.xy*26.+5.)+.10*(d2-.5))*smoothstep(.006,.014,h); vec2 cq=p.xy*1100.+vec2(d1,d2)*5.,ci=floor(cq),cf=cq-ci-.5-(vec2(hash(ci),hash(ci+9.))-.5)*.56; float cr=.10+.16*hash(ci+3.),crown=smoothstep(cr,cr*.55,length(cf)),lit=.55+.75*dot(cf/cr,normalize(sun.xy)),show=smoothstep(.4,.10,t);
+ veg=mix(veg,grass*mix(.42,mix(.55,.28+.5*lit,crown)*mix(1.,.45,(1.-crown)*.8),show),woods*.85);
+ vec3 c=mix(r,veg,green); c=mix(sand*(.75+.5*d2),c,smoothstep(.002,.009+.008*d1,h)); c=mix(c,vec3(.86,.9,.96),smoothstep(snow-.025,snow+.03,h+.05*(d1-.5)-sl*.05)*smoothstep(.5,.28,sl+.1*(d2-.5)+.06*rib));
+ float rv=smoothstep(5.6,7.,w.x)*smoothstep(.30,.1,sl)*step(.001,h); c=mix(c,river,rv*.8)*clamp(1.+w.y*30.+.18*rib,.3,1.4)+hot*rv*river*8.; if(born<1.) c=mix(vec3(hash(p.xy*cells)),c,born); return c; }
+float haze(float t,float z,float dz){ float a=mist*exp(-14.*max(z,0.)),e=14.*dz*t,i=abs(e)>1e-3?(1.-exp(-e))/e:1.; return 1.-exp(-t*(fogk+a*max(i,0.))); }
+void main(){ vec2 uv=(gl_FragCoord.xy*2.-res)/min(res.x,res.y); uv.y-=lift*2.; vec3 d=normalize(way*vec3(uv,focal)),c=sky(d),p; float t=0.,hit=-1.; if(eye.z>top&&d.z<0.) t=(eye.z-top)/-d.z; float prev=t; bool on=false;
+ for(int i=0;i<160;i++){ p=eye+d*t; if(p.z>top&&d.z>=0.) break; float dh=p.z-T(p.xy).r; if(dh<.0005*t+.00005){ on=true; break; } prev=t; t+=max(dh*.45,.0008+.0013*t); if(t>7.||p.z<-.001) break; }
+ if(on){ float a=prev,b=t; for(int i=0;i<7;i++){ float m=.5*(a+b); p=eye+d*m; if(p.z<T(p.xy).r) b=m; else a=m; } t=b; }
+ float ts=d.z<0.?-eye.z/d.z:1e9; p=eye+d*t;
+ if(on&&p.z>0.){ vec3 n,a=ground(p,t,n),amb=mix(hor,zen,.6)*(.5+.5*n.z); c=a*(sunCol*max(0.,dot(n,sun))*T(p.xy).a*1.9+amb*.52+hor*.12*max(0.,dot(n,normalize(vec3(-sun.xy,.3))))); hit=t; }
+ else if(ts<60.){ p=eye+d*ts; vec2 q=p.xy*90.; float fd=1./(1.+ts*ts*6.); vec3 n=normalize(vec3((fbm(q+time*.3)-.48)*.22*fd+(noise(q*3.-time)-.5)*.05*fd,(fbm(q+50.-time*.25)-.48)*.22*fd,1.)),r=reflect(d,n); r.z=abs(r.z); float fr=.03+.97*pow(1.-max(0.,dot(-d,n)),5.); vec3 rc=sky(r); float tt=.003;
+  for(int i=0;i<48;i++){ vec3 z=p+r*tt; float h=T(z.xy).r; if(z.z<h){ vec3 m,g=ground(vec3(z.xy,h),ts+tt,m); rc=g*(sunCol*max(0.,dot(m,sun))*T(z.xy).a*1.8+mix(hor,zen,.6)*.7); break; } if(z.z>top||tt>3.) break; tt+=max((z.z-h)*.5,.003+tt*.03); }
+  float dep=-T(p.xy).r; vec3 body=mix(mix(sand,seaCol,.5),seaCol,smoothstep(0.,.02,dep))*(.3+.7*max(0.,sun.z)); c=mix(body,rc,fr)+sunCol*pow(max(0.,dot(r,sun)),260.)*2.5*T(p.xy).a+.35*smoothstep(.0014,0.,dep)*(.4+.6*noise(p.xy*500.+time))*fd; if(born<1.) c=mix(vec3(hash(p.xy*cells))*.6,c,born); hit=ts; }
+ if(hit>0.) c=mix(c,mix(hor,hor*.7+sunCol*.55,pow(max(0.,dot(d,sun)),5.)),haze(hit,eye.z,d.z)); o=vec4(max(c,0.),1); }`),
+    };
+    const { run } = G, plan = size.grow, first = plan[0], last1 = plan[plan.length - 1]; let L, Z, U, A, W, M, n = 0, rank = 0, pace = 1, seed0 = 0, f = 0, hill = null, asking = false, stale = true, alt = .1, turnBy = [0, 0], rise = 0, far = 0, last = 0, id = 0; const need = last1.till;
+    const at = (x, y) => hill ? hill[(((Math.floor(y * 32) % 32) + 32) % 32 * 32 + ((Math.floor(x * 32) % 32) + 32) % 32) * 4] : .02;
+    function shape(to) {
+      M ||= G.tex(32, 32, 'bits'); pace = 256 / to.n;
+      if (to.n !== n) { G.free([Z, U, A, W]); n = to.n; Z = G.pair(n, n, 'bits'); U = G.tex(n, n, 'bits'); A = G.tex(n, n, 'half', true); W = G.tex(n, n, 'half', true); }
+      run(P.up, U, { ...L.up, seed: seed0 % 97, res: [n, n] });
+    }
+    function refine() { const z = Z, was = n; Z = null; shape(plan[++rank]); run(P.more, Z[0], { Z: z[0], big: n / was }); G.free([z]); }
+    return {
+      need,
+      reset(law, seed) { L = law; f = 0; rank = 0; seed0 = seed; hill = null; asking = false; stale = true; turnBy = [0, 0]; rise = 0; far = 0; last = 0; id++; shape(first); run(P.init, Z[0], { seed: seed % 997 }); alt = .03 + L.cam.h; },
+      step(k) {
+        for (; k-- > 0;) { if (rank + 1 < plan.length && f >= plan[rank].till) refine(); if (f >= need) { if (hill && !asking && last >= need) far += .00013; else f = need; break; } f++; stale = true; run(P.flow, Z[1], { Z: Z[0], ex: L.ex }); Z.reverse(); run(P.cut, Z[1], { Z: Z[0], U, ex: L.ex, K: L.K * pace, m: L.m, kd: Math.min(.2, L.kd / pace), lift: L.lift * pace, talus: L.talus }); Z.reverse(); }
+        if (!asking && f - last >= (f >= need ? 1 : need / 12) && last < need) { asking = true; const me = id; last = f; run(P.high, M, { Z: Z[0] }); G.read(M, 32, 32, b => { if (me === id) { hill = b; asking = false; } }); }
+      },
+      view(target, cam, moving, square) {
+        const l = Math.hypot(...L.sun), sun = L.sun.map(v => v / l), a = L.cam.a + turnBy[0], tilt = Math.max(-1.2, Math.min(.5, L.cam.p + turnBy[1])), c = Math.cos(a), s = Math.sin(a), h0 = Math.cos(L.cam.a), h1 = Math.sin(L.cam.a), x = L.cam.x + h0 * far, y = L.cam.y + h1 * far;
+        if (stale) { run(P.pack, A, { Z: Z[0], sun }); run(P.wet, W, { Z: Z[0] }); stale = false; }
+        let top = 0; for (let k = -1; k < 5; k++) for (let j = -1; j < 2; j++) { const d = k * .022; top = Math.max(top, at(x + h0 * d - h1 * j * .02, y + h1 * d + h0 * j * .02) - Math.max(0, d) * .35); }
+        const want = top + L.cam.h * Math.pow(2, rise) + (f < need ? .02 : 0); if (moving) alt += (want - alt) * .03; else if (!square) alt = want;
+        const F = [c * Math.cos(tilt), s * Math.cos(tilt), Math.sin(tilt)], X = [s, -c, 0], Y = [X[1] * F[2] - X[2] * F[1], X[2] * F[0] - X[0] * F[2], X[0] * F[1] - X[1] * F[0]], K = L.look;
+        run(P.view, target, { P: A, W, res: [target.w, target.h], sun, eye: [x, y, alt], way: [...X, ...Y, ...F], focal: L.cam.f, cells: n, time: moving ? f / 60 : 0, snow: L.snow, top: .36, born: Math.min(1, f / need * 2.2), lift: cam[3], ...K });
+      },
+      finger(x, y, dx, dy, power) { if (power > 0) turnBy = [turnBy[0] + dx * 1.3, turnBy[1] - dy * 1.1]; },
+      wheel(d) { rise = Math.max(-1.5, Math.min(2.5, rise - d * .25)); }, ownZoom: true, heavy: true,
+      settled: () => f < need || (last >= need && !asking),
+      steps: () => f, free() { id++; G.free([Z, U, A, W, M]); Z = U = A = W = M = null; n = 0; },
+    };
+  },
+};
+
+// ───────────── Planet: weather on a spinning ball ─────────────
+// Static is stirred by winds that blow opposite ways at different latitudes, and curls up into storms.
+const WORLD = ramps(`
+#3d2016 #9c5a34 #d9a56c #f1dcb8 #fff8ea
+#0b1f4a #1f5b9c #5fa8d3 #b9e0ea #ffffff
+#2b0f2e #7a2f5e #d06a6a #f4b98a #fff1d8
+#08201f #1c5b52 #5aa37c #c8d69a #fdf7dd
+#1a1030 #4a3a8c #8f7fd0 #d9c4ee #fffafc
+#2a0d08 #8e2c12 #e0672a #f7c069 #fff3d0
+#101418 #3c4a57 #8a98a0 #cfd2ca #ffffff
+#1b2a12 #5d7a2a #b5b04a #efe0a0 #fffdf0
+#04222e #0f6b7a #4fc0b5 #f0d9a8 #fff6e6
+#33110d #a8392b #f08a5d #ffd6a5 #fffdf7
+#241a12 #6b5540 #b79f7c #e9dcc2 #ffffff`);
+const planet = {
+  letter: 'P', name: 'Planet', need: 320,
+  law(r) {
+    const s = 1 + Math.floor(r.u(0, 900)), bands = r.u(3, 14), jet = r.log(.5, 3.2), drive = r.log(.004, .04), kick = r.log(.02, .3), conf = r.u(.05, .45), feed = r.log(.0008, .008);
+    const eye = [0, 1, 2, 3].map(() => { const e = [r.u(0, 1), r.u(.2, .8), r.log(.03, .12), r.u(-3, 3)]; return r.chance(.5) ? e : [0, 0, 1, 0]; });
+    const base = r.pick(WORLD), order = r.pick([[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [1, 3, 2, 4, 0], [3, 1, 4, 2, 3], [2, 4, 1, 3, 2], [0, 2, 1, 4, 3]]), pal = order.map(i => base[i]), ringed = r.chance(.36), out = r.u(1.9, 2.5), small = r.u(.27, .37), big = r.u(.36, .46);
+    return { plan: 1, s, bands, jet, drive, kick, conf, feed, eye, turn: r.u(0, 1), tilt: r.u(-.5, .5), ring: ringed ? out : 0, rad: ringed ? small : big, ringTilt: r.u(.12, .45) * (r.chance(.5) ? 1 : -1), sun: [r.u(-1, 1), r.u(-.3, .7), r.u(.3, 1)], look: { pal, air: base[2].map((x, i) => .3 * x + .7 * base[3][i] * [.8, .95, 1.1][i]), relief: r.log(1, 6), bandy: r.u(0, .45), ringCol: base[3].map(x => .35 + .6 * x), glow: .12 } };
+  },
+  say: L => `Static on a spinning ball, stirred by about ${Math.round(L.bands)} winds that blow opposite ways. Where they rub, storms curl up. Nobody ever taught the AI the word “planet”.`,
+  make(G, size) {
+    const WIND = GLSL_HASH + `
+float line(float x,float s){ float i=floor(x),f=x-i; f=f*f*(3.-2.*f); return mix(hash(vec2(i,s)),hash(vec2(i+1.,s)),f); }
+uniform float bands,s0,jet;
+float windAt(float y){ return jet*(2.*line(y*bands,s0)-1.+.5*(2.*line(y*bands*2.3,s0+3.)-1.))*smoothstep(0.,.1,y)*smoothstep(1.,.9,y); }
+float toneAt(float y){ return .5*line(y*bands+.5,s0+9.)+.35*line(y*bands*2.1,s0+14.)+.15*line(y*bands*6.,s0+20.); }
+`, NEXT = '#define A(T,X_,Y_) texelFetch(T,ivec2((i.x+(X_)+m.x)%m.x,clamp(i.y+(Y_),0,m.y-1)),0)\n';
+    const P = G.planet ||= {
+      init: G.prog(WIND + `uniform vec2 res; uniform float seed; out vec4 o; void main(){ vec2 i=gl_FragCoord.xy; o=vec4(windAt(i.y/res.y)*.3+(hash(i+seed*31.)-.5)*1.2,(hash(i+seed*57.)-.5)*1.2,0,1); }`),
+      dust: G.prog(GLSL_HASH + `uniform float seed; out vec4 o; void main(){ vec2 i=gl_FragCoord.xy; o=vec4(hash(i+seed*13.),hash(i+seed*17.),0,1); }`),
+      wind: G.prog(WIND + `uniform sampler2D V; uniform vec2 res; uniform float drive,kick,conf,big; uniform int tick; uniform vec4 eye[4],touch; uniform vec2 drag; out vec4 o; vec2 at(vec2 u){ return textureLod(V,u,0.).rg; }
+float curl(vec2 u,vec2 e){ return (at(u+vec2(e.x,0)).g-at(u-vec2(e.x,0)).g-at(u+vec2(0,e.y)).r+at(u-vec2(0,e.y)).r)*.5; }
+void main(){ vec2 e=1./res,u=gl_FragCoord.xy*e,v=at(u),q=at(u-at(u-.5*v*e*big)*e*big); float w=curl(u,e); vec2 g=vec2(abs(curl(u+vec2(e.x,0),e))-abs(curl(u-vec2(e.x,0),e)),abs(curl(u+vec2(0,e.y),e))-abs(curl(u-vec2(0,e.y),e))); g/=length(g)+1e-4; q+=conf*w*vec2(g.y,-g.x);
+ q.x+=(windAt(u.y)-q.x)*drive; q*=.9995; vec2 c=floor(gl_FragCoord.xy/3./big)+float(tick/6)*vec2(37.,91.); q+=kick*(vec2(hash(c),hash(c+500.))-.5);
+ for(int i=0;i<4;i++){ vec4 k=eye[i]; if(k.w==0.) continue; vec2 d=u-k.xy; d.x-=floor(d.x+.5); d.x*=2.; q+=k.w*vec2(-d.y,d.x)/k.z*exp(-dot(d,d)/(k.z*k.z))*.02; }
+ if(touch.w>0.){ vec2 d=u-touch.xy; d.x-=floor(d.x+.5); d.x*=2.; q+=drag*touch.w*exp(-dot(d,d)/(touch.z*touch.z)); } q.y*=smoothstep(0.,.03,u.y)*smoothstep(1.,.97,u.y); o=vec4(q,0,1); }`),
+      press: G.prog(NEXT + `uniform sampler2D V,Q; out vec4 o; void main(){ ivec2 i=ivec2(gl_FragCoord.xy),m=textureSize(Q,0); float d=.5*(A(V,1,0).r-A(V,-1,0).r+A(V,0,1).g-A(V,0,-1).g); o=vec4((A(Q,1,0).r+A(Q,-1,0).r+A(Q,0,1).r+A(Q,0,-1).r-d)*.25,0,0,1); }`),
+      calm: G.prog(NEXT + `uniform sampler2D V,Q; out vec4 o; void main(){ ivec2 i=ivec2(gl_FragCoord.xy),m=textureSize(Q,0); o=vec4(texelFetch(V,i,0).rg-.5*vec2(A(Q,1,0).r-A(Q,-1,0).r,A(Q,0,1).r-A(Q,0,-1).r),0,1); }`),
+      ink: G.prog(WIND + `uniform sampler2D V,I; uniform vec2 res,vres; uniform float feed,big; uniform int tick; out vec4 o;
+vec4 sharp(vec2 uv){ vec2 p=uv*res-.5,i=floor(p),f=p-i,w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),g=w1+w2,a=(i-.5)/res,b=(i+.5+w2/g)/res,c=(i+2.5)/res; vec4 r=textureLod(I,b,0.)*g.x*g.y+textureLod(I,vec2(a.x,b.y),0.)*w0.x*g.y+textureLod(I,vec2(c.x,b.y),0.)*w3.x*g.y+textureLod(I,vec2(b.x,a.y),0.)*g.x*w0.y+textureLod(I,vec2(b.x,c.y),0.)*g.x*w3.y; return r/(g.x*g.y+w0.x*g.y+w3.x*g.y+g.x*w0.y+g.x*w3.y); }
+void main(){ vec2 u=gl_FragCoord.xy/res,v=textureLod(V,u,0.).rg/vres; vec4 c=sharp(u-textureLod(V,u-.5*v,0.).rg/vres); vec2 k=floor(gl_FragCoord.xy/2./big)+float(tick/8)*vec2(13.,71.); c.r+=(toneAt(u.y)-c.r)*feed+(hash(k)-.5)*.02; c.g+=(hash(k+90.)-c.g)*feed*1.5; o=vec4(clamp(c.rg,0.,1.),0,1); }`),
+      view: G.prog(WIND + `uniform sampler2D I; uniform vec2 res; uniform vec4 cam; uniform vec3 pal[5],sun,air,ringCol; uniform float turn,tilt,lean,rad,ringOut,ringTilt,relief,bandy; out vec4 o;
+vec3 ramp(float t){ t=clamp(t,0.,1.)*4.; int i=int(min(floor(t),3.)); return mix(pal[i],pal[i+1],smoothstep(0.,1.,t-float(i))); }
+vec2 mapOf(vec3 n){ float c=cos(tilt),s=sin(tilt); n=vec3(c*n.x+s*n.y,-s*n.x+c*n.y,n.z); c=cos(lean); s=sin(lean); n=vec3(n.x,c*n.y+s*n.z,-s*n.y+c*n.z); return vec2(atan(n.x,n.z)/6.2831853+turn,asin(clamp(n.y,-1.,1.))/3.14159265+.5); }
+float starry(vec2 p){ float s=0.; for(int k=0;k<3;k++){ vec2 q=p*(60.+55.*float(k))+float(k)*19.,f=fract(q)-.5; s+=step(.975,hash(q))*exp(-dot(f,f)*40.)*pow(hash(q+7.),4.)*2.5; } return s; }
+float rings(float r){ float t=(r-1.28)/(ringOut-1.28); if(t<0.||t>1.) return 0.; return (.25+.75*line(t*9.,s0+50.))*(.55+.45*line(t*60.,s0+51.))*(.7+.3*line(t*240.,s0+52.))*smoothstep(.03,.06,abs(t-.62))*smoothstep(0.,.05,t)*smoothstep(1.,.93,t); }
+void main(){ vec2 p=(gl_FragCoord.xy-.5*res)/min(res.x,res.y); p.y-=cam.w; p=p/cam.z+cam.xy; vec3 c=vec3(starry(p*2.))*.9; float cloud=noise(p*1.8+s0)*noise(p*4.2-s0); c+=air*.1*cloud*cloud; p/=rad; float r=length(p),aa=1.6/(min(res.x,res.y)*rad*cam.z); vec3 L=normalize(sun),rn=normalize(vec3(-sin(tilt)*cos(ringTilt),cos(tilt)*cos(ringTilt),sin(ringTilt)));
+ if(r<1.+aa){ vec3 n=vec3(p,sqrt(max(0.,1.-r*r))); vec2 uv=mapOf(n); float e=1./512.; vec4 k=textureLod(I,uv,0.); float gx=textureLod(I,uv+vec2(e,0),0.).r-textureLod(I,uv-vec2(e,0),0.).r,gy=textureLod(I,uv+vec2(0,e*2.),0.).r-textureLod(I,uv-vec2(0,e*2.),0.).r; vec3 tx=normalize(vec3(n.z,0,-n.x)+1e-5),nn=normalize(n-relief*(gx*tx+gy*cross(n,tx))),a=ramp((mix(k.r,toneAt(uv.y),bandy)-.5)*1.55+.43)*(.82+.36*k.g);
+  float soft=smoothstep(-.12,.35,dot(n,L)); vec3 s=a*(max(0.,dot(nn,L))*.8+.2*soft)*.92*soft*mix(.5,1.,pow(n.z,.45))+air*pow(1.-n.z,3.)*soft*.55+a*.008; if(ringOut>0.){ float tt=-dot(n,rn)/dot(rn,L); if(tt>0.) s*=1.-.75*rings(length(n+L*tt)); } c=mix(s,c,smoothstep(1.-aa,1.+aa,r)); }
+ c+=air*exp(-max(0.,r-1.)*16.)*step(1.,r)*.5*smoothstep(-.3,.6,dot(normalize(vec3(p,0.)),L));
+ if(ringOut>0.){ vec3 h=vec3(p,-(rn.x*p.x+rn.y*p.y)/rn.z); float R=length(h),d=rings(R); if(d>0.&&(h.z>0.||r>1.)){ float b=dot(h,L),sh=b<0.?smoothstep(.97,1.03,length(h-L*b)):1.; c=mix(c,ringCol*(.55+.6*line((R-1.28)*40.,s0+60.))*(.06+.94*sh)*1.1,d*.9); } } o=vec4(max(c,0.),1); }`),
+    };
+    const { run } = G, plan = size.grow; let L, V, Q, I, w = 0, h, iw, ih, rank = 0, f = 0, seed0 = 0, spin = 0, lean = 0, push = [0, 0], touch = [0, 0, .06, 0], drag = [0, 0];
+    function shape(to) { if (to.w === w && to.ink === iw) return; G.free([V, Q, I]); w = to.w; h = w / 2; iw = to.ink; ih = iw / 2; V = G.pair(w, h, 'half', 'x'); Q = G.pair(w, h, 'half', 'x'); I = G.pair(iw, ih, 'half', 'x'); }
+    function refine() { const v = V, q = Q, i = I; V = Q = I = null; w = 0; shape(plan[++rank]); run(G.enlarge, V[0], { T: v[0], px: [1 / w, 1 / h] }); run(G.enlarge, Q[0], { T: q[0], px: [1 / w, 1 / h] }); run(G.enlarge, I[0], { T: i[0], px: [1 / iw, 1 / ih] }); G.free([v, q, i]); }
+    return {
+      reset(law, seed) { L = law; f = 0; rank = 0; seed0 = seed % 997; spin = lean = 0; push = [0, 0]; shape(plan[0]); const b = { bands: L.bands, s0: L.s, jet: L.jet, seed: seed0 }; run(P.init, V[0], { ...b, res: [w, h] }); run(P.dust, I[0], b); Q.forEach(G.clear); },
+      step(k) {
+        const b = { bands: L.bands, s0: L.s, jet: L.jet };
+        for (; k-- > 0;) {
+          if (rank + 1 < plan.length && f >= plan[rank].till) refine();
+          f++; spin += .0004 + push[0]; lean = Math.max(-1, Math.min(1, lean + push[1])); push = push.map(v => v * .93);
+          run(P.wind, V[1], { ...b, V: V[0], res: [w, h], drive: L.drive, kick: L.kick, conf: L.conf, big: w / 192, tick: f, eye: L.eye, touch, drag }); V.reverse();
+          for (let i = 0; i < 16; i++) { run(P.press, Q[1], { V: V[0], Q: Q[0] }); Q.reverse(); }
+          run(P.calm, V[1], { V: V[0], Q: Q[0] }); V.reverse(); run(P.ink, I[1], { ...b, V: V[0], I: I[0], res: [iw, ih], vres: [192, 96], feed: L.feed, big: iw / 384, tick: f }); I.reverse();
+        }
+      },
+      view(target, cam) { const K = L.look; run(P.view, target, { bands: L.bands, s0: L.s, jet: L.jet, I: I[0], res: [target.w, target.h], cam, pal: K.pal, sun: L.sun, air: K.air, turn: L.turn + spin, tilt: L.tilt, lean, rad: L.rad, ringOut: L.ring, ringTilt: L.ringTilt, relief: K.relief, bandy: K.bandy, ringCol: K.ringCol }); },
+      finger(x, y, dx, dy, power) { if (power > 0) push = [push[0] - dx * .035, push[1] - dy * .12]; },
+      steps: () => f, need: plan[plan.length - 1].till, free() { G.free([V, Q, I]); V = Q = I = null; w = 0; },
+    };
+  },
+};
+
+const KINDS = { tissue, colony, nebula, land, planet };
+const ORDER = Object.keys(KINDS);
+for (const k of ORDER) { const r = reader(new Uint16Array(400)); KINDS[k].law(r); KINDS[k].genes = r.used(); }
+const lawOf = w => KINDS[w.kind].law(reader(w.genes));
+
+// ───────────── Lens: glow, film curve and the dissolve into static ─────────────
+const GLSL_FILM = `vec3 film(vec3 c){ c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); return pow(clamp(c,0.,1.),vec3(1./2.2)); }`;
+// Shuffled pixels: 1 = every grain shows a spot picked at random, 0 = every grain is home
+const GLSL_SHUFFLE = `uniform float shuffle; uniform int tick;
+vec2 place(vec2 u,vec2 cell){ if(shuffle<=0.) return u; uvec2 c=uvec2(cell); vec2 r=vec2(hash(uvec3(c,tick)),hash(uvec3(c,tick+77))); float k=clamp(shuffle*1.7-.7*hash(uvec3(c,3)),0.,1.); return mix(u,.5+(r-.5)*.86,k*k*(3.-2.*k)); }`;
+function createLens(G, W, H, levels = 5) {
+  const P = G.lens ||= {
+    down: G.prog(`uniform sampler2D T; uniform vec2 px; out vec4 o; void main(){ vec2 u=gl_FragCoord.xy*px,h=px*.5; o=(textureLod(T,u-h,0.)+textureLod(T,u+h,0.)+textureLod(T,u+vec2(h.x,-h.y),0.)+textureLod(T,u+vec2(-h.x,h.y),0.)+4.*textureLod(T,u,0.))*.125; }`),
+    up: G.prog(`uniform sampler2D T,B; uniform vec2 px; out vec4 o; void main(){ vec2 u=gl_FragCoord.xy*px,h=px; vec4 s=textureLod(T,u+vec2(-h.x*2.,0),0.)+textureLod(T,u+vec2(h.x*2.,0),0.)+textureLod(T,u+vec2(0,-h.y*2.),0.)+textureLod(T,u+vec2(0,h.y*2.),0.)+2.*(textureLod(T,u+h,0.)+textureLod(T,u-h,0.)+textureLod(T,u+vec2(h.x,-h.y),0.)+textureLod(T,u+vec2(-h.x,h.y),0.)); o=textureLod(B,u,0.)+s*.075; }`),
+    dish: G.prog(GLSL_HASH + GLSL_FILM + GLSL_SHUFFLE + `uniform sampler2D T,B; uniform float glow; out vec4 o; void main(){ vec2 s=vec2(textureSize(T,0)),u=place(vec2(gl_FragCoord.x,s.y-gl_FragCoord.y)/s,floor(gl_FragCoord.xy)); vec3 c=textureLod(T,u,0.).rgb+glow*textureLod(B,u,0.).rgb; o=vec4(film(c*(1.-.45*smoothstep(.35,.85,length(u-.5)))),1); }`),
+  };
+  const light = G.tex(W, H, 'half'), D = [], U = []; let a = W, b = H;
+  for (let i = 0; i < levels; i++) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); D.push(G.tex(a, b, 'half')); if (i < levels - 1) U.push(G.tex(a, b, 'half')); }
+  return {
+    light, W, H,
+    // returns the blurred light to add on top
+    bloom(from = light) { let s = from; for (const d of D) { G.run(P.down, d, { T: s, px: [1 / d.w, 1 / d.h] }); s = d; } for (let i = levels - 2; i >= 0; i--) { G.run(P.up, U[i], { T: s, B: D[i], px: [1 / U[i].w, 1 / U[i].h] }); s = U[i]; } return s; },
+    even: 3.44 / ((1 - Math.pow(.9, levels)) / .1), // more blur layers, same total glow
+    toDish(target, glow, shuffle = 0, tick = 0) { G.run(P.dish, target, { T: light, B: this.bloom(), glow: glow * this.even, shuffle, tick }); },
+    free() { G.free([light, D, U]); },
+  };
+}
+const DISH = 224; // the picture size the vision model was trained on
+// Every world first grows small, exactly as in its dish. On the stage it is then refined, as finely as the device can manage (tier 0 to 3).
+const SMALL = { tissue: { m: 256, till: 130 }, colony: { m: 224, n: 112, till: 300 }, land: { n: 160, till: 368 }, planet: { w: 192, ink: 384, till: 220 } };
+const FINER = {
+  tissue: [[], [{ m: 512, till: 160 }], [{ m: 512, till: 160 }], [{ m: 512, till: 150 }, { m: 1024, till: 172 }]],
+  colony: [[{ m: 336, n: 224, till: 340 }], [{ m: 560, n: 320, till: 350 }], [{ m: 720, n: 560, till: 360 }], [{ m: 1120, n: 1024, till: 370 }]],
+  land: [[], [{ n: 320, till: 480 }], [{ n: 320, till: 430 }, { n: 640, till: 560 }], [{ n: 320, till: 430 }, { n: 640, till: 560 }]],
+  planet: [[], [{ w: 192, ink: 768, till: 300 }], [{ w: 384, ink: 1152, till: 320 }], [{ w: 384, ink: 1920, till: 330 }]],
+};
+const SPECKS = [192, 384, 560, 1024]; // nebula: specks per frame, squared
+// A dish gets the first round of refining too, so it shows what the stage will show
+const dishPlan = (kind, tier) => SMALL[kind] ? [SMALL[kind], ...FINER[kind][Math.min(tier, 1)]] : null;
+const dishSize = (kind, tier = 1, sx = 1, sy = 1) => ({ sx: kind === 'nebula' ? 1 : sx, sy: kind === 'nebula' ? 1 : sy, W: DISH, H: DISH, n: 160, grow: dishPlan(kind, tier) });
+const dishSteps = (kind, tier = 1) => dishPlan(kind, tier)?.at(-1).till ?? 90;
+const stageSize = (kind, tier, sx, sy, W, H, drift = .0004) => ({ sx, sy, W, H, drift, n: SPECKS[tier], grow: kind === 'nebula' ? null : [SMALL[kind], ...FINER[kind][tier]] });
+
+// ───────────── The eye: a real vision model (MobileNetV3-Large), run from scratch ─────────────
+// This function runs inside a worker. `model` comes from eye.js. The heavy sums are in judge.c, compiled to WebAssembly;
+// if the browser refuses WebAssembly, the same sums run in plain JavaScript, about ten times slower.
+function createJudge(model) {
+  const bytes = s => { const t = atob(s), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return a; };
+  const packed = bytes(model.weights), ops = model.ops, names = 1000, F = 4;
+  // memory plan: weights, biases, then working pictures
+  let top = 65536, big = 0;
+  const room = n => { const p = top; top += (n * F + 15) & ~15; return p; };
+  for (const o of ops) if (o.w !== undefined) {
+    o.taps = (o.k || 1) ** 2; o.W = room(o.op === 'dw' ? o.taps * o.i : o.i * o.taps * o.o); o.B = room(o.o);
+    if (o.op === 'conv' || o.op === 'dw') { const g = Math.ceil(o.h / o.st); big = Math.max(big, o.h * o.h * o.i, g * g * o.o); }
+  }
+  const A = room(big), B = room(big), C = room(big), patch = room(112 * 112 * 27), t0 = room(2048), t1 = room(2048);
+  let K = null, fast = false, buffer;
+  try {
+    const memory = new WebAssembly.Memory({ initial: Math.ceil(top / 65536) + 1 });
+    K = new WebAssembly.Instance(new WebAssembly.Module(bytes(model.wasm)), { env: { memory } }).exports; buffer = memory.buffer; fast = true;
+  } catch (e) { buffer = new ArrayBuffer(top + 65536); }
+  const f = new Float32Array(buffer);
+  for (const o of ops) if (o.w !== undefined) {
+    const wide = o.t === 2, data = wide ? new Int16Array(packed.buffer, o.w, o.o * (o.op === 'dw' ? 1 : o.i) * o.taps) : new Int8Array(packed.buffer, o.w, o.o * (o.op === 'dw' ? 1 : o.i) * o.taps);
+    const scale = new Float32Array(packed.buffer, o.s, o.o); f.set(new Float32Array(packed.buffer, o.b, o.o), o.B >> 2);
+    let d = o.W >> 2;
+    if (o.op === 'dw') { for (let t = 0; t < o.taps; t++) for (let i = 0; i < o.i; i++) f[d++] = data[i * o.taps + t] * scale[i]; }
+    else { const n = o.i * o.taps; for (let p = 0; p < o.o; p += 8) for (let i = 0; i < n; i++) for (let k = 0; k < 8; k++) f[d++] = data[(p + k) * n + i] * scale[p + k]; }
+  }
+  const act = (v, a) => a === 1 ? (v > 0 ? v : 0) : a === 2 ? v * Math.min(6, Math.max(0, v + 3)) / 6 : v;
+  K ||= {
+    dense(x, y, n, inp, out, w, b, a) {
+      x >>= 2; y >>= 2; w >>= 2; b >>= 2;
+      for (let r = 0; r < n; r++, x += inp, y += out) {
+        let z = w;
+        for (let p = 0; p < out; p += 8) {
+          let a0 = f[b + p], a1 = f[b + p + 1], a2 = f[b + p + 2], a3 = f[b + p + 3], a4 = f[b + p + 4], a5 = f[b + p + 5], a6 = f[b + p + 6], a7 = f[b + p + 7];
+          for (let i = 0; i < inp; i++, z += 8) { const s = f[x + i]; a0 += f[z] * s; a1 += f[z + 1] * s; a2 += f[z + 2] * s; a3 += f[z + 3] * s; a4 += f[z + 4] * s; a5 += f[z + 5] * s; a6 += f[z + 6] * s; a7 += f[z + 7] * s; }
+          const o = y + p; f[o] = act(a0, a); f[o + 1] = act(a1, a); f[o + 2] = act(a2, a); f[o + 3] = act(a3, a); f[o + 4] = act(a4, a); f[o + 5] = act(a5, a); f[o + 6] = act(a6, a); f[o + 7] = act(a7, a);
+        }
+      }
+    },
+    depthwise(x, y, h, c, k, st, w, b, a) {
+      x >>= 2; y >>= 2; w >>= 2; b >>= 2; const o = Math.ceil(h / st), pad = Math.max(0, (o - 1) * st + k - h) >> 1;
+      for (let r = 0; r < o; r++) for (let s = 0; s < o; s++, y += c) {
+        for (let i = 0; i < c; i++) f[y + i] = f[b + i];
+        for (let v = 0; v < k; v++) { const yy = r * st - pad + v; if (yy < 0 || yy >= h) continue; for (let u = 0; u < k; u++) { const xx = s * st - pad + u; if (xx < 0 || xx >= h) continue; const S = x + (yy * h + xx) * c, Z = w + (v * k + u) * c; for (let i = 0; i < c; i++) f[y + i] += f[S + i] * f[Z + i]; } }
+        for (let i = 0; i < c; i++) f[y + i] = act(f[y + i], a);
+      }
+    },
+    add(x, y, n) { x >>= 2; y >>= 2; for (let i = 0; i < n; i++) f[x + i] += f[y + i]; },
+    mean(x, y, n, c) { x >>= 2; y >>= 2; for (let i = 0; i < c; i++) { let a = 0; for (let r = 0; r < n; r++) a += f[x + r * c + i]; f[y + i] = a / n; } },
+    gate(x, g, n, c) { x >>= 2; g >>= 2; for (let i = 0; i < c; i++) { const s = Math.min(6, Math.max(0, f[g + i] + 3)) / 6; for (let r = 0; r < n; r++) f[x + r * c + i] *= s; } },
+  };
+  // px: 224 × 224 pixels, 4 bytes each, top row first. Gives the chance of each of the 1,000 names, and 1,280 numbers that describe the picture.
+  function look(px) {
+    let x = A, y = B, count = 0, feel = null;
+    ops.forEach((o, n) => {
+      if (o.op === 'conv' && o.k === 3) {
+        let d = patch >> 2;
+        for (let r = 0; r < 112; r++) for (let s = 0; s < 112; s++) for (let v = 0; v < 3; v++) for (let u = 0; u < 3; u++, d += 3) {
+          const yy = r * 2 + v, xx = s * 2 + u, i = (yy * 224 + xx) * 4; if (yy > 223 || xx > 223) { f[d] = f[d + 1] = f[d + 2] = 0; continue; }
+          f[d] = px[i] / 127.5 - 1; f[d + 1] = px[i + 1] / 127.5 - 1; f[d + 2] = px[i + 2] / 127.5 - 1;
+        }
+        K.dense(patch, x, 12544, 27, o.o, o.W, o.B, o.act);
+      } else if (o.op === 'conv') { if (o.o === names) feel = f.slice(x >> 2, (x >> 2) + o.i); K.dense(x, y, o.h * o.h, o.i, o.o, o.W, o.B, o.act); [x, y] = [y, x]; }
+      else if (o.op === 'dw') { K.depthwise(x, y, o.h, o.i, o.k, o.st, o.W, o.B, o.act); [x, y] = [y, x]; }
+      else if (o.op === 'se0') { K.mean(x, t0, o.h * o.h, o.i); K.dense(t0, t1, 1, o.i, o.o, o.W, o.B, 1); }
+      else if (o.op === 'se1') { K.dense(t1, t0, 1, o.i, o.o, o.W, o.B, 0); K.gate(x, t0, o.h * o.h, o.o); }
+      else if (o.op === 'mark') { const a = ops[n + 1]; count = a.h * a.h * a.i; f.copyWithin(C >> 2, x >> 2, (x >> 2) + count); }
+      else if (o.op === 'add') K.add(x, C, count);
+      else if (o.op === 'pool') { K.mean(x, y, o.h * o.h, ops[n - 1].o); [x, y] = [y, x]; }
+    });
+    const p = f.slice(x >> 2, (x >> 2) + names); let m = -1e9, t = 0; for (const v of p) m = Math.max(m, v);
+    for (let i = 0; i < names; i++) t += p[i] = Math.exp(p[i] - m); for (let i = 0; i < names; i++) p[i] /= t;
+    return { p, feel };
+  }
+  return { fast, look };
+}
+
+// ───────────── Screen: what you actually look at ─────────────
+// At the start of a world the picture's own pixels are shuffled into static. Then each one finds its way to its place.
+function createScreen(G) {
+  const P = {
+    main: G.prog(GLSL_HASH + GLSL_FILM + GLSL_SHUFFLE + `uniform sampler2D T,B; uniform vec2 res; uniform float grain,glow,fade; uniform vec4 low,top; out vec4 o;
+void main(){ vec2 px=gl_FragCoord.xy,u=place(px/res,floor(px/grain)); vec3 c=textureLod(T,u,0.).rgb+glow*textureLod(B,u,0.).rgb; vec2 v=px/res-.5; c=film(c*(1.-.5*smoothstep(.45,1.05,length(v*vec2(1.15,1.)))));
+ c=mix(c,low.rgb,low.a*smoothstep(1.,0.,px.y/fade)); c=mix(c,top.rgb,top.a*smoothstep(1.,0.,(res.y-px.y)/(grain*48.))); c+=(hash(uvec3(px,tick))-.5)*.012; o=vec4(c,1); }`),
+    old: G.prog(GLSL_HASH + GLSL_SHUFFLE + `uniform sampler2D T; uniform vec2 res; uniform float grain,dim; out vec4 o; void main(){ vec2 px=gl_FragCoord.xy; o=vec4(textureLod(T,place(px/res,floor(px/grain)),0.).rgb*dim,1); }`),
+    keep: G.prog(`uniform sampler2D T; uniform vec2 res; out vec4 o; void main(){ o=textureLod(T,gl_FragCoord.xy/res,0.); }`),
+    snow: G.prog(GLSL_HASH + `uniform float grain; uniform int tick; out vec4 o; void main(){ uvec2 c=uvec2(gl_FragCoord.xy/grain); float h=hash(uvec3(c,tick)); o=vec4(vec3(.05+.4*h*h)*vec3(1.,.99,1.04),1); }`),
+    // a round dish: glass edge, progress ring, and its own little static
+    dish: G.prog(GLSL_HASH + GLSL_SHUFFLE + `uniform sampler2D T; uniform vec4 box; uniform vec3 ink; uniform float done,lit,wide,snow; out vec4 o;
+void main(){ vec2 p=(gl_FragCoord.xy-box.xy)/box.zw; vec2 q=(p-.5)*2.; float r=length(q)*(1.+wide),aa=3./box.z; vec2 u=(p-.5)*(1.+wide)*.97+.5; u=place(u,floor(p*56.)); vec3 c=textureLod(T,vec2(u.x,1.-u.y),0.).rgb;
+ float h=hash(uvec3(floor(p*56.),tick)); c=mix(c,vec3(.04+.5*h*h),snow); c*=1.-.5*smoothstep(.72,1.,r); c+=.16*smoothstep(.9,.99,r)*smoothstep(-.2,1.,dot(q,vec2(-.6,.8))); float in1=1.-smoothstep(1.-aa,1.,r); float ring=smoothstep(1.05-aa,1.05,r)*(1.-smoothstep(1.05+wide*.45,1.05+wide*.45+aa,r)); float a=atan(q.x,q.y)/6.2831853; a=a<0.?a+1.:a; float on=mix(.22,1.,step(a,done))*mix(.75,1.,lit);
+ float al=max(in1,ring*on); o=vec4(mix(ink*ring*on,c,in1),al); }`),
+  };
+  return P;
+}
+
+// ───────────── The namer: the vision model in its own thread ─────────────
+const eye = { state: 'loading', part: 0, fast: false, names: [], odds: null, starts: [], waiting: new Map(), id: 0 };
+// Runs inside the worker. Besides the names it also measures how random a picture still is, and how good it looks.
+function eyeWorker(createJudge) {
+  let judge, goodW, good, soft = null;
+  const look = px => { const r = judge.look(px); let t = good.b; for (let i = 0; i < 1280; i++) t += r.feel[i] * goodW[i] * good.s; return { p: r.p, taste: t }; };
+  // Randomness left: how much neighbouring pixels differ, squared, compared with two pixels picked from anywhere. Static gives 1.
+  function disorder(px) {
+    let near = 0, far = 0, n = 0, s = 12345;
+    for (let y = 2; y < 222; y += 3) for (let x = 2; x < 222; x += 3) { const i = (y * 224 + x) * 4; s = (Math.imul(s, 1103515245) + 12345) >>> 0; const j = ((s >>> 8) % 50176) * 4; for (let k = 0; k < 3; k++) { near += (px[i + k] - px[i + 4 + k]) ** 2; far += (px[i + k] - px[j + k]) ** 2; } n++; }
+    return Math.min(1, near / Math.max(far, n));
+  }
+  function crop(px, part) {
+    const out = new Uint8Array(200704), o = 112 * (1 - part);
+    for (let y = 0; y < 224; y++) for (let x = 0; x < 224; x++) { const a = o + (x + .5) * part - .5, b = o + (y + .5) * part - .5, i = Math.floor(a), j = Math.floor(b), f = a - i, g = b - j; for (let k = 0; k < 3; k++) { const at = (u, v) => px[(v * 224 + u) * 4 + k]; out[(y * 224 + x) * 4 + k] = (at(i, j) * (1 - f) + at(i + 1, j) * f) * (1 - g) + (at(i, j + 1) * (1 - f) + at(i + 1, j + 1) * f) * g; } }
+    return out;
+  }
+  return m => {
+    if (m.text) { const model = JSON.parse(m.text.slice(m.text.indexOf('{'), m.text.lastIndexOf('}') + 1)); good = model.taste; goodW = Int8Array.from(atob(good.w), c => c.charCodeAt(0)); judge = createJudge(model); return { ready: true, fast: judge.fast, names: model.names, odds: model.odds, starts: model.starts }; }
+    const { p, taste } = look(m.px); let use = p;
+    if (m.stream) { if (m.fresh || !soft) soft = p.slice(); else for (let i = 0; i < 1000; i++) soft[i] += (p[i] - soft[i]) * .4; use = soft; }
+    let goal = m.goal >= 0 ? use[m.goal] : 0;
+    // a second look at the middle keeps lucky accidents at the edges from counting
+    if (m.goal >= 0 && m.beat !== undefined && goal > m.beat * .7) { const q = look(crop(m.px, .86)).p[m.goal]; goal = Math.sqrt(goal * q); }
+    const top = []; for (let i = 0; i < 1000; i++) if (top.length < 4 || use[i] > top[3][1]) { top.push([i, use[i]]); top.sort((a, b) => b[1] - a[1]); top.length = Math.min(4, top.length); }
+    return { top, goal, taste, disorder: m.stream ? disorder(m.px) : 0 };
+  };
+}
+async function openEye(onPart) {
+  const SIZE = 8952423; let text;
+  try {
+    if (location.protocol === 'file:') throw 0;
+    const res = await fetch('eye.js'); if (!res.ok || !res.body) throw 0;
+    const all = [], from = res.body.getReader(); let got = 0;
+    for (;;) { const { done, value } = await from.read(); if (done) break; all.push(value); got += value.length; onPart(Math.min(.99, got / SIZE)); }
+    text = await new Blob(all).text();
+  } catch { // opened straight from a folder: load it as a script instead
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'eye.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    text = window.EYE_MODEL; window.EYE_MODEL = null;
+  }
+  let send;
+  try {
+    const url = URL.createObjectURL(new Blob([`onmessage=(h=>e=>{const r=h(e.data);r.id=e.data.id;postMessage(r)})((${eyeWorker})(${createJudge}))`], { type: 'text/javascript' })), w = new Worker(url);
+    send = (m, move) => w.postMessage(m, move || []); w.onmessage = e => answer(e.data); w.onerror = e => { eye.state = 'failed'; answer({ id: 0, error: e.message }); };
+  } catch { const h = eyeWorker(createJudge); send = m => setTimeout(() => answer({ ...h(m), id: m.id })); }
+  function answer(r) { const f = eye.waiting.get(r.id); eye.waiting.delete(r.id); if (f) f(r); }
+  eye.look = (px, more = {}) => new Promise(ok => { const id = ++eye.id; eye.waiting.set(id, ok); send({ id, px, ...more }, [px.buffer]); });
+  const r = await new Promise(ok => { eye.waiting.set(0, ok); send({ id: 0, text }); });
+  if (r.error) throw new Error(r.error);
+  Object.assign(eye, { state: 'ready', fast: r.fast, names: r.names, odds: r.odds, starts: (r.starts || '').split(' ') });
+}
+
+// ───────────── Field guide: the best specimen of every name you have grown ─────────────
+// Kept in this browser and, inside Claude, with your account. If both are blocked, it lasts as long as the page is open.
+const found = new Map(); // number of the name -> { i, name, p, code, pic, n, at }
+const shelf = {
+  db: null,
+  async open() {
+    try {
+      this.db = await new Promise((ok, no) => { const r = indexedDB.open('out-of-static', 1); r.onupgradeneeded = () => r.result.createObjectStore('found', { keyPath: 'i' }); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => no(r.error); });
+      const all = await new Promise((ok, no) => { const r = this.db.transaction('found').objectStore('found').getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+      for (const f of all) if (Number.isInteger(f.i) && f.i >= 0 && f.i < 1000 && typeof f.name === 'string' && typeof f.pic === 'string' && f.pic.startsWith('data:image/') && f.p >= 0 && f.p <= 1 && decode(f.code)) { const old = found.get(f.i); if (!old || old.p < f.p) found.set(f.i, f); }
+    } catch { this.db = null; }
+  },
+  put(f) { try { this.db?.transaction('found', 'readwrite').objectStore('found').put(f); } catch { this.db = null; } },
+  clear() { found.clear(); try { this.db?.transaction('found', 'readwrite').objectStore('found').clear(); } catch { /* nothing kept */ } },
+};
+// With your account it follows you to other devices. Only numbers go there: pictures grow again from their codes.
+const cloud = {
+  home: null, queue: new Map(), busy: false,
+  async open() {
+    if (!window.claude?.use) return;
+    try {
+      const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = db && await user?.id(); if (!id) return;
+      const home = db.collection('data/users/' + id), all = await home.limit(1000).get(), there = new Map();
+      for (const d of all.docs) {
+        const f = d.data(), i = Number(d.id), old = found.get(i); if (!Number.isInteger(i) || !eye.names[i] || !(f.p >= 0 && f.p <= 1) || !decode(f.code)) continue;
+        there.set(i, f.p); if (!old || old.p < f.p) found.set(i, { i, name: eye.names[i], p: f.p, code: f.code, pic: '', n: Math.max(1, f.n | 0, old ? old.n : 0), at: Number(f.at) || 0 });
+      }
+      this.home = home; for (const f of found.values()) if (!(there.get(f.i) >= f.p)) this.put(f); // found here before, not known there
+    } catch { this.home = null; }
+  },
+  put(f) { if (this.home) { this.queue.set(f.i, f); this.send(); } },
+  async send() {
+    if (this.busy) return; this.busy = true;
+    try { for (const [i, f] of this.queue) { this.queue.delete(i); await this.home.doc(String(i)).set({ p: f.p, code: f.code, n: f.n, at: f.at }); } } catch { this.home = null; } // not allowed to save here
+    this.busy = false;
+  },
+};
+const memo = { // small settings
+  get(k, d) { try { return JSON.parse(localStorage.getItem('out-of-static:' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('out-of-static:' + k, JSON.stringify(v)); } catch { /* fine */ } },
+};
+const thumb = (() => {
+  let big, small;
+  return px => { big ||= Object.assign(document.createElement('canvas'), { width: DISH, height: DISH }); small ||= Object.assign(document.createElement('canvas'), { width: 160, height: 160 }); big.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px), DISH, DISH), 0, 0); const c = small.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(big, 0, 0, 160, 160); return small.toDataURL('image/jpeg', .82); };
+})();
+// Adds a find if it is new, or surer than the one on file. Says which.
+function record(i, p, w, px, first = true) {
+  const old = found.get(i); if (old) { if (first) old.n++; if (p < old.p + .01) { if (first) { shelf.put(old); cloud.put(old); } return ''; } }
+  const f = { i, name: eye.names[i], p, code: encode(w), pic: thumb(px), n: old ? old.n : 1, at: Date.now() };
+  found.set(i, f); shelf.put(f); cloud.put(f); return old ? (p > old.p + .04 && old.code !== f.code ? 'better' : '') : 'new';
+}
+// How often a name turned up in the test run: 3 often, 2 sometimes, 1 rarely, 0 never
+const chanceOf = i => eye.odds ? eye.odds.charCodeAt(i) - 48 : 0;
+
+// ───────────── Sound: hiss that settles into a chord ─────────────
+const sound = {
+  on: false, ctx: null,
+  start() {
+    const C = this.ctx = new (window.AudioContext || window.webkitAudioContext)(), out = this.out = C.createGain(); out.gain.value = 0; const soft = C.createDynamicsCompressor(); out.connect(soft).connect(C.destination);
+    const b = C.createBuffer(1, C.sampleRate * 3, C.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const hiss = C.createBufferSource(); hiss.buffer = b; hiss.loop = true; this.band = C.createBiquadFilter(); this.band.type = 'bandpass'; this.band.frequency.value = 1800; this.band.Q.value = .4; this.hiss = C.createGain(); this.hiss.gain.value = 0; hiss.connect(this.band).connect(this.hiss).connect(out); hiss.start();
+    this.pad = C.createGain(); this.pad.gain.value = 0; const warm = C.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 900; this.pad.connect(warm).connect(out);
+    this.voices = [0, 1, 2, 3].map(i => { const o = C.createOscillator(), g = C.createGain(), p = C.createStereoPanner(); o.type = i % 2 ? 'sine' : 'triangle'; g.gain.value = .22 / (1 + i * .35); p.pan.value = [-.5, .5, -.2, .3][i]; o.connect(g).connect(p).connect(this.pad); o.start(); return o; });
+  },
+  toggle(on) { this.on = on; if (on && !this.ctx) this.start(); if (!this.ctx) return; if (on) { this.ctx.resume(); this.tune(this.w); } this.out.gain.setTargetAtTime(on ? .5 : 0, this.ctx.currentTime, .25); },
+  // every world has its own chord
+  tune(w) { this.w = w; if (!this.ctx || !w) return; const h = w.genes[3] + w.genes[7], root = 110 * Math.pow(2, [0, 2, 3, 5, 7, 8, 10][h % 7] / 12), steps = [[0, 7, 12, 16], [0, 7, 10, 15], [0, 5, 12, 17], [0, 7, 14, 19], [0, 4, 11, 14]][(h >> 3) % 5]; this.voices.forEach((o, i) => o.frequency.setTargetAtTime(root * Math.pow(2, steps[i] / 12), this.ctx.currentTime, .5)); },
+  // mess: 1 = pure static, 0 = settled
+  follow(mess) { if (!this.on || !this.ctx) return; const t = this.ctx.currentTime; this.hiss.gain.setTargetAtTime(.02 + .2 * mess, t, .2); this.band.frequency.setTargetAtTime(500 + 2600 * mess, t, .3); this.band.Q.setTargetAtTime(.4 + 3 * (1 - mess), t, .3); this.pad.gain.setTargetAtTime(.5 * (1 - mess), t, .5); },
+  chime(up = 1) { if (!this.on || !this.ctx) return; const C = this.ctx, t = C.currentTime, f = this.voices[0].frequency.value * 4 * up; [1, 1.5, 2].forEach((k, i) => { const o = C.createOscillator(), g = C.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t + i * .09); g.gain.linearRampToValueAtTime(.12, t + i * .09 + .01); g.gain.exponentialRampToValueAtTime(.0008, t + i * .09 + 1.4); o.connect(g).connect(this.out); o.start(t + i * .09); o.stop(t + i * .09 + 1.5); }); },
+};
+
+// ───────────── Worlds to open with, picked by eye ─────────────
+const STARTERS = `
+CB1vBP3xHOGmTh6V9AYXPuleA4x0v6ZUAPYa0lXPFASLg0cTN6xn12x2fol973cEE65f9cILpzka3WsDJPOvLEUcnfbV7G5h2hy4V0nu7ZPiU2CSAdM5sM8im.6qniy2
+CUPOvtkQB70Av2lC24MQRrO1a5N3S21mbW-gvhTxNmtfsJso96qDm2keudzgonFfZPR4ukV1Iub3xIvxhbJNvv8fSTmnReYjdVzFxQG3Odws802MzinW1Zk1A.uccnv6
+CB3ABoRoPH_8Rz4VOn_9__ZwV1t5DY3quVXaQzZvaMZXRRYA5cbaKfSn4D073XP8AKyQyw4ejq_OU3oFFU2jkrPwfnXDubY754W1lG_tyAf2Ykrq--1Grwpd9.1i29v85
+Cz26IlXAkhWpcIKwcqubPLZNkOVBnTxg45Cq5kHxRp6pnfkTCbGDbksbNhLs0NlDZZnXPQqrPD3bDVbHQ3lTof_EDZkcyVitwx6Q64Wmus3UsBv95unP9JoK4.8uuvy6
+CWLxS01n8058lwwPlT4u7S4LEVY9rdNtND9sIAiJCREtxfqZBr1Ijwv8KHwYDODLi6HkwIC03M75ifuU-LhocA3eD7cRB0IK_ZbiKhZo8x66UIGIDqAIyfAf5.wkcwfv
+Cd1Gy9e6jLHJG5X9WD17lbXaPg62NNPVyQHiiM8pfHrSGD0Q3mwQ3ShEpXQXQl1ri3sVqdebf3azxBxk0e0NfnESrayTl75EIx097BuoO6g9sC84zudowJnAA.8y6svt
+C6XsL12RNqIHpBZWFK2ctnKMNUg8vL8fgy6NFHjRayzUQLMf0EFojUopgZEwKUcljOjYgji7bgQWEghgx_44xQk6gB6sLfZZ4P0NOXU5K_nShvSxnQ3RCWTas.1yn3bje
+C6_VphXfMnr12eo1UCmt3YjfrOLbu7auMtuKt8sfC3-o-UlSHeaUIxSrxCL-keZC0uVo7SavWIdNFgUlx83diZdNdZf8yrPlJD8KxVVpozh9I1bCFx49OgUPp.13pj0yu
+CaEYbVMRokeC3j_VZbv5aUBfZywauppabr7Lex_IwLPTUqviIk8TcF4eU-m-_Q5Q0P1SqwGmYi7y7SZyeCDU_3PWhbrP8CNp4sTf-hSpG4RWDwGSm4no8tbl1.fplyzj
+CaVQTN4X7wFLOq5wA5vOM5jOR0UmQzlS6Lk-HFkCj1SFTrhdG9uxvMBva7MT6YFNmdOlINhOefk5RtMvj6lBeXUNQIl0CZ4rJDBNM72b1sD0TulLbG_win2gl.1we6kzh
+CqdLsDP1pV_EBAAaIDifWwPVq4TG9yCIHBrZu156B6qRJaFmzYO_QaZ58r1j9YCDzKXgSrqfk8klNHe2gjIICC-rbdPmdHnln_eoTdVZAAnJNDP31JAcH0wOJ.1jb07z
+Cb4_GkNPzCDi9rvZTFctEN0Io1cscDdhPhmy2d3PyxLnpYpwi8xzkkDjrndEG444PRIzKBX5BzqHvqdicsJU01mmnfnOFLnwUcmnrRxfGW0JqDKwrWv5QeVbk.kxiuve
+C0liVTX71KWXt-4XO7qwVR2Qc0vDJGnVIn2AQh4VIMjGlXdJuh8nEj5LYvi-oWQ6Qj2q2NbDCmQBRhMsViu-56woSVfQa1kNI-CqqWSOesuKbV1ox_Z0PdOky.bcksws
+CTm2QT7MIHGTPcIibDrAOd7PA56ZTUg4OW2FSSGsYynPqcEH_jGW6972nHiQxt1BWLSYeJUozX41N-tubYI4fDdHr6PdciNRoJFn958ygpOYg4x5OjNGTYMJ8.mzmwwt
+CUPV6ED_R08Ne3z5CACoTyOYRPwcC6AWQ6ka77GS2RDqQsiH97ak2yGzH34gfsbLDtHdkVnuP58-wkPmGq-nRJJJUdhCeecd_M-_DDuZIv5h1MZQsVAHWCzZZ.12wgx1o
+CU-FT96wceLBdpoRPhjlBSG28iX7ejOVaPQUIA6cGjzLZWbqQtEXevJ6hqiwU6nqGaaK9WGzM2Npejh36Ya4Z1dFHovF2nzLNj8tXD4epHnKxU-srH3kx1M04.87s05
+CQ3BR9CTFnNW9BoqCmCWR3k3GSeIV0E8o5OnpKTDgg_s00EnRZpnaLU6Krw4ZXse9gKC7NyOqZVKHFNNVSUMSBgnfsRCa5bDW77J0JD3wx05qGTZvyXrLx86r.1qcq33m
+CixOzyVVAfwdLnvmd3wzQktk01pw-VqitIw9pyR-SAgZY8j_fvRPJXWwo9E1NaUm9s9-GtjYNUFeK4ENipBrupL1bPZnW2UIdONTrpg26hP3I4ZJUiHvbwZGy.10kcmbo
+CaBs-xGGvZ-mgOXcULgXenrf8WnRy0JYZc3Prt8uD-Awd5Hn85m-BgX8s3gF9B_GCNL1CoEnTRK-8LL_LhkN3pzbq-Ko4zbSrcdKbTZxeSXNerNy46_dbrFI7.11msd2w
+CvKPbMfNSiuwJEpNcka8h9Ac7sV64PGgizUHDl5ASoFQXNWXh30V5hU5I8n9AyUcaOE2fwl9KuL_TaEGsH_Y7Aol-R2joFyBDazB_w5XILHhRK817uEmGeyZF.15tfsob
+C8mPSHm7LjBZ0PXAleX7thZdeb77sxInEXBF--dWS9qLjOb0ihpKSeIliX5rSPF5OLetUpjLMgtBsL4B8sVWl1fwn87DJBqGkeNjOzpxw4izDWY5p9OfCMb1I.ltyp1i
+C9j8BSwsrJwxy3aCYYQknlkiXNgyg_j5gIuX2qsVDleCOhxOTg8lgtzKhnQ6mP3Qm3vgfJ2E0mbdQdKBgf1sohJ1Wj9EgkVIFh5eRfvR8nsFuUEh1hxFqSgkg.1gbxoyk
+Ckfni1961kHJvbLn6H96MhagSiQe7BDSJ1dYP3w5ezk4LaXAHaeXNLUiYJsc-obPvRY0s44PUc3rxZfsjnwl33KKfDmdGMDuBtsbpgtOOAfJhxMyRQp92-JdH.12nq1pk
+CIGE1qsPQ_kE9H0BOsKfE6xpHxMuyV8VPaY6mU0f7FRzjT9xfH5FQBfskWRMaNvXvj_n3K6qa1xnOOtDzwAaR0EODnBRAGbWgPDG3asnPpgy0TM6nmB01XS0H.woi5fo
+CmapnnUlVDQLAFPQvSdyJcyZDCXQUXTgQOUPwi2Zt0Sg7_x_QFpLcvea86HNL3jnN_d5jjtOu9FDwFJ5sdfvJCa47IEr7y38yn_6oIsmOcFrEQNfzVpSftdyx.8vacil
+NUPOvtkQB70Av2lC24MQRrO1a5N3S21mbW-gvhTxNmtfsJso96qDm2keudzgonFfZPR4ukV1Iub3xIvxhbJNvv8fSTmnReYjdVzFxQG3Odws802MzinW1Zk1AbVcYaQyDOTotPaCxJMEdkkczPUV9ODh6FjLQ0O6w.kwr71c
+NCWaFCpYK1WFrkjStRBqrJ8L5sb58hy0DzGT63NCVAeyUunZYx0sIZtITYpnK3F4vOcFWP_I3Oaw6g930VV7OkUpnr_iY2r887TyFeh1kFDXYrfKz9L4BBB3bo7mTlcMpyHAaSy49Uaw5N1Om-2KlKcRITulQZVsf.1c634ap
+NEx_YQZVLZS2uLHIEPy_SvOGffnBoogcMy4lZvrzVEYSYQazhQUcjSPXO1WYd7PpF5r_8hzPJihvX3r_KoHTEVVABv0an15esLWnVpfuGJnCnG_JH0hxRc5Y6u9B5bQR0SxBNL1G4MZZX4afqz5oRl5H6IOfash-W.11vlnz9
+Nz26IlXAkhWpcIKwcqubPLZNkOVBnTxg45Cq5kHxRp6pnfkTCbGDbksbNhLs0NlDZZnXPQqrPD3bDVbHQ3lTof_EDZkcyVitwx6Q64Wmus3UsBv95unP9JoK4H-ABie9rFYA6x9dRaQZNbQ2KUOqXn5ZrWCA9mISE.5hszm0
+N0am1ioMIeA_MxSStOHTicUNOlk4fJxzRlUkr5eORtY1AQRmQ602_lJ0bv6IFUilCUwBWgV4N6iYj7JJB58oNnDvnmb-YsgGjP8nbImuzZUnNr-OYvJYynqeV_3zVD-GLa69xKw1mblasx0SVofo_80IvD_IKptiq.to4o2c
+NGIgjQ6uK7qUjcY7aUSS8UsvdENIN8E8z-w-Fj23ovLrK4of5nzD_Fka7ILNRCJaV1GvyKHA0IKMbwUxudwWM6c2_BVw4w18UieqWQ34SgGbYclyDBZNkSMv9X3_VGoN7Rn5O94isxuxjSBkPZqGB4V_5Hs1wvrna.q9j0f8
+Nu3i9iPxDUJseaKpz-YC5H5wpRl8Me6ExvvE_Ss-R2VJUvIMTA-rXGhCuSiVJfcKHZCA0NeCMJxT3rubhUjjmEvH0dMM5R9N-UVyS5o7lR3MQhRrN7tmwDoo4D0LeeG_xGZMY0bzh0X_0jbz_tYwjlqrNR0oRzZqz.t73iae
+NX10zI6MEbpvwQUqGzD_TPorD7fiwHWaxQVEdyTfKofxssRzJkF248ZXGDxUOb3RoCdT4f_OvOQCktfum9uZDpY-qPIJi1HwjqMkorwGZklfbQ2JodJTG_QQs3u4p84t9Da2AIqrZWSez1oM-npH5k710RbPQvTDw.ss97hq
+N6XsL12RNqIHpBZWFK2ctnKMNUg8vL8fgy6NFHjRayzUQLMf0EFojUopgZEwKUcljOjYgji7bgQWEghgx_44xQk6gB6sLfZZ4P0NOXU5K_nShvSxnQ3RCWTas_p4gl_iOsVJ0ji9fygB7-S8WKDvsE63CPi7qgAb-.9y9sqj
+NqeHbwcuSMJ-RUURcOB_H4yTnnBsprjH3jbMlVMOIdIu38XyjY7WyYcDxu0idT27wSXtJr2ysmhBMmtUCW2qVdQOrAxVS4lyvIeWEdCuLoZPyMv5BMMcNqEHuNoroKO0Pd6Tqy7yFBX4aWPez24y7i2x6R8zLJZb9.1q6n4on
+N6_VphXfMnr12eo1UCmt3YjfrOLbu7auMtuKt8sfC3-o-UlSHeaUIxSrxCL-keZC0uVo7SavWIdNFgUlx83diZdNdZf8yrPlJD8KxVVpozh9I1bCFx49OgUPpjxfxJXjTJ27CTwZ5d29Gz1QsptY0KvhfUYKfNcqp.yx2qfz
+N6BAHdv_yediQ50l9NIRZre6MJy7V4pCxXHW_qI7vtuMYwqhVkkwX-8LcR5nI7kfbDXkBqaCbVO8tXN0eyLgwqA6ERFZUgkX3QXkuGpsCBLrWXXTY5U56LskQVS59CHztSqMbNtbVenyp1NRyOvjGZShfZEKisago.hqz17j
+Nb4_GkNPzCDi9rvZTFctEN0Io1cscDdhPhmy2d3PyxLnpYpwi8xzkkDjrndEG444PRIzKBX5BzqHvqdicsJU01mmnfnOFLnwUcmnrRxfGW0JqDKwrWv5QeVbkS20erDJxUWX4M0zSb-x78Pgu3B25Edysht6odRW1.1guqhxv
+NxBJxw-cdI-z5fPEOalmMsOV5FakTPhd49hHq-CiiBKrnxXzB-fPS9IO8It1spUlxkNdLwLw3IcTpuFki_e6Q1tAFX56dm3DCFrts5Su6RzVOSXRnRkL32skOxdLjnQXXTk-FodMjlgfEC-BAoFvhRM4BO7H2CglS.1j8ir5m
+NmX5XSKV6iSt2nfnLP25nxyPZncnpSMaSzHmzmfmLXwBXHMHEjLmprDdokvaJcwFU6GwlQwKUMJoV3HInUdgaZAHlIW3diIDijeK9befbLvKQMXhhZfUFPiH32hpX8MlBzuRuBZwn4W4ljZcHvcBtJqwKEOyhHeAT.1o5gdzc
+NixOzyVVAfwdLnvmd3wzQktk01pw-VqitIw9pyR-SAgZY8j_fvRPJXWwo9E1NaUm9s9-GtjYNUFeK4ENipBrupL1bPZnW2UIdONTrpg26hP3I4ZJUiHvbwZGyg8Mbab-3ua-f3E0MPIVa-G1b7PSx3jKrfaWUPIYg.tjg8en
+NqqKq3RbFOmcdYJq4GMOe-CB-oDpTcf43MfIoK8NSA-nef8cfBATLCA0TiTANReJDIj0VfjWoUNCNColO7-7YRVqB5Yw_4Evtt9mtC5AUXKF4TKw1Ex_eZTUX050yROMH58SnyASquhRXAk7PMdrUybW0U2qnKS5l.1oz203h
+NSUtl2QQDGfonxls8swlnHiArv13DPqgwbDJbPCkiRsKATBilySPkGDnq8c_p0jaFK6os3eRSFg64UK5_EUpWXzmy9Yr-8dAsji34DfWIFSsOgBHT7JIZG1yOLYmsoSY4OR4s3GhGHef7qhHk9Hi9kz_sWUzx3WW0.ri0t35
+N5T-6Jj3O-2mXjqOOSYL8sPWbcqrCrL5X9cQ-VY1kkZetrbivnUwp9vw2P4V57r77A6TKlR71hX3rCCzU1PwX4hHeHxndnWzHW28iasPb6TZwIrdPAcbm5d3t__s7TJV1_obC4PfIZ-6ZIiU1_6Ebu50ATrENMmZD.ob9crz
+N2Lrpc5baAnWOf5Hi1ujLIj7TkCGRir3LirSbL-Jyyml5cEbN6SLVpFZ62HRRoDArfCPoXuTxVjP3C9l7UT9MFk9h3bSJzCRci0ZQ8biMRahc7KCDBDnkJFAA867jk79_D5LlcR6ogcPwodrw-DW8LW2Bd4Tu0NXJ.2wifjo
+N402IrGdwcL4eOeGhabjZCv7ZSfQL2Lgcvtf0TP0tBPeZTti3EDSvC2ksOK6GWbMW5Yl8Tk38V7GsB115FciaZo5vUaXNUb1y7T8XfUPHh3sbWbxFABWGef61QsgGYjDGdyNT8k1ubfVKWbjZ2En-6ehO5HGC3xny.1sm09vi
+N9_TVrUswZMvkkJNq1WmCfLlBikyFvqHyH80iO8tgRvRLqHBRjNAZ4Bl6HlvZKc0Nm8X4Tsfi-F2ClEfBz6jaFMWJezHnXpIWJu9NDIzQn4umArlJYDwl_PDKLsAZlqGK5jh3Arm6N7NI3jhdKrougtPL2NCNAX6p.1f1wxgj
+N5O7Jop-Q7BuxGylO5_pzOTXlGuBFzBkjkP1ZxYQDKi_GNTF3LNm1PkqlyBD2DMCjMjST3bd8oatzlYxVmsJpMfgy4FY1ratU9oS2h92C7u7lcLuAJ75cJgILs9b1QaCTA9Rg2kqb45g0bjx1JvF_Q1p4nvWCkyQn.xgswoe
+NkWhRlhuSRiEBs5QWFAdyqzGGm5J9feY4O_4es6w3OEfZA20jxiHOhZ5TgDSa_WmEJYTlTdMCgo3tBsSn0ML20aPWSzXGOVmvf3pSrFKJY-INfLehnBx5Yq-8xTm9HazF8k97lWtTLKtzvp_ZutNoPZrtB1X6nWmp.1fmjjku
+NdWqzohXB1VfRrUkp3YRtCuJFQ108FApnv8aoc6LnlsTxsPSrbbotS-IrgFxc5DEjZrLnv3WtXjheOPbemBFT3a6xOgfhXyKJaKZfty4-06RlqhZXlfvaGuJhE0wTr0zgjER1iXHKowBgwQy6RC0NFijHMa4kAPEc.124mmra
+NIJwrFLVoHe-s_Q6fmf5Rt85ZXEOhhb0k2v89FexqAIL-Bl0I6QF43pcGWfEjbTVS0kfF-O62IUJBPYY_dCZLM1OnFOP2LQF1q47GMtOMe5TI9N03bq32j3A02RGA9x8fEj52o4uC2JoSQOuta0NGfXSuy2Wezevi.1efydi4
+NIGE1qsPQ_kE9H0BOsKfE6xpHxMuyV8VPaY6mU0f7FRzjT9xfH5FQBfskWRMaNvXvj_n3K6qa1xnOOtDzwAaR0EODnBRAGbWgPDG3asnPpgy0TM6nmB01XS0Hdc3W34fhnJQ6ctBVt03oc7dvgj2N8pfJOCCR8sUG.szcvxr
+Nd3GsN4VVEX3R_4pYQxR-mr4BtVuXhcEdN4ocEfLWYf2X6-4ahx0lnauUEhoMpbV6HBHKM3ScUlfcN_2Z6YfpuXVJBGJoddE06GFJctuLL--cZd0Ccl9AwFPd0b05sgm_KhM7DH00jLMb3rGRz5nkrPMwLumNQMJ4.1ngb2oi
+N83cgaQ7gq5XBTPKvpU4HENq6727sNdxYJbO7ihkGStLHnVGEorCmNNuz9br13YvX-fBqTEqwnlUeuu8vv5xIXE3-h4IaYPsl-IydRNo-6YbBadeocOA7ZWh_zc8qvyKOGVvDg8eT_pHSOMSMkXsbTAxKbkEJz3Cq.18cepyf
+TYc11T7F6Zf27ykqB7QwCpw3YyzId__8tsqsTORpEiUDjIiRhP4G6k6w5Unh40tsQA8xsSXE3JT_p4JyfCQ1sVoL255uGjQb_U5mv.6tnodj
+TUPOvtkQB70Av2lC24MQRrO1a5N3S21mbW-gvhTxNmtfsJso96qDm2keudzgonFfZPR4ukV1Iub3xIvxhbJNvv8fSTmnReYjdVzFx.hvbq0v
+TB3ABoRoPH_8Rz4VOn_9__ZwV1t5DY3quVXaQzZvaMZXRRYA5cbaKfSn4D073XP8AKyQyw4ejq_OU3oFFU2jkrPwfnXDubY754W1l.7rhkth
+T6aw9kqRwAwckgNL_u-sJ2k81O8nVGOvcCpsKnbb2FbE9eURcJiykXMF0sCJ1LANJnu_hL7HTmWgA7d0kswpHWzJU62AcH5rEacHZ.bkqxma
+Tz26IlXAkhWpcIKwcqubPLZNkOVBnTxg45Cq5kHxRp6pnfkTCbGDbksbNhLs0NlDZZnXPQqrPD3bDVbHQ3lTof_EDZkcyVitwx6Q6.1qji91u
+TuWIVYmWf1sVEEXyDh2HOOI1gUrOCLh23y2eDrs5fIYKCX04X9-mfW2WnZffLKYdkSIAIpFYWEGsZYKkVIDvYlRlAK6phN4SBSzKx.19q3vo2
+Tu3i9iPxDUJseaKpz-YC5H5wpRl8Me6ExvvE_Ss-R2VJUvIMTA-rXGhCuSiVJfcKHZCA0NeCMJxT3rubhUjjmEvH0dMM5R9N-UVyS.1ryffwf
+TX10zI6MEbpvwQUqGzD_TPorD7fiwHWaxQVEdyTfKofxssRzJkF248ZXGDxUOb3RoCdT4f_OvOQCktfum9uZDpY-qPIJi1HwjqMko.1ck1hn2
+THCqff90YwiGEGlfb8tsxfcud3-wEjJqXMOKnTsTOVAygw2vxBYqrz73EgndizQ3NFOKjXThvbR9gBZBlqQeRkSx_kVdKuyIEBqQL.2hbdrn
+T6XsL12RNqIHpBZWFK2ctnKMNUg8vL8fgy6NFHjRayzUQLMf0EFojUopgZEwKUcljOjYgji7bgQWEghgx_44xQk6gB6sLfZZ4P0NO.pvynsc
+TszCKz0AwMCx8rI4M32kc0M0jnYWdmHyywpmTh8k3qQDIq68Qa_y3ZEye_qV6Nrw5enjnj7_sm-l6fXEaB_qh-kIxvItEYJ4aAJIR.11w1kxb
+TaVQTN4X7wFLOq5wA5vOM5jOR0UmQzlS6Lk-HFkCj1SFTrhdG9uxvMBva7MT6YFNmdOlINhOefk5RtMvj6lBeXUNQIl0CZ4rJDBNM.1uf8aoy
+T9VksbkuUQnvmJfdPZvGM4AjcLjBRGb2kTtUbYlG3bXPeaJL2Tuy6ZinIKZ7LMobQKmIZjimPoOwHXsI55qJaA9yPBEc9qszdrZw4.34j094
+TJMO93_buPSuuGzpwzzxICmB4Cz0kupFCpdED_aaWNh7bLwilb637kb1GGkTKF1eGshj0hnx0qS8OPvGgIq3AQvREU923C-bS48rn.i7h0fa
+TFPYu8fetHcxmwkhdLLXsRjOmhf8HI504yso1i2W4JU0Tbj6ot1j-E3UUGhfPiGW7h2HSaB0aDAawC6FF4E8OUFIuCz3olbrF7BBf.bgx9g3
+TlDo7X__V4f5LcC5a8Pa7saCkFybhVAXFAK7Rypc6awH5vxfAsZr5iRPQAtJEQG01HLN5TFskSBzfD497bpetrZRLZG4j2XZr_JNT.1hxuwkr
+TcE1GBF6kVaZzBB1olohejBWvsvVv9k17uWNQItmR5tjGWygM0_HLNDiT3u3YQmdiGap6pA2mWrRjW8TPMn-c18lsl7TpX_1wFwyo.owteck
+TqpryOLqzScjWYElHwXgOB3c3IjXkFsWxSE_OuU2Ndsb_OZhbt0l6JqQXH1ddA1wXgUQUG9SUtL7UKRlMObQ_VOY2PtbBZHZbNNQx.1ykkqth
+TxBJxw-cdI-z5fPEOalmMsOV5FakTPhd49hHq-CiiBKrnxXzB-fPS9IO8It1spUlxkNdLwLw3IcTpuFki_e6Q1tAFX56dm3DCFrts.1rl7hn4
+TUPV6ED_R08Ne3z5CACoTyOYRPwcC6AWQ6ka77GS2RDqQsiH97ak2yGzH34gfsbLDtHdkVnuP58-wkPmGq-nRJJJUdhCeecd_M-_D.456uu3
+TEPS6iM3rims_sGua6ZwlkGV6C0i1LPha6vVfHu0j9h28CUXwhqWyqYtr5DGWdndYAhKFUJAyQ6h99M2TM0-pxQ6FL2qU9ZffHuv9.u4efgs
+TUFdbcrF4c9ciTy1Ld6IhzmCqcO9-R-6eeASTf5Fui93KUnpSzfnP52U5rFCclAWENmCGWwZzUuq2hm5tA_gjJQKEf1pVVBwWoSC8.7vgozn
+TAEXzBH66ceauPr8urp0L2CvyRIfUnDpDPYcmaVY4nlCjNrNW2mRnIcjxFnVSS_v7ev8aP85htMimcDvAY0dA_EAIf6szw1ysDQct.k77btr
+Ty6D-JuZsug_MEo4yzjckpLGQUFUKY7SambC3gAL03gbd5-NwshpjL6orhwGCtCAZl1-rxLbURXpIj_c6u7v2kI4OLPiAZqQPj4K7.1k8yrdb
+TfSdZpeeKI1jng5zSznrVy9tZDlSy_Z6WQKd2XuFy53OxuCM0xosrU-jSDnDT9uDS39An_hfcrDoHWNtdp8oG9nCVetmvD95JvB7U.1kd9s61
+TFfPkNx_SVSBYJiPk6-PEYVKHBKPERCk0m8e6ZUwLeyEu-40lOp94Kc8aaJyOMb5fPpw55Uj3DHKKmlHAAvGcoZbtHRSyXfJHYGu_.1tujnux
+TEqtejAOwPo4nsTY_x6M_GwPwykUJEqE_uDDlJODZSOrs1ebKXrYLMjj9s34ILdsk1xR39AeyCT_GkSiNnuFON8G9ejD4tWhqZ_WQ.agsh3v
+Tyf7DGOrLkIMaq61abqtQPsQVpm_0QHVVeufolj3l7KADavX40lwLrFSVrqPStS8qeLUjUoZ5L1QHXPZj90U-763ZmdkYOjHghlmM.1ijwe78
+Tu08gAAxFZsaxmk1UO3OzwzSocAJPolrnn8VvCwnVDP6S620V2rvvV3SDMIv4hGaRWlqMkL6ddIlPHWSQwk5bliiLVC3_i4gmneRT.1dnkuzy
+TRf-z15EsfEjvKEeVTcgj2CTW0229KAXzN_8Lu2GZLrRHGyMp1AOPnJy4CY0hMunOqyrX0WE5ROhOR_syffllGraNxhi7aeXOXyRm.zdq4se
+T5YO5WcLhLgBJftsu4yuzQTg8GyXZi76rPj4x3Ijro0Wvcrs4eCFIcDzyKdLNyrDldWbFhvyz1PYllbhK4dd8hxJZXnrKOJ--S7x6.ok3pgk
+TkWhRlhuSRiEBs5QWFAdyqzGGm5J9feY4O_4es6w3OEfZA20jxiHOhZ5TgDSa_WmEJYTlTdMCgo3tBsSn0ML20aPWSzXGOVmvf3pS.1btfpyo
+TBsNM58yWBue2qNA1Nouu3VBSX0dInf6c-ISLrpm7lVGs-8KIWsg1vvMLck-NLizAFMOe0o_2UHr2LwHLQiOKD707bTZW6z2PgNjp.1s5m9tp
+TIGE1qsPQ_kE9H0BOsKfE6xpHxMuyV8VPaY6mU0f7FRzjT9xfH5FQBfskWRMaNvXvj_n3K6qa1xnOOtDzwAaR0EODnBRAGbWgPDG3.tmb8cb
+Tl-YrXBRMifLxYy6yBpbk_vXqX3LFpMoP4VU44hhbxPdi2OnpcmNUUho6X1rf2xzpDldGrDzyKjvSvAUFWK4qJbRmD6zHmxDbhb04.13s9u2f
+TB5nAdy1gQF4FRdJQw-D2cy8XDF-4sMoKdCqSTi_G__FnlcxyXTDW_F25KjppDSZ8y8WOhJYuLV9-9HdgKlBaHcb7RXwYLrs_LcwO.kzgiem
+TCdlzPAQGHD1yioXq-dG4HRKb15h841RDpcGoacx6o_UKpImjDJfy4dzodMczF6LKiz9GH2DgikL6oQwyDhVANef8bNFBIChBY7k5.1ysqiu3
+Td3GsN4VVEX3R_4pYQxR-mr4BtVuXhcEdN4ocEfLWYf2X6-4ahx0lnauUEhoMpbV6HBHKM3ScUlfcN_2Z6YfpuXVJBGJoddE06GFJ.vuv1d5
+TgZEUTTO-KslhJ4f_Tj4X9o71ZKIsNkmGhrGeztPtZSrnFMDfrqUZzzTtKa9rKeFLGvgVHetZamZ-pwf7dmWFE-dIDqw8qPX5Kl6u.gjvqqh
+Lkbk4yW2_G4zinynt4cBk4YLqQ3DYGOU5iFI1bNfXufDqpnP_-tVIV5.6rg1nr
+LCWaFCpYK1WFrkjStRBqrJ8L5sb58hy0DzGT63NCVAeyUunZYx0sIZt.97xl1k
+LB3ABoRoPH_8Rz4VOn_9__ZwV1t5DY3quVXaQzZvaMZXRRYA5cbaKfS.189bz4h
+LGIgjQ6uK7qUjcY7aUSS8UsvdENIN8E8z-w-Fj23ovLrK4of5nzD_Fk.tw6qg2
+Lu3i9iPxDUJseaKpz-YC5H5wpRl8Me6ExvvE_Ss-R2VJUvIMTA-rXGh.30ppoc
+L7oXo10Ru0Mp3MlWsGHSybtRP5g9aeb8_u9VmqDpF_8DXSKCo2zaKnp.1e8ogz6
+LCrxXGInXnyaKeSoew9wEWWS4wAqZet0TRZzrIyZM1zhQwRncSEbZ38.m3jg40
+L6BAHdv_yediQ50l9NIRZre6MJy7V4pCxXHW_qI7vtuMYwqhVkkwX-8.cp3k99
+L0gf3eAYh2ZGdTIECLgXRSfo21iEXlvNJ7FljPCxESG3RZAFQrBi5-V.nj7xun
+LcVoN2Dm8P33fOqfeVtWy44-QU83VHZsi_lC9DXc0rIeIOKULuTGl4i.hy1zdm
+LFPYu8fetHcxmwkhdLLXsRjOmhf8HI504yso1i2W4JU0Tbj6ot1j-E3.mjm6v9
+Lb4_GkNPzCDi9rvZTFctEN0Io1cscDdhPhmy2d3PyxLnpYpwi8xzkkD.13liqj0
+L0liVTX71KWXt-4XO7qwVR2Qc0vDJGnVIn2AQh4VIMjGlXdJuh8nEj5.cn0xmr
+LsDMbB3wTXyCD1scut9JeRIz1Bx-BlGpl_WtAqSjWXr9HXURVZdH3Dg.11pgffi
+LCQb3D4F6d8il02LtJEEwPKso4eBYr2eAqqozoR-D94fZ3vpNJ4F7jb.q0fq8d
+LOXJpXn7a2PYnHLU97n5CZNLDsgPUR7isRmnGzFTLnfPWxk9SD3s7py.7dgwtn
+LmGArNVTb2X-d45DvyoMUqNLU83FhQ2zyLia3bPdl6RUXRwdsAhflvF.aped01
+LixOzyVVAfwdLnvmd3wzQktk01pw-VqitIw9pyR-SAgZY8j_fvRPJXW.1hyx5mx
+LSUtl2QQDGfonxls8swlnHiArv13DPqgwbDJbPCkiRsKATBilySPkGD.180suad
+LAEXzBH66ceauPr8urp0L2CvyRIfUnDpDPYcmaVY4nlCjNrNW2mRnIc.13plnbv
+LfSdZpeeKI1jng5zSznrVy9tZDlSy_Z6WQKd2XuFy53OxuCM0xosrU-.13612qa
+L2Lrpc5baAnWOf5Hi1ujLIj7TkCGRir3LirSbL-Jyyml5cEbN6SLVpF.srk3u5
+L402IrGdwcL4eOeGhabjZCv7ZSfQL2Lgcvtf0TP0tBPeZTti3EDSvC2.14qdplb
+LVwgkJlpY03qXmIheiElvV_L4T_zFnLPWmbr4FKvvBL_fEd8qho01On.6yx6f4
+LkWhRlhuSRiEBs5QWFAdyqzGGm5J9feY4O_4es6w3OEfZA20jxiHOhZ.1rlqhra
+Lg1QXBCgn-ISyWi5yq1nR6oSUO08WltT6XJLX2Ntfl2XRpBoNCkFJBU.1y444dh
+LIJwrFLVoHe-s_Q6fmf5Rt85ZXEOhhb0k2v89FexqAIL-Bl0I6QF43p.v6kgf8
+Ld3GsN4VVEX3R_4pYQxR-mr4BtVuXhcEdN4ocEfLWYf2X6-4ahx0lna.1fefy3e
+LQonybVkmaJ4y99dHOkIpDg5tPDvmLrM0gLhrmd5yUWJnKldkdZRoin.19m849h
+L83cgaQ7gq5XBTPKvpU4HENq6727sNdxYJbO7ihkGStLHnVGEorCmNN.1fy8s97
+Pkbk4yW2_G4zinynt4cBk4YLqQ3DYGOU5iFI1bNfXufDqpnP_-tVIV5GFOBinvJovfBOWDoqXpus4_TVIOdfj.179e6us
+P9CIQMCHZv3n58lUSER1WnxwdQhglRg2dBrsABDa9w8dBu-xg9kaRri2zQoCe_LBTPgGRMJG3c3cdapJguO2x.1cyw9qk
+P0am1ioMIeA_MxSStOHTicUNOlk4fJxzRlUkr5eORtY1AQRmQ602_lJ0bv6IFUilCUwBWgV4N6iYj7JJB58oN.17calhe
+PUXBzcmhYp-mv0I0szCIZQypqLsF_FoIW_8ns8iiKQAHU4QdSvEmRIbgJKsMd4akX_dralSKkmacmmNdDx3ZP.10sscdx
+Pd1Gy9e6jLHJG5X9WD17lbXaPg62NNPVyQHiiM8pfHrSGD0Q3mwQ3ShEpXQXQl1ri3sVqdebf3azxBxk0e0Nf.17dbydi
+PqeHbwcuSMJ-RUURcOB_H4yTnnBsprjH3jbMlVMOIdIu38XyjY7WyYcDxu0idT27wSXtJr2ysmhBMmtUCW2qV.wh52qf
+PhewoLCRWBLb8wWUayFVs873vTAswHVP-qkM5jbaQAdQHSsvGorj-fWJx1uyxAgm2TmI4bXTy2msXyN8ev7R_.15jhyxf
+PcVoN2Dm8P33fOqfeVtWy44-QU83VHZsi_lC9DXc0rIeIOKULuTGl4iQKvTzA5dPM9LgBjh8gahB0Mzpqmfa-.1ws110k
+PJMO93_buPSuuGzpwzzxICmB4Cz0kupFCpdED_aaWNh7bLwilb637kb1GGkTKF1eGshj0hnx0qS8OPvGgIq3A.iky4x7
+PFPYu8fetHcxmwkhdLLXsRjOmhf8HI504yso1i2W4JU0Tbj6ot1j-E3UUGhfPiGW7h2HSaB0aDAawC6FF4E8O.maqbf8
+PcE1GBF6kVaZzBB1olohejBWvsvVv9k17uWNQItmR5tjGWygM0_HLNDiT3u3YQmdiGap6pA2mWrRjW8TPMn-c.1nvmj49
+PfcUbft_eb3dwV7LpCyEBvTcUEqC6cl0-WQnab5pLrWdKeikt_2CE8k2UMcPUVQbXIcrulEH0KohKJON5t9_1.17osxkl
+P0liVTX71KWXt-4XO7qwVR2Qc0vDJGnVIn2AQh4VIMjGlXdJuh8nEj5LYvi-oWQ6Qj2q2NbDCmQBRhMsViu-5.1t7ynz7
+PUPV6ED_R08Ne3z5CACoTyOYRPwcC6AWQ6ka77GS2RDqQsiH97ak2yGzH34gfsbLDtHdkVnuP58-wkPmGq-nR.a59yqn
+PRK-j0R2shCMnOebraUclRnnbkGjJr3P8NP_QcJfjUczFdPM0rE2-6RLS97JwN3PW_QuyChxAcxVTk0sXMF66.1g6s723
+PEPS6iM3rims_sGua6ZwlkGV6C0i1LPha6vVfHu0j9h28CUXwhqWyqYtr5DGWdndYAhKFUJAyQ6h99M2TM0-p.1iocmom
+PsZ2GMLAL7Hvf1mKC71tHgpZIAwy3gu6t13ZxRlh8kifwv_SyDcQ-w7046-rBGvkQeF7G9xL7o_eg9riw-Gjl.eng3x4
+P5T-6Jj3O-2mXjqOOSYL8sPWbcqrCrL5X9cQ-VY1kkZetrbivnUwp9vw2P4V57r77A6TKlR71hX3rCCzU1PwX.1qqi0i2
+PgV8ot44C440ep3dkYLSMuzT_R86AJ7azwdyiPFa3MlwORIIz1Q1_Gq85VMXuMoWNzX8rImE9cqBH3S5BBh69.glu97t
+PCwkCIwrQEfNaTCV9azZ8rZleTRfPt2f8hbkLEvsyVcHIIPOnXSkC9sFcHPtjJ4FP9ED8dkeQsLyNm53FdZ5P.o1en7q
+P5YO5WcLhLgBJftsu4yuzQTg8GyXZi76rPj4x3Ijro0Wvcrs4eCFIcDzyKdLNyrDldWbFhvyz1PYllbhK4dd8.11hitu0
+PJkT6JTG_DtwtqUMJE0a5UDNLjZQ5g_D7xkrv2lOyt2WFscMaHM49D7yn-oiG7noxctgklCdEvN9DaZ5yqUW1.dvku3c
+Pg1QXBCgn-ISyWi5yq1nR6oSUO08WltT6XJLX2Ntfl2XRpBoNCkFJBU_LmxxpRWPugul7nzBYftGA8mJ-Gt15.gneoox
+PdvRETCa3qiDRl3bI-6RG0Mwa04ktnVy101eu0QVbBtfIVJXwq07dP6PKQZGLa42xRGTvt3uBLjKPVQfVsMoY.sojbps
+P83cgaQ7gq5XBTPKvpU4HENq6727sNdxYJbO7ihkGStLHnVGEorCmNNuz9br13YvX-fBqTEqwnlUeuu8vv5xI.plngrq
+PmapnnUlVDQLAFPQvSdyJcyZDCXQUXTgQOUPwi2Zt0Sg7_x_QFpLcvea86HNL3jnN_d5jjtOu9FDwFJ5sdfvJ.2ofvpa
+N_WG8TWaymPLiNCjf2EVh6FvHo2jcD3UoFtG2YF-LQpgQn5JhoCLkTNSrgYCrC-bZ877rbDRcuD9W10wRCd-rU2wBAqoXow_bmJ5bSG_yPUYevKm_YI3mE8t_9C8hMkFe9lW1LcYG-msWZnG3AmaTjyiGwMVlHbCy.962ty3
+N9uUGIpTEYDKmBtjfCPLTN7FYsPgomlS_MhP-_QD3Ou6Gms8E62mn6hSrgYG7C-Gd82uPbgp8UR376IuwE4FkV6vjAeo3Aw_dXifsuZLBLwXXsIwPUVBSFtt_706pap84-gY7HtTK_WsWvh1bEoWJWAoncspXT77X.16l7xqu
+NEzUVu4J-bgu0WaeNgA8H5CSsz_zydFozWapsu9zek47cS_BVqc7rZjaerC4_qRtmimSwE2uItPCsrRSQOMyyVrmHY83qoDjoOaTpCkiKizXyRKtn0OeT9C-C_VbTi3OoqfLdq6Wa0StmcsoVCa_XrsTh8ZTBysmS.dsu2lv
+NuJgf4JVmsR0VtWmBsv7-OfgaK5HoSxRJ2ftO5A-hyOKvFrYvrk0J3hwWmF447ikFe8kkJzLjjhmPEyt4lyLEB3fd9YFmJypQ0Zk9KGlHo1JG3e90eEakqYmRMy7GJ_oeXXNerc4BMUNAZSoyEktlNUiDSdSmBkuW.239rxe
+N9yBuqW9K8ybFxwfONfBGfKz2jr3V1PB5H8V0mITB9y-loElb-PDFw2GrDCRBqS_DCGFxbDSiTbz4EJlIBiKYhGOijFJBU1eaCrJgAcQQbkfC8dnb-bOwmZkyGme4sAd-O64kWympxcGbM0PZDKIapVP7VaTfi4_m.11cla5t
+NIedqz6eFq-c0UlnC_Jwso5Oe6MbyO95kS-ZBI1i7mVJU8-jba8ejqpPZtuy6WEq5nFfKid2e4FKZJL4JzL4v5a_mUXcEAJn2LlLwZtrt1AZmeNZnzWRUE8esQOw5yw_YIYfkSzK4PWcKUFJcCew56Yaqjmjd2A16.qu8wht
+NF9UVt-evd8mIWajfPB7yzjUDz_zKdF5mjAikug7FlU7cQbDZmo65mnaGrC5In5tmimUXDjt7tPCsr1SQE96iSemHaL3qoDjoOaKMCke7izOqRKtnstkglD5Z_Va2mKRvxkK9i6I20Sw2_boVBK_3sUWRM51_ysjy.kn5x59
+NFvTay14gdZ-cTxQ305aLsfO-d_alc0-Pwu5a49E-YKgawfrPWOX4MVEYvu4_uY8LYJZ0Djt7OqBw1mSQy44J--r3VXn5h7GYVGox79LMizX2wotnWvJCBP758ou0i3rc55k9qVI2fNslzVoVC8CV8DuhZqxsStji.16l7xqu
+N1MUGJPzV-h9blfbsDwNcLb25oZdUmlhyIwPX42ITkf0aYV6l62px6hZowKMqlxJhyNshnvrALr0b84KzDX8Fj1c9vPqkDK3X_FDM53LMSe3hgOsXWrBtXgEp_daYfk_E7Te8IRRFheM5F53yBqbFgbuJainIb1M2.tyuc37
+NukmpuKvuJqPZlEvX63ou1w25XDbgwdvghGIYM5_VTNiW125z6Vx6hObsghvTnnHckABpu2vdLJmBfPsWPN8-9EXavu7vBKult-62_HaFGSU1m_R93Jv-Pc3-Dd8OUGhKR8cAFtxioxGtK-CMBqbFv6ubdsOIM3ik.1qqfz8o
+N-Pj0-lZwJVoeFfv2MyRVdQOkFcO9O3brpDF7ProFILMsrGrCpTrjo6QDe5-MCXBhBmIbeMyEbaLzzbqOPfqPGzqwVxtzklj0sXxt50Jf5geRrCl1d7wA7_patK-6UffLoXketarMkfqXSo9HCqU4kVuO2L1pRsBB.1rs540z
+N1MWuKzyX-h9bkfcFFcISN75ZoRe2mlhyIaP-5IDOkf0aXB-B62m36hZ_wKFcnUJhNgshk3rAMI372cKsGP7uj1Zn77qbDK-b7HB44-L5UC-8gTsHZoBtaqCC_waYfk_M55ikGvQYX_SApH2EBfZBgbt578H_YZM2.16l7xqu
+NHBUVt-J-dZvXWajfgA8H5CQ6z_zKdFqsWdpsug-hk47cS_DZmo65lraerC4_qRtmimUXDjt7tPCsr1SQN6yLSemHY83qoDjoOaU2CkjJizX2RKtn0OeT9C-C_Vaui3RvqfK9q6I20Stfc3oVCa_XqSWRGmTBysXf.1733378
+N4Tgf8hj9sPx5SjpJZ900LyZfK5QxSxRJz2tOyBhDrrFeKeaOrGz33h23mk3O7ikFe8rrJzLjjhtWHnv7zJMGB3ng9YLHG4pQ5XqihblH1ULa1ersTHTxgpsgSg8BK5DJHEKBrc4MLGXReS0EEktlDjgeSaSmF6uW.1ejtyhj
+NHBUG_Vktpl-clUanAnCwN76T8Vd_c07iGFu9490Bx548Ro_vhQsQ6haewKO2eDvLc53eDjrA2AB87bpkHW3X8BmH4_h5sh2-3pJy53PG_EX2NLEfjuKraq399Ecagp_M5ncweYI2fNOBb52EA-ZcfVuhceSfarM2.1akfv5t
+NSxUFKI9K-h_CiVY8BTK_e4ymq6pylfb6LMP-_QzEipy-bsfWyhjj6hZEyaKd0b_DPg7keIrAW-SH8EKsFD7ZbIagKsaeM8_z4ZHfACGuf6_IyNwPaVdtFtBz8faYfki0555sFKSHiLSARWxdBjLbmKwrZqTgaUOa.8aid3w
+NrlLr_yVO9wREf18AmkkpwN7mqSk7Si0ve9HfnblhnBMrpanrPRN8GTeexvqKpoz_T9yi_oMJJ6QtdyfezqDZyF-MfC7njf6EwEOMv-ma591kef_Hx_SwsxduDSF6AlrAuH5mlRiHDd4Jv8BCCMYFcwCJsy7vLfHW.23ydqr
+NRc-VTVXXWs1RxnUTQxlOCWUmUv5nmFNJ-r_tlvgLRbz17SiB15Glvq_jlS9n_jG-20L4laBMkD_50ofNuxQKR3IeCdJOQsotX-WX0EhkN2NbgejZScXYU0wnoGXzMd4TKcwrzik8GE3OKCXRCOD9w1u029PBNZA8.1lmbqxq
+N3KU-D-jkZLvXP_qbEnpGJ6yc0E53q5Rw3aTz-inR1lkzEMFETAeIh1Jf5VSotYsDaCbMfhFMugm5bCynHWmguHmMzHBmiVNhX40ZhgnfCzLdtLHJ5YbQeD7WPmoqBdkE8jEyXjfFDsGLvOgHBmbLDu1CA0maVZlh.jnwu7z
+NSxUFKz9KaG_Cj6ifAnK_fK7qsRe2lfb6PrP-_Q1oev23XDfW_5jj6hbkQiKduc_DyNqxjra_6v1_8EkrBipIbIauwiuSOy58CrHfACLMdR-byNwP6jdtFtIh8fgafki0555spQttiLLQOby-AHdbmKwrZqTgZTrH.8aid3w
+NyzVSPMxh-G-4zbYUCPwaN71DGx-BQ7b6wLZ63oF2jFj9kve262_J5Rb7OyKdEZNjwdshWNl7H9310JJ6HhcvYhDj4QqrDK_E8QS02rLBy1oT8NwPWvBtEjAEj9mMaT9uZY0pIIbnftSNNe61Dnftdht7cRpXb-Fi.16l7xqu
+N1MYNMcwp-hNZhWY8E9SFN75ZoZe2mlhyIwP-42D9ipy-a3-B5Wm36hZEwKEroFJhK3vJk3rALr371tKsHl6fnx3m9TqkAq_z6XAV4-MvUC-bgOsHZoBtaqBz_dX2e48m55ikJJQYYTSARW2EBjZBgbt5Y3pXboM2.16l7xqu
+NaLA808-13xbFpmsu6jxgfK0EXwNd2BGnQKVucXMYvwDfzCY_-P8c5rxRDCRBquscs1HMa9c_6v1_3qleBipUbILu5KJiOe8vHuI1DSQQaib-uYdP9ZgA0-H3aWgaqQQuon6TUxzmtxnrpfYHEzh6ikP7MBPii4rH.1tlk3u4
+NSkEs7GZR7ysILaQhPPQ841C3XVXbc-LR3uXqaqSlM2U8EfQrYBkDIdPpcWWW-MAIZXTXQIVwa0DZiSueH5TGMMjvLxWohPD1LL4jGP_KaBWf4eRsvXQ7zBVjRr1zutP9VWxzN55McoVmuc_wCvGUkyQaQru8f8kp.rup92h
+N-tJ4MOdv--93SxbsvnqoD02521hujnYsG0pQPAhTkf4QFc3p0oxn-8Z_bUKKlxCCd0zKmRoHzV9t84pki_oc9EXavu4Qbe2-lSRq53LMlL8gRwZ2juGSVv_O9mbu1HoH55S1IRfBoFLSV8ynE9jCgDkboLGkcrM2.165ww08`.trim().split('\n');
+
+// ───────────── The app ─────────────
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const canvas = $('screen'), pick = a => a[Math.floor(Math.random() * a.length)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const set = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+const percent = p => p >= .1 ? Math.round(p * 100) + '%' : p >= .01 ? (p * 100).toFixed(1) + '%' : p >= .0001 ? (p * 100).toFixed(2) + '%' : 'under 0.01%';
+
+let G, show, tiny, seen, lens, shot, shotOn = false, pool = {}, lost = false, now = 0, tick = 0;
+const view = { many: 6, ratio: 1, sx: 1, sy: 1, lift: 0, fit: 1, liftTo: 0, fitTo: 1, fade: 1, stale: true, low: [0, 0, 0, .6], top: [0, 0, 0, .3], lowTo: [0, 0, 0, .6], topTo: [0, 0, 0, .3] };
+const gear = { tier: 2, scale: { tissue: 1, colony: 1, nebula: 1, land: .7, planet: 1 }, budget: 10, roof: 1e9, roofAt: 0, ms: 17, gpu: 0, at: 0, slow: 0, easy: 0, meter: null };
+const LIVE = { tissue: 24, colony: 50, nebula: 60, land: 60, planet: 40 }; // steps a second once grown
+const WORK = { tissue: [5, 13], colony: [2, 9], nebula: [3, 3], land: [1, 3], planet: [6, 11] }; // rough cost of one step in a dish, small and refined
+
+// ── Worlds to audition
+const fresh = () => crypto.getRandomValues(new Uint32Array(1))[0];
+function stranger(kind) {
+  if (!kind) { const busy = {}; for (const d of dishes) if (d.w) busy[d.w.kind] = (busy[d.w.kind] || 0) + 1; if (stage.w) busy[stage.w.kind] = (busy[stage.w.kind] || 0) + .6; const bag = ORDER.flatMap(k => G.compiled(G[k] || {}) && G[k] ? Array(Math.round({ tissue: 9, colony: 14, nebula: 12, land: 9, planet: 7 }[k] / (1 + 2.2 * (busy[k] || 0)) * 2)).fill(k) : []); kind = bag.length ? pick(bag) : stage.w.kind; }
+  const w = { kind, genes: randomGenes(KINDS[kind].genes, dice(fresh())), seed: fresh() };
+  if (kind === 'nebula' && Math.random() < .3) w.genes[nebula.ink] = fresh() % 300; // the AI reads ink best, so it gets dealt more often than blind chance would
+  return w;
+}
+
+// ───── The stage: one world, as big as the window
+const stage = { w: null, L: null, sim: null, key: '', started: false };
+const past = [], sent = new Set();
+const needOf = s => s.sim.need || KINDS[s.w.kind].need;
+function open(w, how = {}) {
+  const s = stage; if (s.w && !how.back && !how.fast && !how.quiet) { past.push(s.w); if (past.length > 50) past.shift(); }
+  shotOn = s.started && !calm.matches && !how.quiet; if (shotOn) { G.run(show.main, shot, { ...look(), res: [shot.w, shot.h], grain: view.ratio * 2 * shot.w / canvas.width, fade: view.fade * shot.h / canvas.height }); }
+  if (gear.easy > 20) { gear.scale[w.kind] = Math.min(1, gear.scale[w.kind] * 1.2); gear.easy = 0; } gear.slow = 0; gear.gpu = 0; gear.ms = 17; fitLens(w.kind);
+  const size = stageSize(w.kind, gear.tier, view.sx, view.sy, lens.W, lens.H, calm.matches ? 0 : .0004), key = [w.kind, gear.tier, view.sx, view.sy, w.kind === 'nebula' ? lens.W : 0].join();
+  if (s.sim && s.key !== key) { s.sim.free(); s.sim = null; }
+  Object.assign(s, { w, L: lawOf(w), key, started: false, at: now, owed: 0, cam: [0, 0, 1], to: [0, 0, 1], said: -1, sure: 0, top: null, heard: 0, asked: 0, fresh: true, mess: 1, fast: !!how.fast, quiet: !!how.quiet, logged: new Map(), ripe: 0, told: false, pale: false, px: null, tag: tag(w) });
+  s.sim ||= KINDS[w.kind].make(G, size); $('fresh').hidden = true; $('backBtn').disabled = !past.length; sound.tune(w); memo.set('last', encode(w));
+  const link = linkOf(w); sent.add(link); try { history.replaceState(null, '', '#' + link); } catch { /* not allowed here */ } // the address always leads to the world on the stage
+  write();
+}
+// 0 = everything in place, 1 = all shuffled. The old picture falls apart, then the new one comes together.
+function shuffleNow() { const s = stage, t = (now - s.at) / 1000, out = s.fast ? .28 : .5, back = s.fast ? 1.1 : 2.3; if (calm.matches || s.quiet) return [false, 0]; if (shotOn && t < out) return [true, t / out]; const k = clamp(1 - (t - (shotOn ? out : 0)) / back, 0, 1); return [false, k * k]; }
+function growStage(dt) {
+  const s = stage; if (!s.w) return;
+  if (!s.started) { if (!G.compiled(G[s.w.kind])) return; s.sim.reset(s.L, s.w.seed); s.started = true; if (!shotOn) s.at = now; }
+  if (s.L.paper && !s.pale && !shuffleNow()[0] && (s.w.kind !== 'tissue' || s.L.rim)) { s.pale = true; inks(new Uint8Array(DISH * DISH * 4).fill(228)); } // on paper: dark lettering, from start to finish
+  const f = s.sim.steps(), need = needOf(s), first = SMALL[s.w.kind]?.till ?? need, hurry = s.fast ? 1.9 : 1;
+  const rate = f < first ? first / 2.6 * hurry : f < need ? (need - first) / 1.7 * hurry : calm.matches ? 0 : LIVE[s.w.kind];
+  s.owed = Math.min(s.owed + dt * rate, Math.max(1.99, rate / 18)); const k = Math.floor(s.owed); if (k > 0) { s.sim.step(k); s.owed -= k; }
+  if (f >= need && !s.ripe) s.ripe = now;
+  const e = 1 - Math.exp(-dt * 9); for (let i = 0; i < 3; i++) s.cam[i] += (s.to[i] - s.cam[i]) * e;
+  if (hand.down) { s.sim.finger(...placeOf(hand.x, hand.y), hand.dx, hand.dy, 1); hand.dx = hand.dy = 0; hand.was = true; } else if (hand.was) { s.sim.finger(0, 0, 0, 0, 0); hand.was = false; }
+}
+const centred = () => { const { w, L } = stage; return w.kind === 'tissue' ? L.rim > 0 : w.kind === 'colony' ? L.plan > 0 : w.kind !== 'land'; }; // one thing in the middle, or a whole window of it?
+const look = () => ({ T: lens.light, B: lens.soft, res: [canvas.width, canvas.height], grain: view.ratio * 2, glow: stage.L ? stage.L.look.glow * lens.even : 0, fade: view.fade, low: bare() ? [0, 0, 0, 0] : view.low, top: bare() ? [0, 0, 0, 0] : view.top, tick, shuffle: 0 });
+const bare = () => document.body.classList.contains('bare');
+function drawStage(dt) {
+  const s = stage, e = 1 - Math.exp(-dt * 5); view.lift += ((bare() ? 0 : view.liftTo) - view.lift) * e; view.fit += ((bare() ? 1 : view.fitTo) - view.fit) * e; for (let i = 0; i < 4; i++) { view.low[i] += (view.lowTo[i] - view.low[i]) * e; view.top[i] += (view.topTo[i] - view.top[i]) * e; }
+  const [old, k] = shuffleNow();
+  if (s.started) { const mid = centred(), fit = mid ? view.fit : 1, lift = mid || s.w.kind === 'land' ? view.lift : 0; if (s.w.kind === 'nebula') s.sim.look(...s.cam, fit, lift); s.sim.view(lens.light, [s.cam[0], s.cam[1], s.cam[2] * fit, lift], !calm.matches); lens.soft = lens.bloom(); }
+  if (old) G.run(show.old, null, { T: shot, res: [canvas.width, canvas.height], grain: view.ratio * 2, shuffle: k, tick, dim: 1 });
+  else if (!s.started || !s.sim.steps()) G.run(show.snow, null, { grain: view.ratio * 2, tick: calm.matches ? 1 : tick });
+  else G.run(show.main, null, { ...look(), shuffle: k });
+}
+// The namer looks at the middle square of the stage a few times a second
+function askStage() {
+  const s = stage; if (eye.state !== 'ready' || !s.started || (s.asked && now - s.asked < 12000) || !s.sim.steps() || now - s.heard < (s.ripe ? 420 : 200)) return;
+  const [old, k] = shuffleNow(); if (old) return; s.asked = now; const w = s.w; // if an answer ever gets lost, it asks again
+  s.sim.view(tiny.light, [...s.cam, 0], false, true); tiny.toDish(seen, s.L.look.glow, k, tick);
+  G.read(seen, DISH, DISH, px => { const keep = px.slice(); eye.look(px, { stream: true, fresh: s.fresh, goal: push ? push.goal : -1 }).then(r => { if (s.w !== w) return; s.asked = 0; s.fresh = false; s.heard = now; hear(r, keep); }); });
+}
+function hear(r, px) {
+  const s = stage, done = s.sim.steps() / needOf(s), held = r.top.find(t => t[0] === s.said), [i, p] = r.top[0];
+  if (!held || p > held[1] * 1.12 + .01) s.said = i; s.sure = (r.top.find(t => t[0] === s.said) || r.top[0])[1]; s.top = r.top; s.mess = r.disorder; s.px = px;
+  if (!s.pale) inks(px); // shuffled pixels are as bright as the finished picture, so this is right from the first look
+  if (done >= .85 && !shuffleNow()[1] && s.sure >= .25) { const was = s.logged.get(s.said); if (was === undefined || s.sure > was + .03) { s.logged.set(s.said, s.sure); celebrate(record(s.said, s.sure, s.w, px, was === undefined), s.said); } }
+  if (s.ripe && !s.told && now - s.ripe > 700) { s.told = true; if (!push) set($('aloud'), s.sure >= .06 ? `The AI sees ${eye.names[s.said]}, ${Math.round(s.sure * 100)} percent sure.` : 'The AI has no idea what this is.'); }
+  write();
+}
+function celebrate(what, i) {
+  count(); if (!what) return; const el = $('fresh');
+  if (what === 'new') { el.textContent = `New find, ${found.size} of 1,000${['. Very rare', '. Rare', '', ''][chanceOf(i)]}`; sound.chime(); } else el.textContent = `Your surest ${eye.names[i]} yet`;
+  el.hidden = false;
+}
+// Light or dark lettering, whichever reads better over the picture
+function inks(px) {
+  const mean = (a, b) => { const c = [0, 0, 0]; let n = 0; for (let y = a; y < b; y += 3) for (let x = 1; x < DISH; x += 4, n++) for (let k = 0; k < 3; k++) c[k] += px[(y * DISH + x) * 4 + k]; return c.map(v => v / n / 255); };
+  for (const [el, band, to, power] of [[document.querySelector('header'), mean(0, 30), 'topTo', .42], [document.querySelector('main'), mean(140, 224), 'lowTo', .8]]) {
+    const l = band[0] * .3 + band[1] * .59 + band[2] * .11, dark = l > (el.dataset.ink === 'dark' ? .5 : .62); if ((el.dataset.ink === 'dark') !== dark) el.dataset.ink = dark ? 'dark' : 'light'; view[to] = [...band.map(v => dark ? .8 + v * .2 : v * .1), dark ? 1 - (1 - power) * .6 : power];
+  }
+}
+
+// ───── The dishes: small worlds auditioning at the bottom of the screen
+const newDish = () => ({ w: null, state: 'empty', tries: 0, note: null, sim: null, simKind: '', tex: null, lit: 0, snow: 1, born: 0, drawn: 0, turn: 0, passed: 0 });
+const dishes = Array.from({ length: 6 }, newDish), spare = newDish(); // the spare one regrows pictures of finds made on another device
+const benchSize = () => view.many;
+function plant(d, w) {
+  d.w = w; d.L = lawOf(w); d.need = dishSteps(w.kind, gear.tier); d.state = 'growing'; d.passed = 0; d.shown = false; d.born = now; d.turn++; d.owed = 0;
+  if (d.sim && d.simKind !== w.kind) { (pool[d.simKind] ||= []).push(d.sim); d.sim = null; }
+  d.sim ||= pool[w.kind]?.pop() || KINDS[w.kind].make(G, dishSize(w.kind, gear.tier, view.sx, view.sy)); d.simKind = w.kind; d.sim.reset(d.L, w.seed);
+}
+function tend(dt) {
+  const live = dishes.slice(0, benchSize()); let left = gear.budget, drawn = 0;
+  const growing = live.filter(d => d.state === 'growing');
+  if (!growing.length && !push && stage.ripe) { if (spare.state === 'empty') { const f = [...found.values()].find(f => !f.pic), w = f && decode(f.code); if (w && G.compiled(G[w.kind] || {}) && G[w.kind]) { spare.find = f; plant(spare, w); } } if (spare.state === 'growing') { live.push(spare); growing.push(spare); } }
+  const share = left / Math.max(1, growing.length);
+  for (const d of live) {
+    if (d.state === 'empty' && stage.started && (now - stage.at > 900 || push) && (!push || push.best || push.wide || !live.some(e => e.state !== 'empty'))) { const w = push ? child() : stranger(); if (w && G[w.kind] && G.compiled(G[w.kind])) plant(d, w); }
+    if (d.state === 'looking' && now - d.judged > 25000) judge(d);
+    if (d.state !== 'growing') continue;
+    const need = d.need, can = share / WORK[d.w.kind][d.sim.steps() < (SMALL[d.w.kind]?.till ?? 0) ? 0 : 1]; d.owed = Math.min(d.owed + (push ? can : Math.min(can, dt * need / 2.4)), need);
+    const k = Math.min(Math.floor(d.owed), need - d.sim.steps()); if (k > 0) { d.sim.step(k, true); d.owed -= k; }
+    const ready = d.sim.steps() >= need && (!d.sim.settled || d.sim.settled()); if (d.sim.steps() >= need && !ready) d.sim.step(1, true);
+    if (ready || (drawn < 2 && now - d.drawn > 110 && d.sim.steps() > 1)) { d.sim.view(tiny.light, [0, 0, 1, 0]); tiny.toDish(d.tex, d.L.look.glow); d.drawn = now; d.shown = true; drawn++; }
+    if (ready) { d.state = 'looking'; judge(d); }
+  }
+}
+function judge(d) {
+  const { turn, w } = d; d.judged = now; if (d === spare) return G.read(d.tex, DISH, DISH, px => { if (d.turn === turn) { d.find.pic = thumb(px); shelf.put(d.find); d.state = 'empty'; } }); if (eye.state === 'failed') { d.state = 'ripe'; d.note = null; return tags(); }
+  if (eye.state !== 'ready') return; // asked again when the model arrives
+  G.read(d.tex, DISH, DISH, px => { if (d.turn !== turn) return; const keep = px.slice(), P = push;
+    eye.look(px, P ? { goal: P.goal, beat: P.best && P.best.w !== w ? P.best.score : 0 } : {}).then(r => { if (d.turn !== turn) return; d.note = r; d.px = keep; P && P === push ? judged(d, r) : audition(d, r); }); });
+}
+function audition(d, r) {
+  const [i, p] = r.top[0], twin = dishes.some(e => e !== d && e.state === 'ripe' && e.note?.top[0][0] === i);
+  const good = r.taste >= 1.2 && p >= .12 && !twin && (!found.has(i) || d.tries > 3 || Math.random() < .5);
+  if (!good && d.tries < 9) { d.tries++; plant(d, stranger()); } else { d.tries = 0; d.state = 'ripe'; }
+  tags();
+}
+function emptyDishes() { for (const k in pool) pool[k].forEach(s => s.free()); pool = {}; [...dishes, spare].forEach(d => { if (d.sim) { d.sim.free(); d.sim = null; if (d.state !== 'ripe') { d.state = 'empty'; d.turn++; } } }); }
+function drawDishes() {
+  const n = benchSize(); if (bare()) return;
+  for (let i = 0; i < n; i++) {
+    const d = dishes[i], b = view.boxes?.[i]; if (!b) continue; const t = (now - d.born) / (push ? 200 : 700), k = calm.matches ? 0 : d.state === 'empty' ? 1 : clamp(1 - t, 0, 1); d.snow += ((d.state !== 'empty' && d.shown ? 0 : 1) - d.snow) * (push ? .5 : .14); d.lit += ((d.state === 'ripe' ? 1 : 0) - d.lit) * .1; const ink = document.querySelector('main').dataset.ink === 'dark' ? [.08, .07, .05] : [1, 1, 1];
+    G.run(show.dish, null, { T: d.tex, box: b, ink, done: d.state === 'growing' ? d.sim.steps() / d.need : d.state === 'empty' ? 0 : 1, lit: d.lit, wide: .13, snow: d.snow, shuffle: k * k, tick }, 0, b);
+  }
+}
+// Brings a dish to the stage. Its name counts as a find, whatever the big version turns into.
+function take(n) {
+  const d = dishes[n]; if (!d?.w || d.state === 'empty' || n >= benchSize()) return; const w = d.w, r = d.note;
+  if (push) { if (push.best && r) { push.best = { w, score: r.goal, taste: r.taste }; push.kin = [w]; push.dry = 0; push.kept++; past.push(stage.w); open(w, { fast: true }); push.shown = now; plant(d, child()); tags(); write(); } return; }
+  open(w); if (r && d.px && r.top[0][1] >= .25 && d.state === 'ripe') { stage.logged.set(r.top[0][0], r.top[0][1]); celebrate(record(r.top[0][0], r.top[0][1], w, d.px), r.top[0][0]); }
+  d.tries = 0; d.note = null; plant(d, stranger()); for (const e of dishes) if (e !== d && e.state === 'ripe' && ++e.passed > 3) { e.note = null; plant(e, stranger()); } tags(); hinted = true;
+}
+let hinted = false;
+function growAnother() {
+  if (push) stopPush();
+  const worth = d => { const [i, p] = d.note.top[0]; return d.note.taste + p * .8 + (found.has(i) ? 0 : 1.1) + (d.w.kind === stage.w.kind ? -.9 : 0); };
+  const ripe = dishes.slice(0, benchSize()).map((d, i) => [d, i]).filter(([d]) => d.state === 'ripe' && d.note).sort((a, b) => worth(b[0]) - worth(a[0]));
+  if (ripe.length) return take(ripe[0][1]);
+  const left = STARTERS.filter(c => !used.has(c) && decode(c).kind !== stage.w.kind); if (left.length) { const c = pick(left); used.add(c); return open(decode(c)); }
+  open(stranger());
+}
+const used = new Set();
+
+// ───── Evolution: blind copying mistakes, and a judge that keeps the better copy
+let push = null;
+// From a parent it breeds mutants. Without one (nothing on file comes close) it begins with strangers.
+function startPush(goal, parent, wish) {
+  push = { goal, name: eye.names[goal], wide: !parent, wish: !!wish, best: null, parent, tries: 0, kept: 0, heat: 1, dry: 0, kin: [], shown: now, from: -1 };
+  dishes.forEach(d => { d.state = 'empty'; d.turn++; d.note = null; d.tries = 0; d.born = now; }); $('fresh').hidden = true; tags(); write();
+}
+function stopPush() {
+  if (!push) return; const P = push; push = null; dishes.forEach(d => { if (d.state !== 'ripe') { d.state = 'empty'; d.turn++; } d.tries = 0; });
+  if (P.kept && P.best.w !== stage.w) open(P.best.w, { fast: true }); tags(); write();
+}
+function child() {
+  const P = push, r = dice(fresh()); if (!P.best) return P.parent || stranger();
+  if (P.wide ? P.tries < 20 || (P.best.score < .25 && r() < .3) : P.wish && P.best.score < .1 && r() < .08) return stranger();
+  const mum = P.kin.length > 1 && r() < .2 ? P.kin[Math.floor(r() * P.kin.length)] : P.best.w, dad = P.kin.length > 2 && r() < .15 ? P.kin[Math.floor(r() * P.kin.length)] : null;
+  return { kind: mum.kind, genes: mutate(dad && dad.kind === mum.kind ? breed(mum.genes, dad.genes, r) : mum.genes, r, P.heat), seed: r() < .2 ? fresh() : mum.seed };
+}
+function judged(d, r) {
+  const P = push, s = r.goal, best = { w: d.w, score: s, taste: r.taste };
+  if (!P.best || d.w === P.best.w) { P.best = best; P.kin = [d.w]; if (P.from < 0) P.from = s; }
+  else {
+    P.tries++; // better means surer, but never at the price of a dull picture
+    if (s > P.best.score * 1.01 && (r.taste >= .5 || r.taste >= P.best.taste)) {
+      P.best = best; P.kept++; P.dry = 0; P.heat = Math.min(1.8, P.heat * 1.2); P.kin.unshift(d.w); P.kin.length = Math.min(6, P.kin.length); d.lit = 1.6;
+      if (s >= .25 && r.top[0][0] === P.goal) celebrate(record(P.goal, s, d.w, d.px), P.goal);
+    } else { P.dry++; P.heat = Math.max(.35, P.heat * .988); }
+  }
+  write(); const b = P.best.score;
+  if (b > .97 || P.dry > (b > .5 ? 200 : 500)) { say(b > .97 ? `${percent(b)} sure. It doesn't get much better than this.` : `${P.dry} mutants in a row were no better, so evolution stopped at ${percent(b)}.`); return stopPush(); }
+  plant(d, child()); tags();
+}
+// The stage regrows whenever a better mutant has turned up, but not so often that you can't look at it
+function followPush() { const P = push; if (!P?.best || P.best.w === stage.w || now - P.shown < (P.wide && P.best.score < .02 ? 7000 : 4500)) return; P.shown = now; open(P.best.w, { fast: true }); }
+
+// ───── Words on the screen
+const nameNow = () => { const s = stage; return eye.state !== 'ready' ? KINDS[s.w.kind].name : s.said < 0 || s.sure < .06 ? (s.mess > .45 || !s.top ? 'static' : 'no idea') : eye.names[s.said] + (s.sure < .35 ? '?' : ''); };
+function write() {
+  const s = stage, known = eye.state === 'ready' && s.said >= 0 && s.sure >= .06, grown = s.ripe > 0;
+  set($('sees'), eye.state === 'loading' ? `Fetching the vision model, ${Math.round(eye.part * 100)}%` : eye.state === 'failed' ? 'No vision model here, so no names' : push ? 'Evolving toward' : grown ? 'The AI sees' : "The AI's guess so far");
+  set($('name'), push ? push.name : nameNow());
+  const also = known ? s.top.filter(t => t[0] !== s.said && t[1] >= .03).slice(0, 2).map(t => `${eye.names[t[0]]} ${percent(t[1])}`) : [];
+  const b = $('odds'), P = push; if (P) set(b, !P.best ? P.wide ? 'Nothing on file comes close, so it starts with strangers.' : P.wish ? 'Starting from the closest world on file.' : 'Measuring the one you started with.' : `${percent(P.best.score)} sure${P.kept ? `, up from ${percent(P.from)}` : ''}${P.wish && !P.wide ? ' for the closest world on file' : ''}.`);
+  else set(b, known ? `${percent(s.sure)} sure${also.length ? `, or maybe ${also.join(' or ')}` : ''}.` : eye.state !== 'ready' ? 'It grows all the same.' : grown ? "It really can't tell." : s.mess > .45 || !s.top ? 'Nothing in it yet.' : 'Nothing it can name yet.');
+  const mess = s.top ? s.mess : 1; $('mess').style.transform = `scaleX(${mess.toFixed(3)})`; set($('left'), Math.round(mess * 100) + '%');
+  set($('law'), s.started && s.sim.steps() > 0 ? `${KINDS[s.w.kind].name}. ${KINDS[s.w.kind].say(s.L, s.sim)}` : '');
+  const more = $('more'); set(more.firstElementChild, push ? 'Stop evolving' : known ? `More ${eye.names[s.said]}` : 'More of this'); more.disabled = !push && !known;
+  view.stale = true;
+}
+function tags() {
+  const n = benchSize(), box = $('dishes').children;
+  dishes.forEach((d, i) => { const el = box[i], t = d.note?.top[0]; if (!el) return; const ripe = d.state === 'ripe' && t, text = push ? (d.note ? percent(d.note.goal) : '') : ripe ? `${eye.names[t[0]]} ${percent(t[1])}` : ''; set(el.lastElementChild, text); el.classList.toggle('new', !!ripe && !push && !found.has(t[0])); el.setAttribute('aria-label', push ? `Mutant ${i + 1}${text ? ', ' + text : ''}. Make it the parent.` : ripe ? `Open ${text}${found.has(t[0]) ? '' : ', a new name'}` : `Dish ${i + 1}, still growing`); });
+  set($('lead'), push ? `${push.tries} mutants tried, ${push.kept} kept. Pick one to make it the parent.` : hinted ? 'More from static. Bold names are new to you.' : `${n === 6 ? 'Six' : 'Five'} more are growing from static. Pick one.`);
+}
+const count = () => set($('count'), found.size ? String(found.size) : '');
+let noteOff = 0; function say(text) { const n = $('note'); n.textContent = text; n.hidden = false; clearTimeout(noteOff); noteOff = setTimeout(() => n.hidden = true, 5200); }
+function place() {
+  view.stale = false; const many = $('dishes').lastElementChild.offsetWidth ? 6 : 5; if (many !== view.many) { view.many = many; tags(); }
+  const r = view.ratio, m = document.querySelector('main').getBoundingClientRect(), h = document.querySelector('header').getBoundingClientRect(), short = Math.min(innerWidth, innerHeight), one = getComputedStyle(document.querySelector('main')).gridTemplateColumns.split(' ').length < 2, floor = one ? m.top : innerHeight - (innerHeight - m.top) * .62, free = floor - h.height * .7;
+  view.liftTo = clamp((innerHeight / 2 - (h.height * .7 + floor) / 2) / short, 0, .6); view.fitTo = clamp(free / (short * .94), .55, 1); view.fade = (innerHeight - m.top) * 1.5 * r;
+  view.boxes = [...$('dishes').children].map(el => { const g = el.firstElementChild.getBoundingClientRect(), pad = g.width * .065; return g.width ? [(g.left - pad) * r, canvas.height - (g.bottom + pad) * r, (g.width + 2 * pad) * r, (g.height + 2 * pad) * r].map(Math.round) : null; });
+}
+
+// ───── Hands: stir, steer, spin and zoom
+const hand = { down: false, was: false, x: 0, y: 0, dx: 0, dy: 0, all: new Map(), gap: 0, used: 0 };
+const unit = () => Math.min(innerWidth, innerHeight);
+function placeOf(cx, cy, cam = stage.cam) { const mid = centred(), z = cam[2] * (mid ? view.fit : 1); return [(cx - innerWidth / 2) / unit() / z + cam[0], ((innerHeight / 2 - cy) / unit() - (mid ? view.lift : 0)) / z + cam[1]]; }
+function zoom(d, cx, cy) {
+  const s = stage; if (!s.started) return; hand.used = now; if (s.w.kind === 'tissue' || s.w.kind === 'land') return s.sim.wheel(d, ...placeOf(cx, cy)); const [x, y] = placeOf(cx, cy, s.to);
+  const z = clamp(s.to[2] * Math.pow(1.22, d), 1, s.w.kind === 'nebula' ? 60 : 10), k = 1 - s.to[2] / z; s.to = z <= 1.001 ? [0, 0, 1] : [s.to[0] + (x - s.to[0]) * k, s.to[1] + (y - s.to[1]) * k, z];
+}
+canvas.addEventListener('pointerdown', e => { if (bare()) return hide(false); hand.all.set(e.pointerId, [e.clientX, e.clientY]); try { canvas.setPointerCapture(e.pointerId); } catch { /* gone already */ } hand.down = hand.all.size === 1; hand.x = e.clientX; hand.y = e.clientY; hand.dx = hand.dy = 0; hand.gap = 0; hand.used = now; });
+canvas.addEventListener('pointermove', e => {
+  if (!hand.all.has(e.pointerId)) return; hand.all.set(e.pointerId, [e.clientX, e.clientY]); hand.used = now;
+  if (hand.all.size === 1) { const z = stage.cam[2] * (centred() ? view.fit : 1); hand.dx += (e.clientX - hand.x) / unit() / z; hand.dy -= (e.clientY - hand.y) / unit() / z; hand.x = e.clientX; hand.y = e.clientY; }
+  else { const [a, b] = [...hand.all.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (hand.gap) zoom(Math.log(g / hand.gap) / Math.log(1.22), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); hand.gap = g; }
+});
+for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, e => { hand.all.delete(e.pointerId); hand.down = false; hand.gap = 0; });
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(clamp(-e.deltaY * (e.deltaMode ? 20 : 1) / 90, -3, 3), e.clientX, e.clientY); }, { passive: false });
+canvas.addEventListener('dblclick', () => { stage.to = [0, 0, 1]; });
+
+// ───── Saving, sharing, options
+const keeper = window.claude?.use ? claude.use('downloads') : null; // inside Claude, the viewer saves files; null where it can't
+keeper?.then(d => { if (!d) $('saveBtn').hidden = true; });
+async function save() {
+  const s = stage; if (!s.started) return; if ($('saveBtn').hidden) return say("Saving isn't available here. A screenshot works too: press H to hide the controls."); const big = Math.min(2560, G.gl.getParameter(G.gl.MAX_TEXTURE_SIZE)) / Math.max(canvas.width, canvas.height), w = Math.round(canvas.width * big / 2) * 2, h = Math.round(canvas.height * big / 2) * 2; let L2, out;
+  try {
+    L2 = createLens(G, w, h, Math.max(4, Math.round(Math.log2(Math.min(w, h) / 14)))); out = G.tex(w, h, 'byte'); s.sim.view(L2.light, [s.cam[0], s.cam[1], s.cam[2], 0], false, s.w.kind !== 'nebula'); const soft = L2.bloom();
+    G.run(show.main, out, { T: L2.light, B: soft, res: [w, h], grain: 2, glow: s.L.look.glow * L2.even, fade: 1, low: [0, 0, 0, 0], top: [0, 0, 0, 0], tick, shuffle: 0 });
+    const px = await new Promise(ok => G.read(out, w, h, ok)), c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'), flip = new Uint8ClampedArray(px.length); for (let y = 0; y < h; y++) flip.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); for (let i = 3; i < flip.length; i += 4) flip[i] = 255; x.putImageData(new ImageData(flip, w, h), 0, 0);
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/png')), filename = `${nameNow().replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'world'}-${s.tag}.png`;
+    if (keeper) await (await keeper).save({ filename, data: blob });
+    else { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: filename }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); }
+    say('Picture saved.');
+  } catch (e) { say({ declined: 'Not saved.', rate_limited: 'Wait a moment, then try again.', host_unavailable: "This app can't save files. Open the page in a browser to save it." }[e?.code] || "Saving isn't available here. A screenshot works too: press H to hide the controls."); }
+  finally { L2?.free(); if (out) G.free([out]); }
+}
+let auto = false;
+function setAuto(on) { auto = on; $('autoBtn').setAttribute('aria-pressed', on); if (on) hand.used = now; say(on ? 'Autoplay: a new world every 20 seconds or so.' : 'Autoplay is off.'); }
+function setSound(on) { try { sound.toggle(on); } catch { on = false; say('This browser blocks sound here.'); } for (const id of ['soundBtn', 'soundBtn2']) $(id).setAttribute('aria-pressed', on); }
+function hide(on) { document.body.classList.toggle('bare', on); if (on) { say(matchMedia('(pointer: coarse)').matches ? 'Tap the picture to bring the controls back.' : 'Press H or click to bring the controls back.'); } view.stale = true; }
+function full() { const go = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); if (!go) return say("Full screen isn't available here."); go.catch(() => say("Full screen isn't available here.")); }
+function back() { const w = past.pop(); if (!w) return; if (push) stopPush(); open(w, { back: true }); }
+function more() { if (push) return stopPush(); if (stage.said >= 0 && stage.sure >= .06) { past.push(stage.w); startPush(stage.said, stage.w); } }
+
+// ───── The field guide, which is also where you wish
+// A disc of static, for finds whose picture hasn't grown back yet
+const blank = (() => { let url; return () => { if (!url) { const c = Object.assign(document.createElement('canvas'), { width: 40, height: 40 }), x = c.getContext('2d'), d = x.createImageData(40, 40); for (let i = 0; i < 1600; i++) { d.data.fill(Math.random() * 150, i * 4, i * 4 + 3); d.data[i * 4 + 3] = 255; } x.putImageData(d, 0, 0); url = c.toDataURL(); } return url; }; })();
+function fillGuide() {
+  const q = $('hunt').value.trim().toLowerCase(), hit = s => s.toLowerCase().includes(q), finds = [...found.values()].filter(f => hit(f.name)).sort((a, b) => b.at - a.at);
+  set($('findsP'), found.size ? `${found.size} of 1,000. Pick one to grow it again.` : 'Nothing yet. Names land here once the AI is at least 25% sure of something on your screen.'); $('findsT').hidden = $('findsP').hidden = !!q && !finds.length;
+  $('finds').replaceChildren(...finds.slice(0, 300).map(f => { const b = document.createElement('button'), m = new Image(), n = document.createElement('b'), s = document.createElement('span'); b.className = 'find'; m.src = f.pic || blank(); m.alt = ''; m.loading = 'lazy'; n.textContent = f.name; s.textContent = `${percent(f.p)}${f.n > 1 ? `, seen ${f.n} times` : ''}`; b.append(m, n, s); b.onclick = () => { $('guide').close(); if (push) stopPush(); open(decode(f.code)); }; return b; }));
+  const ready = eye.state === 'ready', rest = ready ? eye.names.map((n, i) => i).filter(i => !found.has(i) && hit(eye.names[i])).sort((a, b) => chanceOf(b) - chanceOf(a) || eye.names[a].localeCompare(eye.names[b])) : [];
+  set($('namesP'), !ready ? 'The list arrives with the vision model.' : rest.length ? 'Pick one and evolution grows it, starting from the closest world on file. Some take seconds, some take minutes, and some never quite get there.' : q && !finds.length ? "The AI doesn't know that word. Try something more specific: it knows kinds of dog, but not “dog”." : '');
+  $('namesT').hidden = ready && !rest.length && !q;
+  $('names').replaceChildren(...rest.slice(0, q ? 200 : 80).map(i => { const b = document.createElement('button'); b.textContent = eye.names[i]; b.onclick = () => wishFor(i); return b; }));
+}
+function wishFor(i) { $('guide').close(); const w = decode(eye.starts[i] || ''); past.push(stage.w); startPush(i, w, true); if (w) open(w, { fast: true }); }
+function openGuide(search) { fillGuide(); $('guide').showModal(); if (search) $('hunt').focus(); else $('guide').querySelector('[data-close]').focus(); }
+
+// ───── Every frame
+// Keeps the picture moving at 60 frames a second: first the dishes get less time, then the picture gets coarser, then the physics
+function steer(ms) {
+  gear.ms += (ms - gear.ms) * .08; const gpu = gear.meter.read(); if (gpu !== null) gear.gpu = gear.gpu ? gear.gpu + (gpu - gear.gpu) * .15 : gpu;
+  if (now - gear.at < 400) return; gear.at = now; const kind = stage.w.kind, busy = dishes.some(d => d.state === 'growing'), load = Math.max(gear.ms / 19.5, gear.gpu / 13);
+  if (load > 1.08) { gear.roofAt = now; gear.roof = Math.max(4, gear.budget * .8); gear.budget = Math.max(4, gear.budget * .7); gear.easy = 0; if (gear.budget <= 4.01) gear.slow++; }
+  else { gear.slow = Math.max(0, gear.slow - 1); if (load < .97 && busy) { const free = gear.budget < gear.roof || now - gear.roofAt > 12000 || (gear.gpu && gear.gpu < 6.5); gear.budget = Math.min(push ? 800 : 160, gear.budget * (free ? 1.15 : 1.012)); } if (!busy && load < .5) gear.easy++; }
+  if (gear.slow > 4) { gear.slow = 0; gear.ms = 17; if (gear.scale[kind] > .4) { gear.scale[kind] = Math.max(.4, gear.scale[kind] * .8); size(); } else if (gear.tier > 0) { gear.tier--; if (!gear.tier) emptyDishes(); } }
+}
+function frame(t) {
+  requestAnimationFrame(frame); if (lost) return; const ms = t - now, dt = clamp(ms / 1000, 0, .1); now = t; tick = Math.floor(t / 60) % 100000;
+  if (view.stale) place(); gear.meter.begin(); growStage(dt); tend(dt); drawStage(dt); drawDishes(); gear.meter.end(); askStage(); G.poll(); followPush(); if (ms < 250) steer(ms);
+  sound.follow(stage.top ? stage.mess : 1);
+  if (auto && !push && stage.ripe && now - stage.ripe > 13000 && now - hand.used > 9000 && !document.querySelector('dialog[open]')) growAnother();
+}
+function fitLens(kind) {
+  const w = canvas.width, h = canvas.height, k = Math.min(1, [700, 1100, 1600, 2400][gear.tier] / Math.max(w, h)) * gear.scale[kind], W = Math.round(w * k), H = Math.round(h * k); if (lens && lens.W === W && lens.H === H) return false;
+  lens?.free(); lens = createLens(G, W, H, clamp(Math.round(Math.log2(Math.min(W, H) / 14)), 3, 7)); lens.soft = lens.light; return true;
+}
+function size() {
+  const ratio = Math.min(devicePixelRatio || 1, 2) * (gear.tier ? 1 : .6), w = Math.max(2, Math.round(innerWidth * ratio)), h = Math.max(2, Math.round(innerHeight * ratio)); view.ratio = ratio;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } const sx = Math.max(1, w / h), sy = Math.max(1, h / w), moved = Math.abs(sx - view.sx) + Math.abs(sy - view.sy) > .02; view.sx = sx; view.sy = sy;
+  const same = !fitLens(stage.w?.kind || 'colony');
+  if (moved) emptyDishes();
+  if (stage.w && (!same || moved) && (stage.w.kind === 'nebula' || (moved && !centred() && stage.w.kind !== 'land'))) open(stage.w, { quiet: true });
+  view.stale = true; tags();
+}
+function begin() {
+  G = createGL(canvas); show = createScreen(G); tiny = createLens(G, DISH, DISH, 4); seen = G.tex(DISH, DISH, 'byte'); lens = null; shot = G.tex(960, 600, 'byte'); pool = {}; gear.gpu = 0;
+  const x = G.gl.getExtension('EXT_disjoint_timer_query_webgl2'), gl = G.gl; let q = null, state = 0; // how long the graphics chip really worked, where the browser will say
+  gear.meter = { begin() { if (x && !state) { q = gl.createQuery(); gl.beginQuery(x.TIME_ELAPSED_EXT, q); state = 1; } }, end() { if (state === 1) { gl.endQuery(x.TIME_ELAPSED_EXT); state = 2; } }, read() { if (state !== 2 || !gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE)) return null; const v = gl.getParameter(x.GPU_DISJOINT_EXT) ? null : gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(q); state = 0; return v; } };
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), chip = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); gear.chip = chip;
+  gear.tier = /swiftshader|llvmpipe|software|basic render/i.test(chip) ? 0 : matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600 ? 1 : /geforce|rtx|gtx|quadro|radeon (rx|pro)|arc\b|apple m\d/i.test(chip) ? 3 : /uhd|hd graphics|mali|adreno|powervr/i.test(chip) ? 1 : 2;
+  [...dishes, spare].forEach(d => { d.tex = G.tex(DISH, DISH, 'byte'); G.clear(d.tex); d.sim = null; d.state = 'empty'; d.turn++; }); stage.sim = null; stage.key = ''; stage.started = false; size();
+}
+async function start(kept) {
+  $('dishes').replaceChildren(...dishes.map((d, i) => { const b = document.createElement('button'), g = document.createElement('span'), t = document.createElement('span'); b.className = 'dish'; g.className = 'glass'; t.className = 'tag'; b.append(g, t); b.onclick = () => take(i); return b; }));
+  try { begin(); } catch (e) { document.body.classList.add('bare'); const n = $('note'); n.textContent = `${e.message} This page draws everything on the graphics chip, so it can't run here. A recent version of Chrome, Edge, Firefox or Safari should work.`; n.hidden = false; return; }
+  const first = decode(kept?.code || '') || decode(location.hash.slice(1)) || decode(pick(STARTERS.filter(c => 'CNT'.includes(c[0])))); // colony, nebula and tissue get going quickest
+  used.add(encode(first)); open(first); tags(); requestAnimationFrame(t => { now = t; stage.at = t; requestAnimationFrame(frame); });
+  const warm = async () => { for (const k of ORDER) { if (!G[k]) { KINDS[k].make(G, dishSize(k)); await new Promise(r => setTimeout(r, 120)); } } }; setTimeout(warm, 400);
+  const local = shelf.open().then(() => { count(); tags(); });
+  openEye(p => { eye.part = p; if (eye.state === 'loading') write(); }).then(() => { dishes.forEach(d => { if (d.state === 'looking') judge(d); }); write(); set($('tech'), `The vision model runs ${eye.fast ? 'as WebAssembly' : 'in plain JavaScript, because WebAssembly is blocked here, so names come slowly'}. Your pictures never leave this device.`); local.then(() => cloud.open()).then(() => { count(); tags(); if (cloud.home) $('tech').textContent += ' Your finds are saved privately with your Claude account.'; }); }).catch(() => { eye.state = 'failed'; dishes.forEach(d => { if (d.state === 'looking') d.state = 'ripe'; }); write(); tags(); });
+}
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
+canvas.addEventListener('webglcontextrestored', () => { try { const w = stage.w; begin(); lost = false; stage.w = null; open(w, { quiet: true }); for (const k of ORDER) if (!G[k]) KINDS[k].make(G, dishSize(k)); } catch { say('The graphics chip dropped the picture. Reload the page to go on.'); } });
+let sizing = 0; addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => { if (G && !lost) size(); }, 180); });
+document.addEventListener('visibilitychange', () => { if (sound.ctx) document.hidden ? sound.ctx.suspend() : sound.on && sound.ctx.resume(); });
+
+$('next').onclick = growAnother; $('more').onclick = more; $('wish').onclick = () => openGuide(true); $('backBtn').onclick = back; $('saveBtn').onclick = save;
+$('guideBtn').onclick = () => openGuide(false); $('helpBtn').onclick = () => $('help').showModal(); $('hunt').oninput = fillGuide;
+$('soundBtn').onclick = $('soundBtn2').onclick = () => setSound(!sound.on); $('autoBtn').onclick = () => setAuto(!auto); $('fullBtn').onclick = () => { $('help').close(); full(); }; $('bareBtn').onclick = () => { $('help').close(); hide(true); };
+$('copyBtn').onclick = async () => { const c = encode(stage.w); try { await navigator.clipboard.writeText(c); say('Code copied.'); set($('copyBtn'), 'Copied'); setTimeout(() => set($('copyBtn'), "Copy this world's code"), 1600); } catch { $('code').value = c; $('code').select(); } };
+$('code').onkeydown = e => { if (e.key !== 'Enter') return; const w = decode(e.target.value.replace(/^.*#/, '')); if (!w) { e.target.setAttribute('aria-invalid', 'true'); e.target.value = ''; e.target.placeholder = "That isn't a complete code"; return; } e.target.value = ''; $('help').close(); if (push) stopPush(); open(w); };
+for (const d of document.querySelectorAll('dialog')) { d.querySelector('[data-close]').onclick = () => d.close(); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; const k = e.key.toLowerCase();
+  if ((k === ' ' || k === 'enter') && e.target.tagName === 'BUTTON') return;
+  const go = { ' ': growAnother, arrowright: growAnother, arrowleft: back, e: more, g: () => openGuide(false), '/': () => openGuide(true), s: save, a: () => setAuto(!auto), m: () => setSound(!sound.on), f: full, h: () => hide(!bare()), '?': () => $('help').showModal(), escape: () => bare() ? hide(false) : push && stopPush() }[k] || (/^[1-6]$/.test(k) ? () => take(+k - 1) : null);
+  if (go) { e.preventDefault(); go(); }
+});
+addEventListener('hashchange', () => { const link = location.hash.slice(1), w = sent.has(link) ? null : decode(link); if (w && stage.w) { if (push) stopPush(); open(w); } });
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ code: stage.w ? encode(stage.w) : '' }));
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
