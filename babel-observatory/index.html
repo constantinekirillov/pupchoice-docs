@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Babel observatory</title>
+<meta name="claude:search" content="An interactive pixel-noise explorer inspired by the Gallery of Babel. It generates millions of random pixel grids from reproducible exhibit IDs, scores each one for clusters, symmetry and shapes, and saves the anomalies to a gallery you can inspect and download as PNG. Dark night-sky look with star trails and a pale photographic plate. Also: pareidolia engine, random image generator, library of Babel images.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{
+  --night:#0c1d22; --panel:#132a31; --well:#0a181c; --line:#2a464e; --ink:#e9f0ea; --dim:#a3bab8;
+  --plate:#e8ece3; --plate-ink:#12262b; --plate-dim:#4b6064; --red:#ff6f59; --red-deep:#b8301c; --bar:#5f8a90;
+  --mono:"Red Hat Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+h1{font:700 26px/1.05 "Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em}
+h2,legend{font:600 16px/1.3 "Red Hat Text",system-ui,sans-serif;padding:0}
+small,.small{font-size:14px;line-height:1.45;color:var(--dim)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* frame: one column on phones, two beside a chat, three on a desktop */
+#app{display:grid;grid-template:"head" "stage" "finds" "tune" / minmax(0,1fr);min-height:100%}
+header{grid-area:head;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--panel)}
+#stage{grid-area:stage}
+#finds{grid-area:finds;background:var(--panel);display:flex;flex-direction:column;padding:16px 0}
+#tune{grid-area:tune;padding:20px 16px 28px;display:grid;gap:28px;align-content:start}
+@media(min-width:680px){
+  #app{grid-template:"head head" auto "stage finds" auto "tune finds" 1fr / minmax(0,1fr) 250px}
+  header{padding-inline:24px}#tune{padding-inline:24px}
+  #finds{position:sticky;top:0;height:100vh;height:100dvh;padding-bottom:0}
+}
+@media(min-width:1080px){
+  #app{height:100%;grid-template:"head head head" auto "tune stage finds" minmax(0,1fr) / 310px minmax(0,1fr) 320px}
+  #tune,#stage{overflow-y:auto}#finds{position:static;height:auto}
+}
+
+/* header figures */
+#stats{display:flex;gap:clamp(18px,4vw,40px)}
+#stats dt{font-size:13px;line-height:1.3;color:var(--dim)}
+#stats dd{font-weight:600;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+#stats div:first-child dd{min-width:4.6em}#stats div:nth-child(2) dd{min-width:3.6em}
+@media(max-width:679px){#stats{width:100%;justify-content:space-between}}
+
+/* sky and plate */
+#sky{position:relative;overflow:hidden;background:linear-gradient(#0b1a24,#16393f 78%,#24514f);padding:26px 16px 30px;display:grid;justify-items:center}
+#trails,#hill{position:absolute;inset:0;width:100%;height:100%}
+#hill{top:auto;height:150px}
+#plate{position:relative;background:var(--plate);color:var(--plate-ink);padding:12px 12px 10px;border-radius:3px;box-shadow:8px 10px 0 #06121690;display:grid;justify-items:center}
+#well{overflow:hidden;background:#000;line-height:0}
+#view{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+.squint #view{image-rendering:auto;filter:blur(var(--squint,8px)) contrast(1.5)}
+#caption{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:end;padding-top:9px}
+#eid{font:600 clamp(14px,4vw,17px)/1.3 var(--mono);user-select:all}
+#trait{font-size:15px;line-height:1.35;color:var(--plate-dim)}
+#score{grid-row:span 2;font:700 34px/1 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hit #score,.hit #trait{color:var(--red-deep)}
+
+/* deck */
+#deck{max-width:640px;margin-inline:auto;padding:14px 16px 24px;display:grid;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--dim)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--plate-ink);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+#play{background:var(--red);border-color:var(--red);color:#230a05;font-weight:600;min-width:116px}
+#play:hover{background:#ff8a77}
+.link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#status{min-height:44px;justify-content:space-between}
+#transport{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:center}
+@media(max-width:520px){#acts .btn{flex:1 1 auto}#transport{grid-template-columns:minmax(0,1fr)}#transport>.row:first-child>*{flex:1}}
+.lab{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+output{font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:32px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--ink);border:0}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:0}
+#jump{display:flex;gap:8px}
+#jump input{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--well);font-family:var(--mono)}
+#jump input::placeholder{color:#7f9896}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;font-size:15px}
+.bars>i{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
+.bars>i>b{display:block;height:100%;width:0;border-radius:4px;background:var(--bar)}
+.bars>i>b.top{background:var(--red)}
+.bars>span:nth-child(3n){font-variant-numeric:tabular-nums;text-align:right;min-width:3.4em}
+#detail{min-height:3em}
+
+/* tuning */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--well);border-radius:8px;padding:4px;margin-top:8px}
+.seg.two{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:5px;cursor:pointer;font-size:15px;font-weight:500;text-align:center;line-height:1.2;padding:4px}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg label:hover{background:var(--panel)}
+.seg label:has(:checked){background:var(--ink);color:var(--plate-ink)}
+.seg label:has(:focus-visible){outline:2px solid var(--red);outline-offset:1px}
+.sw{display:flex;height:8px;width:64px;margin-bottom:4px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #7f989680}.sw i{flex:1}
+.group{display:grid;gap:14px}
+#space b{color:var(--ink);font-weight:600}
+#chartbox{position:relative}
+#hist{display:block;width:100%;height:112px;touch-action:pan-y}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--plate-ink);font-size:13px;line-height:1.35;padding:5px 8px;border-radius:4px;white-space:nowrap}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--red);flex:none}
+.mix{display:grid;grid-template-columns:6em minmax(0,1fr) 3em;gap:0 10px;align-items:center;font-size:15px}
+.mix output{text-align:right}
+
+/* finds */
+#finds>.top{padding-inline:16px;display:grid;gap:4px;padding-bottom:10px}
+#finds select{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--well);padding:0 8px;flex:1}
+#list{position:relative;overflow-anchor:none;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 6px;list-style:none;margin:0}
+#list li{flex:none;width:156px;scroll-snap-align:start;scroll-margin-inline:16px}
+.find{width:100%;text-align:left;border:1px solid transparent;border-radius:6px;background:var(--night);padding:10px;cursor:pointer;display:grid;gap:8px;position:relative}
+.find:hover{border-color:var(--dim)}
+.find[aria-current=true]{border-color:var(--red)}
+.find canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block;background:#000}
+.find strong{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.find .id{display:block;font:400 13px/1.35 var(--mono);color:var(--dim)}
+.find .pts{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.find .kept{font-size:13px;color:var(--red);margin-left:8px}
+#empty{padding:4px 16px 16px;color:var(--dim)}
+@media(min-width:680px){
+  #list{display:grid;align-content:start;overflow:hidden auto;flex:1;padding-bottom:20px;scroll-snap-type:none}
+  #list li{width:auto}
+  .find{grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Babel observatory</h1>
+    <dl id="stats">
+      <div><dt>Images scanned</dt><dd id="sTotal">0</dd></div>
+      <div><dt>Images per second</dt><dd id="sRate">0</dd></div>
+      <div><dt>Hits</dt><dd id="sHits">0</dd></div>
+    </dl>
+  </header>
+
+  <main id="stage">
+    <div id="sky">
+      <canvas id="trails" aria-hidden="true"></canvas>
+      <svg id="hill" viewBox="0 0 660 150" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <path d="M0 122C90 96 190 104 290 116S480 98 660 104V150H0Z" fill="#1a4244"/>
+        <path d="M572 104V78h72v26Z" fill="#0f2a2f"/>
+        <path d="M566 79a42 42 0 0 1 84 0Z" fill="#cfd9d2"/>
+        <path d="M566 79a42 42 0 0 1 20-35.600Q580 60 580 79Z" fill="#8fa8a6"/>
+        <path d="M597 38.500a42 42 0 0 1 13-1.500V79H594Q592 56 597 38.500Z" fill="#0a181c"/>
+        <path d="M603 104V88h10v16Z" fill="#ff6f59"/>
+        <path d="M0 136C140 112 260 132 400 124S580 110 660 118V150H0Z" fill="#0c1d22"/>
+      </svg>
+      <figure id="plate">
+        <div id="well"><canvas id="view" width="16" height="16" role="img" aria-label="Current exhibit"></canvas></div>
+        <figcaption id="caption">
+          <div id="eid">&nbsp;</div>
+          <div id="score" title="Score: about 10 points for each standard deviation above pure static">0</div>
+          <div id="trait">&nbsp;</div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div id="deck">
+      <div>
+        <div class="row" id="status"><span id="note" role="status"></span><button class="link" id="live" hidden>Back to live</button></div>
+        <div class="row" id="acts">
+          <button class="btn" id="dl"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 2h2v7h3.500L9 13.500 4.500 9H8zM3 14.500h12v2H3z"/></svg>Download PNG</button>
+          <button class="btn" id="keep" aria-pressed="false">Keep</button>
+          <button class="btn" id="copy">Copy ID</button>
+          <button class="btn" id="squint" aria-pressed="false" title="Blur the plate so large shapes stand out">Squint</button>
+          <button class="btn" id="drop" hidden>Remove</button>
+        </div>
+      </div>
+
+      <div id="transport">
+        <div class="row">
+          <button class="btn" id="back" aria-label="Step back"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3h2.500v12H3zM15 3v12L6.500 9z"/></svg></button>
+          <button class="btn" id="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="playIcon" d="M4 2.500v13L15 9z"/></svg><span id="playText">Play</span></button>
+          <button class="btn" id="fwd" aria-label="Step forward"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.500 3H15v12h-2.500zM3 3v12l8.500-6z"/></svg></button>
+        </div>
+        <div>
+          <div class="lab"><label for="speed">Speed</label><output id="speedOut" for="speed"></output></div>
+          <input type="range" id="speed" min="0" max="6" step="1" value="6">
+        </div>
+      </div>
+
+      <form id="jump">
+        <label class="vh" for="seed">Jump to an exhibit ID, a number or any word</label>
+        <input id="seed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ID, number or any word">
+        <button class="btn">Jump</button>
+      </form>
+
+      <section aria-label="What the detector sees">
+        <div class="bars" id="bars">
+          <span>Clustering</span><i><b></b></i><span></span>
+          <span>Symmetry</span><i><b></b></i><span></span>
+          <span>Shape</span><i><b></b></i><span></span>
+          <span>Solid form</span><i><b></b></i><span></span>
+        </div>
+        <p class="small" id="detail" style="margin-top:10px"></p>
+      </section>
+    </div>
+  </main>
+
+  <aside id="finds" aria-label="Caught anomalies">
+    <div class="top">
+      <div class="lab"><h2>Caught anomalies</h2><small id="count">0</small></div>
+      <div class="row">
+        <label class="vh" for="sort">Sort the gallery</label>
+        <select id="sort"><option value="new">Newest first</option><option value="score">Highest score</option></select>
+        <button class="btn" id="clear">Clear</button>
+      </div>
+    </div>
+    <p id="empty">Nothing caught yet. Press Play, or lower the sensitivity threshold.</p>
+    <ul id="list"></ul>
+  </aside>
+
+  <section id="tune" aria-label="Settings">
+    <div class="group">
+      <fieldset><legend>Grid</legend><div class="seg" id="sizes"></div></fieldset>
+      <fieldset><legend>Color</legend><div class="seg two" id="pals"></div></fieldset>
+      <p class="small" id="space"></p>
+    </div>
+
+    <div class="group">
+      <h2>Detector</h2>
+      <div>
+        <div class="lab"><label for="thr">Catch scores from</label><output id="thrOut" for="thr"></output></div>
+        <div id="chartbox"><canvas id="hist" role="img" aria-label="Scores of scanned images"></canvas><div id="tip" hidden></div></div>
+        <input type="range" id="thr" min="0" max="90" step="2" value="64">
+        <p class="small" id="odds"></p>
+      </div>
+      <label class="check"><input type="checkbox" id="auto"><span>Pause on every hit</span></label>
+      <fieldset><legend class="small">Above 60×, the plate shows</legend>
+        <div class="seg" id="modes" style="margin-top:6px"><label><input type="radio" name="mode" id="mode-best" value="best" checked>Best find</label><label><input type="radio" name="mode" id="mode-last" value="last">Latest</label></div>
+      </fieldset>
+    </div>
+
+    <div class="group">
+      <h2>How much each trait counts</h2>
+      <div class="mix" id="mix">
+        <label for="w0">Clustering</label><input type="range" id="w0" min="0" max="100" step="5" value="100"><output for="w0"></output>
+        <label for="w1">Symmetry</label><input type="range" id="w1" min="0" max="100" step="5" value="100"><output for="w1"></output>
+        <label for="w2">Shape</label><input type="range" id="w2" min="0" max="100" step="5" value="100"><output for="w2"></output>
+      </div>
+      <p class="small">A score counts about 10 points for each standard deviation above pure static. Keys: space plays, arrows step, D downloads, K keeps.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Engine. Self-contained and DOM-free: the page runs one copy, and each Turbo
+   worker runs another from this same source text.
+
+   An exhibit is (grid, palette, 64-bit number). Its pixels are stored as
+   bitplanes, several rows packed per 32-bit word, so one XOR plus one popcount
+   compares up to 32 pixel pairs at once. Nothing is allocated while scanning.
+--------------------------------------------------------------------------- */
+function createEngine() {
+  'use strict';
+  // gen: bitplanes per image. scan: planes the scorer needs (full colour reads the
+  // top 2 bits of each channel). sim: planes compared, where the number of differing
+  // planes is the colour distance. lum: brightness carried by each compared plane.
+  const PALETTES = {
+    M: { gen: 1, scan: 1, sim: 1, lum: [1] },
+    G: { gen: 2, scan: 2, sim: 3, lum: [1, 1, 1] },
+    R: { gen: 4, scan: 4, sim: 4, lum: [0.33, 0.2, 0.39, 0.08] },
+    C: { gen: 24, scan: 6, sim: 9, lum: [0.3, 0.3, 0.3, 0.59, 0.59, 0.59, 0.11, 0.11, 0.11] },
+  };
+  // 16-colour retro: index bits are intensity, red, green, blue
+  const RETRO = [0x000000, 0x0000aa, 0x00aa00, 0x00aaaa, 0xaa0000, 0xaa00aa, 0xaa5500, 0xaaaaaa,
+                 0x555555, 0x5555ff, 0x55ff55, 0x55ffff, 0xff5555, 0xff55ff, 0xffff55, 0xffffff];
+  const ABGR = RETRO.map(c => (0xff000000 | (c & 255) << 16 | (c & 0xff00) | c >>> 16) >>> 0);
+  const BINS = 50, BIN = 2, KEEP = 24, NF = 12;
+  // Clustering and shape tend to rise together and lift each other's score. Symmetry rises
+  // alone, so it gets a head start, measured to put it in a little under half of all hits.
+  const GAIN = [1, 1.15, 1];
+
+  const words = new Int32Array(24 * 32);
+  const sim = new Int32Array(9 * 32);
+  const F = new Float64Array(NF);          // raw features of the current image
+  const zs = new Float64Array(3);          // clustering, symmetry, shape in sigmas
+  const mask = new Uint8Array(1024), seen = new Uint8Array(1024), stack = new Int16Array(4096);
+  const form = { blob: 0, solid: 0, pocket: 0 };
+  const halls = new Map();
+
+  const fmix = x => {
+    x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b);
+    x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35);
+    return x ^ (x >>> 16);
+  };
+  const pop = x => {
+    x -= (x >>> 1) & 0x55555555;
+    x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+    return Math.imul((x + (x >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24;
+  };
+
+  // The exhibit number goes through a 4-round Feistel network, which is a bijection
+  // on 64 bits. An 8x8 one-bit image is exactly those 64 bits, so every possible one
+  // has exactly one ID. Larger images continue the stream with sfc32.
+  function generate(h, hi, lo, n) {
+    let L = hi | 0, R = lo | 0;
+    L ^= fmix((R + h.salt) | 0);
+    R ^= fmix((L + 0x9e3779b9) | 0);
+    L ^= fmix((R + 0x3c6ef372) | 0);
+    R ^= fmix((L + 0xdaa66d2b) | 0);
+    words[0] = L; words[1] = R;
+    if (n <= 2) return;
+    let a = L, b = R, c = 0x6a09e667 ^ h.salt, d = 1, t = 0;
+    for (let i = -3; i < n; i++) {
+      t = (a + b + d) | 0;
+      d = (d + 1) | 0;
+      a = b ^ (b >>> 9);
+      b = (c + (c << 3)) | 0;
+      c = (c << 21) | (c >>> 11);
+      c = (c + t) | 0;
+      if (i > 1) words[i] = t;
+    }
+  }
+
+  // Shapes the detector looks for, on a unit square. Halves are handled separately.
+  const SHAPES = [
+    (x, y) => Math.hypot(x - 0.5, y - 0.5) < 0.31,
+    (x, y) => { const r = Math.hypot(x - 0.5, y - 0.5); return (r > 0.27 && r < 0.47) || r < 0.1; },
+    (x, y) => (Math.abs(Math.abs(x - 0.5) - 0.19) < 0.075 && Math.abs(y - 0.36) < 0.13) ||
+              (Math.abs(x - 0.5) < 0.25 && Math.abs(y - 0.72) < 0.07),
+  ];
+
+  function hall(N, pal) {
+    const key = N + pal;
+    let h = halls.get(key);
+    if (h) return h;
+    const rpw = Math.floor(32 / N), W = N / rpw, P = PALETTES[pal];
+    h = { key, N, pal, rpw, W, n: N * N, P, scanWords: P.scan * W, genWords: P.gen * W,
+          salt: fmix(N * 2654435 + pal.charCodeAt(0) * 40503), full: N === 24 ? 0xffffff : -1,
+          mH: 0, mH2: 0, mL: 0, mV: new Int32Array(W), mV2: new Int32Array(W),
+          shapes: SHAPES.map(() => new Int32Array(W)), frac: null,
+          mean: new Float64Array(NF), sd: new Float64Array(NF), skew: 0, solidMean: 0, solidSd: 1 };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const k = Math.floor(y / rpw), bit = 1 << ((y % rpw) * N + x);
+      if (k === 0) { if (x < N - 1) h.mH |= bit; if (x < N - 2) h.mH2 |= bit; if (x < N / 2) h.mL |= bit; }
+      if (y < N - 1) h.mV[k] |= bit;
+      if (y < N - 2) h.mV2[k] |= bit;
+      SHAPES.forEach((f, i) => { if (f((x + 0.5) / N, (y + 0.5) / N)) h.shapes[i][k] |= bit; });
+    }
+    h.frac = h.shapes.map(m => m.reduce((s, w) => s + pop(w), 0) / h.n);
+    calibrate(h);
+    halls.set(key, h);
+    return h;
+  }
+
+  function derive(h) {
+    const W = h.W, full = h.full;
+    if (h.pal === 'M' || h.pal === 'R') {
+      for (let i = 0; i < h.scanWords; i++) sim[i] = words[i] & full;
+      return;
+    }
+    const ch = h.pal === 'G' ? 1 : 3;      // levels 0-3 as three "at least" planes
+    for (let c = 0; c < ch; c++) for (let k = 0; k < W; k++) {
+      const p1 = words[c * W + k] & full, p0 = words[(ch + c) * W + k] & full, o = c * 3 * W + k;
+      sim[o] = p1 | p0; sim[o + W] = p1; sim[o + 2 * W] = p1 & p0;
+    }
+  }
+
+  function measure(h) {
+    derive(h);
+    const W = h.W, N = h.N, rpw = h.rpw, mH = h.mH, mH2 = h.mH2, mL = h.mL, mV = h.mV, mV2 = h.mV2;
+    const s0 = h.shapes[0], s1 = h.shapes[1], s2 = h.shapes[2], planes = h.P.sim, lum = h.P.lum, half = W >> 1;
+    let H = 0, V = 0, D = 0, L2 = 0, LR = 0, TB = 0, t0 = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+    for (let p = 0, o = 0; p < planes; p++, o += W) {
+      let tot = 0, top = 0, left = 0, a = 0, b = 0, c = 0;
+      for (let k = 0; k < W; k++) {
+        const w = sim[o + k], nx = k + 1 < W ? sim[o + k + 1] : 0;
+        let d, d2, m = sim[o + W - 1 - k];               // one row down, two rows down, top-bottom partner
+        let r = ((w >>> 1) & 0x55555555) | ((w & 0x55555555) << 1);   // each row reversed
+        r = ((r >>> 2) & 0x33333333) | ((r & 0x33333333) << 2);
+        r = ((r >>> 4) & 0x0f0f0f0f) | ((r & 0x0f0f0f0f) << 4);
+        if (rpw === 1) {
+          d = nx; d2 = k + 2 < W ? sim[o + k + 2] : 0;
+          r = ((r >>> 8) & 0x00ff00ff) | ((r & 0x00ff00ff) << 8);
+          r = (r >>> 16) | (r << 16);
+          if (N === 24) r >>>= 8;
+        } else if (rpw === 2) {
+          d = (w >>> 16) | (nx << 16); d2 = nx;
+          r = ((r >>> 8) & 0x00ff00ff) | ((r & 0x00ff00ff) << 8);
+          m = (m >>> 16) | (m << 16);
+        } else {
+          d = (w >>> 8) | (nx << 24); d2 = (w >>> 16) | (nx << 16);
+          m = ((m >>> 8) & 0x00ff00ff) | ((m & 0x00ff00ff) << 8);
+          m = (m >>> 16) | (m << 16);
+        }
+        const v = mV[k], hv = mH & v;
+        H += pop((w ^ (w >>> 1)) & mH);
+        V += pop((w ^ d) & v);
+        D += pop((w ^ (d >>> 1)) & hv) + pop(((w >>> 1) ^ d) & hv);
+        L2 += pop((w ^ (w >>> 2)) & mH2) + pop((w ^ d2) & mV2[k]);
+        LR += pop(w ^ r);
+        const on = pop(w);
+        tot += on;
+        if (k < half) { TB += pop(w ^ m); top += on; }
+        left += pop(w & mL);
+        a += pop(w & s0[k]); b += pop(w & s1[k]); c += pop(w & s2[k]);
+      }
+      const l = lum[p];
+      t0 += l * (a - h.frac[0] * tot); t1 += l * (b - h.frac[1] * tot); t2 += l * (c - h.frac[2] * tot);
+      t3 += l * (left - tot / 2); t4 += l * (top - tot / 2);
+    }
+    // differences are negated so that a larger feature always means more structure
+    F[0] = -H; F[1] = -V; F[2] = -D; F[3] = -L2; F[4] = -LR / 2; F[5] = -TB;
+    F[6] = t0; F[7] = t1; F[8] = t2; F[9] = t3; F[10] = t4;
+    F[11] = -(H + V + 0.7 * D + 0.5 * L2);
+  }
+
+  const z = (h, f) => (F[f] - h.mean[f]) / h.sd[f];
+
+  // Learn what plain static looks like in this hall from a fixed set of exhibits,
+  // so every copy of the engine on every device gets the same scale.
+  function calibrate(h) {
+    const S = 8192, sum = new Float64Array(NF), sq = new Float64Array(NF);
+    let cube = 0, s1 = 0, s2 = 0;
+    for (let i = 0; i < S; i++) {
+      generate(h, 0x0ca11b8, i, h.scanWords); measure(h);
+      for (let f = 0; f < NF; f++) { sum[f] += F[f]; sq[f] += F[f] * F[f]; }
+      cube += F[11] ** 3;
+      if (i < 2048) { trace(h); s1 += form.solid; s2 += form.solid * form.solid; }
+    }
+    for (let f = 0; f < NF; f++) {
+      const m = h.mean[f] = sum[f] / S;
+      h.sd[f] = Math.sqrt(Math.max(1e-9, sq[f] / S - m * m));
+    }
+    const m = h.mean[11], s = h.sd[11];
+    h.skew = Math.max(0.01, (cube / S - 3 * m * s * s - m * m * m) / (s * s * s));
+    h.solidMean = s1 / 2048;
+    h.solidSd = Math.sqrt(s2 / 2048 - h.solidMean ** 2);
+  }
+
+  // Flood-fill the figure (whatever differs from the border's main tone): its largest
+  // blob, how solid that blob is, and the largest pocket of background it seals off.
+  function trace(h) {
+    const N = h.N, n = h.n, W = h.W, rpw = h.rpw, lum = h.P.lum, planes = h.P.sim;
+    let mean = 0;
+    if (planes === 1) for (let i = 0; i < n; i++) mask[i] = (sim[(i / N | 0) / rpw | 0] >>> ((i / N | 0) % rpw * N + i % N)) & 1;
+    else {
+      for (let p = 0; p < planes; p++) for (let k = 0; k < W; k++) mean += lum[p] * pop(sim[p * W + k]);
+      mean /= n;
+      for (let i = 0; i < n; i++) {
+        const y = i / N | 0, k = y / rpw | 0, s = y % rpw * N + i % N;
+        let l = 0;
+        for (let p = 0; p < planes; p++) if ((sim[p * W + k] >>> s) & 1) l += lum[p];
+        mask[i] = l > mean ? 1 : 0;
+      }
+    }
+    let rim = 0;
+    for (let i = 0; i < N; i++) rim += mask[i] + mask[n - 1 - i];
+    for (let y = 1; y < N - 1; y++) rim += mask[y * N] + mask[y * N + N - 1];
+    const ground = rim > 2 * N - 2 ? 1 : 0;
+    form.blob = form.pocket = form.solid = 0;
+    seen.fill(0, 0, n);
+    for (let i = 0; i < n; i++) {
+      if (seen[i]) continue;
+      const v = mask[i];
+      let sp = 0, size = 0, x0 = N, x1 = 0, y0 = N, y1 = 0;
+      stack[sp++] = i; seen[i] = 1;
+      while (sp) {
+        const j = stack[--sp], x = j % N, y = j / N | 0;
+        size++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        if (x > 0 && !seen[j - 1] && mask[j - 1] === v) { seen[j - 1] = 1; stack[sp++] = j - 1; }
+        if (x < N - 1 && !seen[j + 1] && mask[j + 1] === v) { seen[j + 1] = 1; stack[sp++] = j + 1; }
+        if (y > 0 && !seen[j - N] && mask[j - N] === v) { seen[j - N] = 1; stack[sp++] = j - N; }
+        if (y < N - 1 && !seen[j + N] && mask[j + N] === v) { seen[j + N] = 1; stack[sp++] = j + N; }
+      }
+      if (v !== ground) {
+        if (size > form.blob) { form.blob = size; form.solid = size * size / ((x1 - x0 + 1) * (y1 - y0 + 1)) / n; }
+      } else if (size > form.pocket && x0 > 0 && y0 > 0 && x1 < N - 1 && y1 < N - 1) form.pocket = size;
+    }
+  }
+
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const formBonus = h => clamp((form.solid - h.solidMean) / h.solidSd * 1.6, 0, 7) + clamp((form.pocket - 3) / h.n * 80, 0, 3);
+
+  // Score the image in `words`. The three traits combine as a cubic mean, so one strong
+  // trait beats three faint ones. From 30 points up, solid form adds as much as 10.
+  function score(h, w) {
+    measure(h);
+    const g = h.skew, q = 1 + g * z(h, 11) / 2;           // straighten the lopsided tail
+    zs[0] = q > 0 ? 6 / g * (Math.cbrt(q) - 1) + g / 6 : -9;
+    const lr = z(h, 4), tb = z(h, 5);
+    zs[1] = Math.max(lr, tb, (lr + tb) * Math.SQRT1_2) - 0.15;
+    let s = 0;
+    for (let f = 6; f < 11; f++) { const a = Math.abs(z(h, f)); if (a > s) s = a; }
+    zs[2] = s - 0.3;                                      // small charge for having five guesses
+    let sum = 0;
+    for (let i = 0; i < 3; i++) { const v = zs[i] * w[i] * GAIN[i]; if (v > 0) sum += v * v * v; }
+    const base = 10 * Math.cbrt(sum);
+    if (base <= 30) return base;
+    trace(h);
+    return Math.min(100, base + formBonus(h) * clamp((base - 30) / 10, 0, 1));
+  }
+
+  // Scan `count` exhibits from (hi, lo). Only numbers come back: pixels are redrawn from IDs.
+  function scan(h, hi, lo, count, cutoff, stop, w, hist) {
+    hi |= 0; lo |= 0;
+    const res = { n: 0, hitCount: 0, hits: [], best: null };
+    let bs = -1, bhi = 0, blo = 0;
+    const need = h.scanWords, hits = res.hits;
+    while (res.n < count) {
+      generate(h, hi, lo, need);
+      const s = score(h, w);
+      hist[Math.min(BINS - 1, s / BIN | 0)]++;
+      res.n++;
+      if (s > bs) { bs = s; bhi = hi; blo = lo; }
+      if (s >= cutoff) {
+        res.hitCount++;
+        if (hits.length < KEEP) hits.push({ hi: hi >>> 0, lo: lo >>> 0, score: s });
+        else {
+          let m = 0;
+          for (let i = 1; i < KEEP; i++) if (hits[i].score < hits[m].score) m = i;
+          if (s > hits[m].score) hits[m] = { hi: hi >>> 0, lo: lo >>> 0, score: s };
+        }
+        if (stop) break;
+      }
+      lo = (lo + 1) | 0;
+      if (lo === 0) hi = (hi + 1) | 0;
+    }
+    res.best = { hi: bhi >>> 0, lo: blo >>> 0, score: bs };
+    return res;
+  }
+
+  // Everything the inspector shows about one exhibit. Leaves all its planes in `words`.
+  function analyze(h, hi, lo, w) {
+    generate(h, hi, lo, h.genWords);
+    const s = score(h, w);
+    trace(h);
+    const lr = z(h, 4), tb = z(h, 5), planes = h.P.sim;
+    let f = 6;
+    for (let i = 7; i < 11; i++) if (Math.abs(z(h, i)) > Math.abs(z(h, f))) f = i;
+    const bright = F[f] > 0, tilt = z(h, 0) - z(h, 1);
+    const names = [
+      tilt > 2.5 ? 'Horizontal bands' : tilt < -2.5 ? 'Vertical streaks' : 'Cluster blob',
+      lr > 2 && tb > 2 && (lr + tb) * Math.SQRT1_2 > Math.max(lr, tb) ? 'Double symmetry' : lr >= tb ? 'Mirror symmetry' : 'Reflection',
+      f === 6 ? (bright ? 'Bright core' : 'Dark core') : f === 7 ? 'Eye' : f === 8 ? 'Face' : f === 9 ? 'Contrast pair' : 'Horizon',
+    ];
+    const pull = [0, 1, 2].map(i => zs[i] * w[i] * GAIN[i]), order = [0, 1, 2].sort((a, b) => pull[b] - pull[a]);
+    let trait = 'Static';
+    if (pull[order[0]] >= 2.5) {
+      trait = names[order[0]];
+      if (pull[order[1]] >= 2.8 && names[order[1]] !== 'Cluster blob') trait += ' + ' + names[order[1]].toLowerCase();
+    }
+    return { score: s, z: [zs[0], zs[1], zs[2]], form: formBonus(h), trait, top: order[0],
+             lr: 1 + 2 * F[4] / (planes * h.n), tb: 1 + 2 * F[5] / (planes * h.n),
+             near: 1 + (F[0] + F[1]) / (planes * 2 * h.N * (h.N - 1)),
+             guess: names[2], blob: form.blob, pocket: form.pocket };
+  }
+
+  // Unpack the planes left by analyze/generate into RGBA pixels.
+  function paint(h, out) {
+    const { N, W, rpw, pal } = h;
+    for (let y = 0, i = 0; y < N; y++) {
+      const k = y / rpw | 0, base = y % rpw * N;
+      for (let x = 0; x < N; x++, i++) {
+        const s = base + x;
+        if (pal === 'M') out[i] = (words[k] >>> s) & 1 ? 0xffffffff : 0xff000000;
+        else if (pal === 'G') out[i] = 0xff000000 + 0x555555 * (((words[k] >>> s) & 1) * 2 + ((words[W + k] >>> s) & 1));
+        else if (pal === 'R') out[i] = ABGR[((words[k] >>> s) & 1) << 3 | ((words[W + k] >>> s) & 1) << 2 | ((words[2 * W + k] >>> s) & 1) << 1 | ((words[3 * W + k] >>> s) & 1)];
+        else {
+          let r = 0, g = 0, b = 0;
+          for (let j = 0; j < 8; j++) {
+            r = r << 1 | (words[3 * j * W + k] >>> s) & 1;
+            g = g << 1 | (words[(3 * j + 1) * W + k] >>> s) & 1;
+            b = b << 1 | (words[(3 * j + 2) * W + k] >>> s) & 1;
+          }
+          out[i] = (0xff000000 | b << 16 | g << 8 | r) >>> 0;
+        }
+      }
+    }
+  }
+  return { hall, generate, score, scan, analyze, paint, words, BINS, BIN };
+}
+/* end engine */
+</script>
+
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const E = createEngine();
+const SIZES = [8, 16, 24, 32];
+const PALS = [
+  { k: 'M', name: 'Black & white', bits: 1, sw: ['#000', '#fff'] },
+  { k: 'G', name: '4-color gray', bits: 2, sw: ['#000', '#555', '#aaa', '#fff'] },
+  { k: 'R', name: '16-color retro', bits: 4, sw: ['#a00', '#a50', '#ff5', '#5f5', '#0aa', '#55f', '#a0a'] },
+  { k: 'C', name: 'Full RGB', bits: 24, sw: ['linear-gradient(90deg,#f33,#fc3,#3c6,#39f,#c3f)'] },
+];
+const SPEEDS = [1, 4, 15, 60, 1000, 20000, Infinity];
+const CAP = 150, STORE = 'babel-observatory-1';
+const MAXLO = 4294967296;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const full = new Intl.NumberFormat('en');
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2, minimumFractionDigits: 0 });
+const rough = new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 2 });
+const num = n => n < 1e5 ? full.format(Math.round(n)) : compact.format(n);
+
+/* ---------- state ---------- */
+const cfg = { N: 16, pal: 'M', speed: 6, thr: 64, auto: false, mode: 'best', w: [100, 100, 100], sort: 'new' };
+const weights = [1, 1, 1];
+let hall, running = false, pinned = false, epoch = 0;
+let view = null;                         // the exhibit on the plate
+let front = { hi: 0, lo: 0 };            // next exhibit to scan
+let gaps = [];                           // ranges a pause left unscanned
+let credit = 0, total = 0, hitTotal = 0, hallScanned = 0;
+let hist = new Float64Array(E.BINS);
+let win = { n: 0, best: null, last: null }, winAt = 0;
+const finds = new Map();                 // id -> saved anomaly
+let order = 0;
+
+/* ---------- exhibit IDs ---------- */
+const hex = n => (n >>> 0).toString(16).toUpperCase().padStart(8, '0');
+const idOf = v => v.N + v.pal + '-' + hex(v.hi) + '-' + hex(v.lo);
+const plus = (p, n) => {
+  let lo = p.lo + n, hi = p.hi + Math.floor(lo / MAXLO);
+  lo = ((lo % MAXLO) + MAXLO) % MAXLO;
+  return { hi: hi >>> 0, lo };
+};
+function parseId(text) {
+  const m = /^(8|16|24|32)([MGRC])-?([0-9A-F]{8})-?([0-9A-F]{8})$/i.exec(text.trim());
+  return m && { N: +m[1], pal: m[2].toUpperCase(), hi: parseInt(m[3], 16), lo: parseInt(m[4], 16) };
+}
+function parseJump(text) {
+  const t = text.trim(), id = parseId(t);
+  if (id) return id;
+  if (/^[\d,_ ]+$/.test(t)) {
+    const n = BigInt.asUintN(64, BigInt(t.replace(/\D/g, '') || 0));
+    return { N: cfg.N, pal: cfg.pal, hi: Number(n >> 32n), lo: Number(n & 0xffffffffn) };
+  }
+  let a = 0xdeadbeef, b = 0x41c6ce57;    // any other text hashes to a fixed exhibit
+  for (const ch of t.toLowerCase()) {
+    const c = ch.codePointAt(0);
+    a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677);
+    a ^= b >>> 15; b ^= a >>> 13;
+  }
+  return { N: cfg.N, pal: cfg.pal, hi: a >>> 0, lo: b >>> 0 };
+}
+
+/* ---------- drawing exhibits: one buffer per grid size, reused ---------- */
+const bufs = {};
+for (const N of SIZES) { const d = new ImageData(N, N); bufs[N] = { d, px: new Uint32Array(d.data.buffer) }; }
+const vctx = $('view').getContext('2d');
+
+function drawTo(canvas, ctx, h) {        // expects the exhibit's planes in the engine
+  const b = bufs[h.N];
+  E.paint(h, b.px);
+  if (canvas.width !== h.N) canvas.width = canvas.height = h.N;
+  ctx.putImageData(b.d, 0, 0);
+}
+
+const bars = [...$('bars').querySelectorAll('b')], barNums = [...$('bars').querySelectorAll('span')].filter((_, i) => i % 2);
+function show(p) {
+  const h = E.hall(p.N, p.pal), a = E.analyze(h, p.hi, p.lo, weights);
+  const grew = !view || view.N !== p.N;
+  drawTo($('view'), vctx, h);
+  const id = idOf(p), saved = finds.get(id), s = saved ? saved.score : a.score;
+  view = { N: p.N, pal: p.pal, hi: p.hi, lo: p.lo, id, score: s, trait: saved ? saved.trait : a.trait };
+  if (grew) fit();
+  $('eid').textContent = id;
+  $('score').textContent = s.toFixed(1);
+  $('trait').textContent = view.trait;
+  $('plate').classList.toggle('hit', !!saved || s >= cfg.thr);
+  a.z.forEach((v, i) => {
+    bars[i].style.width = Math.max(0, Math.min(100, v * 12.5)) + '%';
+    bars[i].className = i === a.top && v >= 2.5 ? 'top' : '';
+    barNums[i].textContent = v.toFixed(1) + 'σ';
+  });
+  bars[3].style.width = a.form * 10 + '%';
+  barNums[3].textContent = '+' + a.form.toFixed(1);
+  const pc = v => Math.round(v * 100) + '%';
+  $('detail').textContent = `Neighbors match ${pc(a.near)}, left and right ${pc(a.lr)}, top and bottom ${pc(a.tb)}. ` +
+    `Nearest shape: ${a.guess.toLowerCase()}. Largest blob ${a.blob} px` + (a.pocket > 1 ? `, sealing off a ${a.pocket} px pocket.` : '.');
+  $('view').setAttribute('aria-label', `Exhibit ${id}: ${view.trait}, score ${s.toFixed(1)}`);
+  syncView();
+}
+function syncView() {
+  const saved = view && finds.get(view.id);
+  $('keep').setAttribute('aria-pressed', String(!!(saved && saved.kept)));
+  $('keep').textContent = saved && saved.kept ? 'Kept' : 'Keep';
+  $('drop').hidden = !saved || (running && !pinned);
+  $('live').hidden = !(pinned && running);
+  for (const f of finds.values()) if (f.el) f.el.firstChild.setAttribute('aria-current', String(!!saved && f === saved));
+}
+function note(t) { if ($('note').textContent !== t) $('note').textContent = t; }
+
+/* ---------- running ---------- */
+function setRunning(on, why) {
+  if (on && !running) { pinned = false; credit = 1; resetWindow(); rateMark = { t: performance.now(), n: total }; }
+  running = on;
+  $('playText').textContent = on ? 'Pause' : 'Play';
+  $('playIcon').setAttribute('d', on ? 'M4 3h3.500v12H4zM10.500 3H14v12h-3.500z' : 'M4 2.500v13L15 9z');
+  note(why || (on ? 'Scanning' : 'Paused'));
+  if (!on) { rate = 0; stats(); }
+  syncView();
+  if (on) feed();
+}
+function resetWindow() { win = { n: 0, best: null, last: null }; winAt = performance.now(); }
+
+// Take the results of one scanned range, from this thread or from a worker.
+function absorb(start, want, r) {
+  total += r.n; hallScanned += r.n; hitTotal += r.hitCount;
+  if (r.n < want) gaps.push({ ...plus(start, r.n), n: want - r.n });
+  for (const x of r.hits) catchOne({ N: hall.N, pal: hall.pal, hi: x.hi, lo: x.lo, score: x.score });
+  win.n += r.n;
+  if (!win.best || r.best.score > win.best.score) win.best = r.best;
+  win.last = plus(start, r.n - 1);
+  if (cfg.auto && running && !pinned && r.hits.length) {
+    show({ N: hall.N, pal: hall.pal, ...r.hits[0] });
+    setRunning(false, 'Paused on a hit');
+  }
+}
+
+function takeRange(n) {
+  if (gaps.length) {
+    const g = gaps[0], take = Math.min(n, g.n), at = { hi: g.hi, lo: g.lo };
+    if (take === g.n) gaps.shift(); else gaps[0] = { ...plus(g, take), n: g.n - take };
+    return { at, n: take };
+  }
+  const at = front;
+  front = plus(front, n);
+  return { at, n };
+}
+
+function scanHere(n, budget) {
+  const end = performance.now() + budget;
+  const stop = cfg.auto && !pinned;
+  while (n > 0 && running) {
+    const { at, n: take } = takeRange(Math.min(n, 256));
+    const r = E.scan(hall, at.hi, at.lo, take, cfg.thr, stop, weights, hist);
+    absorb(at, take, r);
+    n -= r.n;
+    if (performance.now() > end) break;
+  }
+}
+
+/* Turbo: a small pool of workers, each running its own copy of the engine. Jobs are
+   sized to take about 40 ms, so a pause or a new setting takes effect at once. */
+let pool = [], poolTried = false;
+function startPool() {
+  if (poolTried) return;
+  poolTried = true;
+  try {
+    const src = `const E=(${createEngine})();onmessage=e=>{const j=e.data,h=E.hall(j.N,j.pal),t=performance.now(),hist=new Float64Array(E.BINS);
+      const r=E.scan(h,j.hi,j.lo,j.n,j.thr,j.stop,j.w,hist);postMessage({epoch:j.epoch,r,hist,ms:performance.now()-t})}`;
+    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    const n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+    for (let i = 0; i < n; i++) {
+      const w = { port: new Worker(url), job: null, size: 2000, epoch: 0 };
+      w.port.onmessage = e => done(w, e.data);
+      w.port.onerror = e => { e.preventDefault(); w.port.terminate(); pool = pool.filter(x => x !== w); };
+      pool.push(w);
+    }
+  } catch { pool = []; }                 // no workers here: Turbo runs in the frame loop instead
+}
+function feed() {
+  if (!running || SPEEDS[cfg.speed] !== Infinity) return;
+  startPool();
+  for (const w of pool) if (!w.job && running) {
+    if (w.epoch !== epoch) { w.epoch = epoch; w.size = 2000; }
+    const { at, n } = takeRange(w.size);
+    w.job = { at, n };
+    w.port.postMessage({ epoch, N: hall.N, pal: hall.pal, hi: at.hi, lo: at.lo, n, thr: cfg.thr, stop: cfg.auto && !pinned, w: weights });
+  }
+}
+function done(w, m) {
+  const job = w.job;
+  w.job = null;
+  if (m.epoch === epoch && job) {
+    for (let i = 0; i < hist.length; i++) hist[i] += m.hist[i];
+    if (m.r.n > 500) w.size = Math.max(256, Math.min(1e6, Math.round(m.r.n * 40 / Math.max(1, m.ms))));
+    absorb(job.at, job.n, m.r);
+  }
+  feed();
+}
+
+let lastT = 0, rate = 0, rateMark = { t: 0, n: 0 }, slowAt = 0;
+function frame(t) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.1, (t - lastT) / 1000);
+  lastT = t;
+  const speed = SPEEDS[cfg.speed];
+  if (running) {
+    if (speed === Infinity) { if (pool.length) feed(); else scanHere(1e6, 11); }
+    else {
+      credit += dt * speed;
+      const n = Math.floor(credit);
+      if (n > 0) { credit -= n; scanHere(n, 8); }
+    }
+  }
+  if (running && !pinned && win.last) {
+    if (speed <= 60) { const p = win.last; resetWindow(); show({ N: hall.N, pal: hall.pal, ...p }); note(`Scanning at ${speed}×`); }
+    else if (t - winAt > (cfg.mode === 'best' ? 650 : 90)) {
+      const best = cfg.mode === 'best', p = best ? win.best : win.last, n = win.n;
+      resetWindow();
+      show({ N: hall.N, pal: hall.pal, hi: p.hi, lo: p.lo });
+      note(best ? `Best of the last ${num(n)}` : 'Latest exhibit');
+    }
+  } else if (running && pinned) { win.last = null; note('Inspecting. The scan goes on behind it.'); }
+  if (t - slowAt > 300) {
+    slowAt = t;
+    const now = performance.now(), el = now - rateMark.t;
+    if (running && el > 250) {
+      const r = (total - rateMark.n) / el * 1000;
+      rate = rate ? rate * 0.6 + r * 0.4 : r;
+      rateMark = { t: now, n: total };
+    }
+    if (running) { stats(); drawHist(); }
+    if (dirty) renderFinds();
+  }
+}
+function stats() {
+  $('sTotal').textContent = num(total);
+  $('sRate').textContent = rate < 10 && rate > 0 ? rate.toFixed(1) : num(rate);
+  $('sHits').textContent = num(hitTotal);
+  spaceNote();
+}
+
+/* ---------- moving around ---------- */
+function goTo(p) {                       // show one exhibit, and carry on from there next time
+  setRunning(false);
+  pinned = false;
+  if (p.N !== cfg.N || p.pal !== cfg.pal) setHall(p.N, p.pal);
+  show(p);
+  front = plus(p, 1); gaps = [];
+}
+const step = d => goTo({ N: view.N, pal: view.pal, ...plus(view, d) });
+function setHall(N, pal) {
+  cfg.N = N; cfg.pal = pal;
+  hall = E.hall(N, pal);
+  $('size-' + N).checked = true; $('pal-' + pal).checked = true;
+  fresh();
+}
+function fresh() {                       // the score scale changed: start a new tally
+  epoch++; gaps = []; hallScanned = 0; hist.fill(0); rate = 0; rateMark = { t: performance.now(), n: total };
+  resetWindow(); drawHist(); spaceNote(); save();
+}
+
+/* ---------- gallery ---------- */
+let dirty = false, holding = false;
+function weakest() { let m = null; for (const f of finds.values()) if (!f.kept && (!m || f.score < m.score)) m = f; return m; }
+function catchOne(p, kept) {
+  const id = idOf(p);
+  if (finds.has(id)) return finds.get(id);
+  if (!kept && finds.size >= CAP) {
+    const low = weakest();
+    if (!low || low.score >= p.score) return null;
+    remove(low);
+  }
+  const a = E.analyze(E.hall(p.N, p.pal), p.hi, p.lo, weights);
+  const f = { id, N: p.N, pal: p.pal, hi: p.hi, lo: p.lo, score: a.score, trait: a.trait, kept: !!kept, seq: ++order, el: null };
+  finds.set(id, f);
+  dirty = true;
+  return f;
+}
+const gone = [];
+function remove(f) { finds.delete(f.id); if (f.el) gone.push(f.el); dirty = true; }
+function card(f) {
+  const li = document.createElement('li'), b = document.createElement('button'), c = document.createElement('canvas');
+  const text = document.createElement('span'), name = document.createElement('strong'), pts = document.createElement('span'), kept = document.createElement('span'), id = document.createElement('span');
+  b.className = 'find'; b.type = 'button'; c.setAttribute('aria-hidden', 'true');
+  name.textContent = f.trait; pts.className = 'pts'; pts.textContent = f.score.toFixed(1);
+  kept.className = 'kept'; id.className = 'id'; id.textContent = f.id;
+  c.width = c.height = f.N;
+  const h = E.hall(f.N, f.pal);
+  E.generate(h, f.hi, f.lo, h.genWords);
+  drawTo(c, c.getContext('2d'), h);
+  text.append(name, pts, kept, id); b.append(c, text); li.append(b);
+  b.onclick = () => {
+    pinned = running;
+    show(f);
+    if (!running) note('Inspecting a saved exhibit');
+    try { history.replaceState(null, '', '#' + f.id); } catch {}
+    if (innerWidth < 680) $('sky').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  };
+  f.el = li; f.keptEl = kept;
+}
+function renderFinds(force) {
+  $('count').textContent = finds.size >= CAP ? `${CAP}, full: new finds replace the weakest` : num(finds.size);
+  $('empty').hidden = finds.size > 0;
+  if (holding && !force) return;         // keep cards still while the pointer is over them
+  dirty = false;
+  for (const el of gone.splice(0)) el.remove();
+  const all = [...finds.values()].sort(cfg.sort === 'new' ? (a, b) => b.seq - a.seq : (a, b) => b.score - a.score);
+  const list = $('list'), side = innerWidth < 680, from = side ? list.scrollLeft : list.scrollTop, pos = el => side ? el.offsetLeft : el.offsetTop;
+  const anchor = from > 24 ? [...list.children].find(el => pos(el) - pos(list.firstChild) >= from - 1) : null, was = anchor && pos(anchor);
+  let at = list.firstChild;
+  for (const f of all) {
+    if (!f.el) card(f);
+    f.keptEl.textContent = f.kept ? 'Kept' : '';
+    if (f.el === at) at = at.nextSibling; else list.insertBefore(f.el, at);
+  }
+  list[side ? 'scrollLeft' : 'scrollTop'] = anchor ? from + pos(anchor) - was : 0;   // new cards never move what you are looking at
+  if (view) syncView();
+  save();
+}
+$('list').addEventListener('pointerenter', e => { holding = e.pointerType === 'mouse'; });
+$('list').addEventListener('pointerleave', () => { holding = false; });
+
+/* ---------- saving PNGs: a link on its own, the host's save dialog inside claude.ai ---------- */
+const saver = window.claude && window.claude.use ? window.claude.use('downloads').catch(() => null) : null;
+async function download() {
+  const v = view, h = E.hall(v.N, v.pal), side = 768, src = document.createElement('canvas'), out = document.createElement('canvas');
+  E.generate(h, v.hi, v.lo, h.genWords);
+  drawTo(src, src.getContext('2d'), h);
+  out.width = out.height = side;
+  const c = out.getContext('2d');
+  c.imageSmoothingEnabled = false;
+  c.drawImage(src, 0, 0, side, side);
+  const blob = await new Promise(r => out.toBlob(r, 'image/png')), filename = v.id + '.png';
+  if (saver) {
+    const d = await saver;
+    if (!d) return note('Saving is not available in this view');
+    try { await d.save({ filename, data: blob }); note('Saved ' + filename); }
+    catch (e) { note(e && e.code === 'declined' ? 'Download cancelled' : 'The PNG could not be saved here'); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  note('Saved ' + filename);
+}
+
+/* ---------- score chart ---------- */
+const hctx = $('hist').getContext('2d'), DOMAIN = 90, PAD = 10;
+const bins = DOMAIN / E.BIN;
+function drawHist() {
+  const c = $('hist'), dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (!w) return;
+  if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  hctx.clearRect(0, 0, w, h);
+  const base = h - 18, plot = w - 2 * PAD, bw = plot / bins, max = Math.max(1000, ...hist), top = Math.log10(max) + 0.3;
+  const y = n => n > 0 ? Math.max(2, (Math.log10(n) + 0.3) / top * (base - 20)) : 0;
+  for (let i = 0; i < bins; i++) {
+    const n = i === bins - 1 ? hist.slice(i).reduce((a, b) => a + b, 0) : hist[i];
+    if (!n) continue;
+    const t = y(n);
+    hctx.fillStyle = i * E.BIN >= cfg.thr ? '#ff6f59' : '#5f8a90';
+    hctx.beginPath();
+    hctx.roundRect ? hctx.roundRect(PAD + i * bw, base - t, bw - 2, t, [Math.min(2, t), Math.min(2, t), 0, 0]) : hctx.rect(PAD + i * bw, base - t, bw - 2, t);
+    hctx.fill();
+  }
+  hctx.fillStyle = '#2a464e'; hctx.fillRect(PAD, base, plot, 1);
+  const x = PAD + cfg.thr / DOMAIN * plot;
+  hctx.strokeStyle = '#a3bab8'; hctx.lineWidth = 1.5; hctx.setLineDash([6, 4]);
+  hctx.beginPath(); hctx.moveTo(x, 4); hctx.lineTo(x, base); hctx.stroke(); hctx.setLineDash([]);
+  hctx.fillStyle = '#a3bab8'; hctx.font = '13px "Red Hat Text",system-ui,sans-serif'; hctx.textBaseline = 'bottom';
+  hctx.textAlign = 'left'; hctx.fillText('pure static', PAD, h);
+  hctx.textAlign = 'right'; hctx.fillText('structure', w - PAD, h);
+  let over = 0;
+  for (let i = Math.ceil(cfg.thr / E.BIN); i < hist.length; i++) over += hist[i];
+  const text = !hallScanned ? 'Bar height is a log scale: each step up means ten times more images.'
+    : over ? `About 1 in ${rough.format(hallScanned / over)} images here scores that high.`
+    : `None of the ${rough.format(hallScanned)} images scanned here scored that high.`;
+  if ($('odds').textContent !== text) $('odds').textContent = text;
+}
+$('hist').addEventListener('pointermove', e => {
+  const r = $('hist').getBoundingClientRect(), i = Math.floor((e.clientX - r.left - PAD) / (r.width - 2 * PAD) * bins);
+  const tip = $('tip');
+  if (i < 0 || i >= bins) { tip.hidden = true; return; }
+  const last = i === bins - 1, n = last ? hist.slice(i).reduce((a, b) => a + b, 0) : hist[i];
+  tip.hidden = false;
+  tip.textContent = `Score ${i * E.BIN}${last ? ' and up' : ' to ' + (i + 1) * E.BIN}: ${num(n)} images`;
+  tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, e.clientX - r.left - tip.offsetWidth / 2)) + 'px';
+});
+$('hist').addEventListener('pointerleave', () => { $('tip').hidden = true; });
+
+/* ---------- size of the library ---------- */
+function spaceNote() {
+  const bits = cfg.N * cfg.N * PALS.find(p => p.k === cfg.pal).bits, log = bits * Math.log10(2);
+  const key = cfg.N + cfg.pal + Math.round(Math.log10(rate || 1) * 4);
+  if (spaceNote.key === key) return;
+  spaceNote.key = key;
+  const el = $('space'), sup = (a, b) => { const s = document.createElement('b'), u = document.createElement('sup'); s.textContent = a; u.textContent = full.format(b); s.append(u); return s; };
+  el.replaceChildren('This hall holds ', sup('2', bits), ' possible images');
+  if (rate > 100) {
+    const y = log - Math.log10(rate * 3.156e7);
+    el.append('. At this rate, seeing them all would take ', y > 6 ? sup('10', Math.round(y)) : 'about ' + rough.format(10 ** y), ' years');
+  }
+  el.append(bits <= 64 ? '. Each one has its own ID.' : '. IDs reach ', ...(bits <= 64 ? [] : [sup('2', 64), ' of them. Smaller grids give better odds.']));
+}
+
+/* ---------- remembering settings and finds in this browser ---------- */
+let saveT = 0;
+function save() { saveT = saveT || setTimeout(saveNow, 1000); }
+function saveNow() {
+  clearTimeout(saveT); saveT = 0;
+  try {
+    localStorage.setItem(STORE, JSON.stringify({ cfg, finds: [...finds.values()].map(f => [f.id, +f.score.toFixed(3), f.trait, f.kept ? 1 : 0]) }));
+  } catch {}
+}
+function load() {
+  let s;
+  try { s = JSON.parse(localStorage.getItem(STORE)); } catch {}
+  if (!s) return;
+  const c = s.cfg || {}, ok = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
+  if (SIZES.includes(c.N)) cfg.N = c.N;
+  if (PALS.some(p => p.k === c.pal)) cfg.pal = c.pal;
+  if (ok(c.speed, 0, 6)) cfg.speed = c.speed | 0;
+  if (ok(c.thr, 30, 90)) cfg.thr = c.thr & ~1;
+  cfg.auto = c.auto === true;
+  if (c.mode === 'last') cfg.mode = 'last';
+  if (c.sort === 'score') cfg.sort = 'score';
+  if (Array.isArray(c.w) && c.w.length === 3 && c.w.every(v => ok(v, 0, 100))) cfg.w = c.w;
+  for (const [id, score, trait, kept] of Array.isArray(s.finds) ? s.finds.slice(0, 1000).reverse() : []) {
+    const p = parseId(String(id));
+    if (p && Number.isFinite(score)) finds.set(idOf(p), { ...p, id: idOf(p), score, trait: String(trait), kept: !!kept, seq: ++order, el: null });
+  }
+}
+addEventListener('pagehide', saveNow);
+
+/* ---------- controls ---------- */
+$('sizes').innerHTML = SIZES.map(n => `<label><input type="radio" name="size" id="size-${n}" value="${n}">${n}×${n}</label>`).join('');
+$('pals').innerHTML = PALS.map(p => `<label><input type="radio" name="pal" id="pal-${p.k}" value="${p.k}"><span><span class="sw" style="margin-inline:auto">${p.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>${p.name}</span></label>`).join('');
+
+function changeHall(N, pal) {            // same exhibit number, different hall
+  const at = view || front;
+  setHall(N, pal);
+  pinned = false;
+  show({ N, pal, hi: at.hi, lo: at.lo });
+  front = plus(at, 1);
+  syncView(); feed();
+}
+$('sizes').onchange = e => changeHall(+e.target.value, cfg.pal);
+$('pals').onchange = e => changeHall(cfg.N, e.target.value);
+$('play').onclick = () => setRunning(!running);
+$('fwd').onclick = () => step(1);
+$('back').onclick = () => step(-1);
+$('live').onclick = () => { pinned = false; resetWindow(); syncView(); note('Scanning'); };
+$('dl').onclick = download;
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(view.id); note('Copied ' + view.id); }
+  catch { getSelection().selectAllChildren($('eid')); note('Press copy: the ID is selected'); }
+};
+$('squint').onclick = () => $('squint').setAttribute('aria-pressed', String($('plate').classList.toggle('squint')));
+$('keep').onclick = () => {
+  let f = finds.get(view.id);
+  if (f) f.kept = !f.kept; else f = catchOne(view, true);
+  if (running && !pinned) pinned = true;
+  renderFinds(true); syncView();
+};
+$('drop').onclick = () => { const f = finds.get(view.id); if (f) { remove(f); renderFinds(true); note('Removed from the gallery'); } };
+$('jump').onsubmit = e => {
+  e.preventDefault();
+  const t = $('seed').value;
+  if (!t.trim()) return $('seed').focus();
+  goTo(parseJump(t));
+  note(parseId(t) ? 'Exhibit found' : `“${t.trim()}” always opens this exhibit`);
+};
+function showSpeed() {
+  const s = SPEEDS[cfg.speed], t = s === Infinity ? 'Turbo' : full.format(s) + '×';
+  $('speedOut').textContent = s === Infinity ? 'Turbo' : s === 1 ? '1×, one a second' : t;
+  $('speed').setAttribute('aria-valuetext', t);
+}
+$('speed').oninput = e => { cfg.speed = +e.target.value; credit = 0; resetWindow(); showSpeed(); feed(); save(); };
+$('thr').oninput = e => {
+  if (+e.target.value < 30) e.target.value = 30;
+  cfg.thr = +e.target.value;
+  $('thrOut').textContent = cfg.thr;
+  $('plate').classList.toggle('hit', finds.has(view.id) || view.score >= cfg.thr);
+  drawHist(); save();
+};
+$('auto').onchange = e => { cfg.auto = e.target.checked; save(); };
+$('modes').onchange = e => { cfg.mode = e.target.value; resetWindow(); save(); };
+const mix = [0, 1, 2].map(i => $('w' + i));
+function showMix() { mix.forEach((m, i) => { m.nextElementSibling.textContent = cfg.w[i] + '%'; weights[i] = cfg.w[i] / 100; }); }
+mix.forEach((m, i) => { m.oninput = () => { cfg.w[i] = +m.value; showMix(); fresh(); show(view); feed(); }; });
+$('sort').onchange = e => { cfg.sort = e.target.value; renderFinds(true); };
+let sure = 0;
+$('clear').onclick = () => {
+  if (!finds.size) return;
+  if (!sure) { $('clear').textContent = 'Clear all but kept?'; sure = setTimeout(() => { sure = 0; $('clear').textContent = 'Clear'; }, 3500); return; }
+  clearTimeout(sure); sure = 0; $('clear').textContent = 'Clear';
+  for (const f of [...finds.values()]) if (!f.kept) remove(f);
+  renderFinds(true); syncView();
+};
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=checkbox]),select')) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ' && !e.target.closest('button,input')) { e.preventDefault(); $('play').click(); }
+  else if (k === 'arrowright') { e.preventDefault(); step(1); }
+  else if (k === 'arrowleft') { e.preventDefault(); step(-1); }
+  else if (k === 'd') download();
+  else if (k === 'k') $('keep').click();
+});
+addEventListener('hashchange', () => { const p = parseId(location.hash.slice(1)); if (p && idOf(p) !== view.id) goTo(p); });
+
+/* ---------- layout: every pixel of every grid lands on whole device pixels ---------- */
+function fit() {
+  const dpr = devicePixelRatio || 1, N = view ? view.N : cfg.N;
+  const room = Math.min($('sky').clientWidth - 56, 480, Math.max(280, innerHeight * 0.5));
+  const side = Math.floor(room * dpr / N) * N / dpr;
+  const s = $('view').style;
+  if (s.width !== side + 'px') s.width = s.height = side + 'px';
+  $('caption').style.maxWidth = side + 'px';
+  $('plate').style.setProperty('--squint', side / N * 0.55 + 'px');
+}
+function drawSky() {                     // star trails turning about the pole
+  const c = $('trails'), w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), g = c.getContext('2d');
+  c.width = w * dpr; c.height = h * dpr;
+  g.scale(dpr, dpr); g.lineCap = 'round';
+  let s = 20011;
+  const rnd = () => ((s = Math.imul(s ^ s >>> 15, s | 1) + 0x6d2b79f5 | 0) >>> 0) / 4294967296;
+  const cx = w * 0.5, cy = h * 0.42, far = Math.hypot(cx, h - cy), tint = ['#e9f0ea', '#bfe0e6', '#ffd9c4', '#9fc6cc'];
+  for (let i = 0; i < 260; i++) {
+    const r = far * Math.sqrt(rnd()) + 4, a = rnd() * 6.283;
+    g.globalAlpha = 0.12 + rnd() ** 3 * 0.6; g.lineWidth = 0.6 + rnd() * 1.1; g.strokeStyle = tint[i % 4];
+    g.beginPath(); g.arc(cx, cy, r, a, a + 0.42); g.stroke();
+  }
+}
+const watch = new ResizeObserver(() => { fit(); drawSky(); drawHist(); });
+
+/* ---------- start ---------- */
+load();
+hall = E.hall(cfg.N, cfg.pal);
+$('size-' + cfg.N).checked = true; $('pal-' + cfg.pal).checked = true;
+$('speed').value = cfg.speed; $('thr').value = cfg.thr; $('thrOut').textContent = cfg.thr;
+$('auto').checked = cfg.auto; $('mode-' + cfg.mode).checked = true; $('sort').value = cfg.sort;
+mix.forEach((m, i) => { m.value = cfg.w[i]; });
+showMix(); showSpeed();
+const r0 = crypto.getRandomValues(new Uint32Array(2)), linked = parseId(location.hash.slice(1));
+front = { hi: r0[0], lo: r0[1] };
+if (linked) { goTo(linked); note('Opened from a link'); }
+else { show({ N: cfg.N, pal: cfg.pal, ...front }); setRunning(!still); }
+watch.observe($('sky')); watch.observe($('chartbox'));
+renderFinds(); stats(); drawHist();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
