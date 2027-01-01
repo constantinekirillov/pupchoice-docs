@@ -184,13 +184,14 @@ kbd { font: 600 14px/1 "Instrument Sans", system-ui, sans-serif; padding: 3px 8p
   <div class="roll help">
     <p>Every world starts as random numbers, and its rules are random too. Nobody draws anything, and there is no target picture. One of five kinds of physics runs on the static until something holds together:</p>
     <dl><dt>Tissue</dt><dd>spots copy their neighbours and oppose the ones farther out</dd><dt>Colony</dt><dd>specks follow each other's trails</dd><dt>Nebula</dt><dd>specks jump by rules picked at random</dd><dt>Land</dt><dd>rock rises and rain cuts it down</dd><dt>Planet</dt><dd>winds stir storms on a spinning ball</dd></dl>
+    <p>The circles hold fresh worlds, dealt at random each time, with the dull ones thrown away. The first world, and any you open before a circle is ready, comes from 174 grown earlier and picked by eye.</p>
     <p>A real vision model runs in your browser and says which of 1,000 things it sees. It learned from about a million photos, so it's often confidently wrong, and that's half the fun.</p>
     <p><b>More</b> copies the rules of this world with small random mistakes and keeps any copy the AI is surer about. That is evolution: blind mutation, then selection. <b>Grow me a…</b> does the same toward any name you pick, starting from the closest of many thousand worlds grown earlier.</p>
     <p>Drag the picture to disturb it. Scroll or pinch to go closer. The AI keeps looking, so poking a world can change its mind.</p>
     <div class="row"><button class="btn" id="autoBtn" aria-pressed="false">Autoplay</button><button class="btn" id="soundBtn2" aria-pressed="false">Sound</button><button class="btn" id="fullBtn">Full screen</button><button class="btn" id="bareBtn">Hide the controls</button></div>
     <h3>Share a world</h3><p>The code holds the rules and the static. The same code grows the same kind of world anywhere. Fine detail can differ between devices.</p>
     <div class="row"><claude-share hidden><button class="btn">Share this page</button></claude-share><button class="btn main" id="copyBtn">Copy this world's code</button><input id="code" aria-label="Paste a code" placeholder="Paste a code and press Enter" autocomplete="off" spellcheck="false"></div>
-    <h3>Keys</h3><p><kbd>Space</kbd> grow another, <kbd>E</kbd> more of this, <kbd>1</kbd> to <kbd>6</kbd> open a dish, <kbd>←</kbd> back, <kbd>G</kbd> field guide, <kbd>S</kbd> save, <kbd>A</kbd> autoplay, <kbd>M</kbd> sound, <kbd>F</kbd> full screen, <kbd>H</kbd> hide the controls</p>
+    <h3>Keys</h3><p><kbd>Space</kbd> grow another, <kbd>E</kbd> more of this, <kbd>1</kbd> to <kbd>6</kbd> open a circle, <kbd>←</kbd> back, <kbd>G</kbd> field guide, <kbd>S</kbd> save, <kbd>A</kbd> autoplay, <kbd>M</kbd> sound, <kbd>F</kbd> full screen, <kbd>H</kbd> hide the controls</p>
     <p id="tech"></p>
   </div>
 </dialog>
