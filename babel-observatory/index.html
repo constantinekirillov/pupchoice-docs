@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Babel observatory</title>
-<meta name="claude:search" content="An interactive pixel-noise explorer inspired by the Gallery of Babel. It generates millions of random pixel grids from reproducible exhibit IDs, scores each one for clusters, symmetry and shapes, and saves the anomalies to a gallery you can inspect and download as PNG. Dark night-sky look with star trails and a pale photographic plate. Also: pareidolia engine, random image generator, library of Babel images.">
+<meta name="claude:search" content="An interactive pixel-noise explorer inspired by the Gallery of Babel. It scans millions of random pixel grids a second, spots hidden pictures, mirrored creatures, blobs and shapes, and saves them to a gallery. Develop a find into a clean picture, draw anything to get its address, fill a catalog of 94 pictures, download PNGs. Dark night-sky look with star trails and a pale photographic plate. Also: pareidolia engine, random image generator, library of Babel images.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;500;600&display=swap">
@@ -52,18 +52,23 @@ header{grid-area:head;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:cent
 #sky{position:relative;overflow:hidden;background:linear-gradient(#0b1a24,#16393f 78%,#24514f);padding:26px 16px 30px;display:grid;justify-items:center}
 #trails,#hill{position:absolute;inset:0;width:100%;height:100%}
 #hill{top:auto;height:150px}
-#plate{position:relative;background:var(--plate);color:var(--plate-ink);padding:12px 12px 10px;border-radius:3px;box-shadow:8px 10px 0 #06121690;display:grid;justify-items:center}
-#well{overflow:hidden;background:#000;line-height:0}
+#plate{position:relative;background:var(--plate);color:var(--plate-ink);padding:12px 12px 10px;border-radius:3px;box-shadow:8px 10px 0 #06121690;display:grid;justify-items:center;scroll-margin:14px}
+#well{position:relative;overflow:hidden;background:#000;line-height:0}
 #view{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+#trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--red);stroke-width:2.5}
+#trace path{vector-effect:non-scaling-stroke}
+#trace path:first-child{stroke:#0a181c;stroke-width:5.5}
 .squint #view{image-rendering:auto;filter:blur(var(--squint,8px)) contrast(1.5)}
-#caption{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:end;padding-top:9px}
-#eid{font:600 clamp(14px,4vw,17px)/1.3 var(--mono);user-select:all}
-#trait{font-size:15px;line-height:1.35;color:var(--plate-dim)}
-#score{grid-row:span 2;font:700 34px/1 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.drawing #view{cursor:crosshair;touch-action:none}
+#caption{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding-top:9px}
+#stamp{grid-row:span 2;width:40px;height:40px;margin-right:12px;image-rendering:pixelated;border-radius:2px}
+#eid{grid-column:2;font:600 clamp(14px,4vw,17px)/1.3 var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all}
+#trait{grid-column:2;grid-row:2;font-size:15px;line-height:1.35;color:var(--plate-dim)}
+#score{grid-column:3;grid-row:1/span 2;margin-left:12px;font:700 34px/1 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .hit #score,.hit #trait{color:var(--red-deep)}
 
 /* deck */
-#deck{max-width:640px;margin-inline:auto;padding:14px 16px 24px;display:grid;gap:18px}
+#deck{container-type:inline-size;max-width:640px;margin-inline:auto;padding:14px 16px 24px;display:grid;gap:18px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:500}
 .btn:hover{border-color:var(--dim)}
@@ -73,30 +78,47 @@ header{grid-area:head;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:cent
 #play{background:var(--red);border-color:var(--red);color:#230a05;font-weight:600;min-width:116px}
 #play:hover{background:#ff8a77}
 .link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#status{min-height:44px;justify-content:space-between}
+#status{min-height:44px;justify-content:space-between;gap:4px 16px;margin-bottom:8px}
+#note{flex:1 1 12em}
+#looks{margin:0;flex:none}
 #transport{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;align-items:center}
-@media(max-width:520px){#acts .btn{flex:1 1 auto}#transport{grid-template-columns:minmax(0,1fr)}#transport>.row:first-child>*{flex:1}}
+@container (max-width:490px){#looks{flex:1 1 100%}#acts .btn,#draw .btn{flex:1 1 auto}#transport{grid-template-columns:minmax(0,1fr)}#transport>.row:first-child>*{flex:1}}
 .lab{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-output{font-variant-numeric:tabular-nums}
+.lab label{flex:none}
+output{font-variant-numeric:tabular-nums;text-align:right}
 input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:32px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--ink);border:0}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:0}
-#jump{display:flex;gap:8px}
-#jump input{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--well);font-family:var(--mono)}
-#jump input::placeholder{color:#7f9896}
+.field{flex:1 1 9em;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--well)}
+.field::placeholder{color:#7f9896}
+#seed{font-family:var(--mono)}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;font-size:15px}
 .bars>i{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
 .bars>i>b{display:block;height:100%;width:0;border-radius:4px;background:var(--bar)}
 .bars>i>b.top{background:var(--red)}
-.bars>span:nth-child(3n){font-variant-numeric:tabular-nums;text-align:right;min-width:3.4em}
-#detail{min-height:3em}
+.bars>span:nth-child(3n){font-variant-numeric:tabular-nums;text-align:right;min-width:5.6em}
+#detail{min-height:4.4em;margin-top:10px}
+
+/* drawing */
+#draw{display:grid;gap:12px;background:var(--panel);border-radius:8px;padding:14px}
+#inks{display:flex;flex-wrap:wrap;gap:6px}
+#inks button,#inks input{width:44px;height:44px;padding:0;border:1px solid #7f989680;border-radius:6px;cursor:pointer;background:none}
+#inks button[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}
+#inks.many{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+@container (max-width:400px){#inks.many{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}}
+#inks.many>*{width:100%}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.file:has(:focus-visible){outline:2px solid var(--red);outline-offset:2px}
 
 /* tuning */
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--well);border-radius:8px;padding:4px;margin-top:8px}
 .seg.two{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
-.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:5px;cursor:pointer;font-size:15px;font-weight:500;text-align:center;line-height:1.2;padding:4px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:5px;cursor:pointer;font-size:15px;font-weight:500;text-align:center;line-height:1.2;padding:4px 10px}
+#sizes label{padding-inline:2px}
+.seg small{display:block;color:inherit;font-weight:400;font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}
 .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .seg label:hover{background:var(--panel)}
 .seg label:has(:checked){background:var(--ink);color:var(--plate-ink)}
@@ -104,32 +126,42 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .sw{display:flex;height:8px;width:64px;margin-bottom:4px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #7f989680}.sw i{flex:1}
 .group{display:grid;gap:14px}
 #space b{color:var(--ink);font-weight:600}
+sup{font-size:13px;line-height:1}
 #chartbox{position:relative}
 #hist{display:block;width:100%;height:112px;touch-action:pan-y}
 #tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--plate-ink);font-size:13px;line-height:1.35;padding:5px 8px;border-radius:4px;white-space:nowrap}
 .check{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
 .check input{width:22px;height:22px;margin:0;accent-color:var(--red);flex:none}
-.mix{display:grid;grid-template-columns:6em minmax(0,1fr) 3em;gap:0 10px;align-items:center;font-size:15px}
-.mix output{text-align:right}
+.mix{display:grid;grid-template-columns:auto minmax(0,1fr) 3em;gap:0 10px;align-items:center;font-size:15px}
 
 /* finds */
-#finds>.top{padding-inline:16px;display:grid;gap:4px;padding-bottom:10px}
-#finds select{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--well);padding:0 8px;flex:1}
+#finds>.top{padding-inline:16px;display:grid;gap:10px;padding-bottom:10px}
+#tabs{margin:0}
+#finds select{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--well);padding:0 8px;flex:1 1 5.4em}
 #list{position:relative;overflow-anchor:none;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 6px;list-style:none;margin:0}
 #list li{flex:none;width:156px;scroll-snap-align:start;scroll-margin-inline:16px}
-.find{width:100%;text-align:left;border:1px solid transparent;border-radius:6px;background:var(--night);padding:10px;cursor:pointer;display:grid;gap:8px;position:relative}
+.find{width:100%;height:100%;text-align:left;border:1px solid transparent;border-radius:6px;background:var(--night);padding:10px;cursor:pointer;display:grid;gap:8px;align-content:start;position:relative}
 .find:hover{border-color:var(--dim)}
 .find[aria-current=true]{border-color:var(--red)}
 .find canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block;background:#000}
 .find strong{display:block;font-weight:600;font-size:15px;line-height:1.25}
-.find .id{display:block;font:400 13px/1.35 var(--mono);color:var(--dim)}
+.find .id{display:block;font:400 13px/1.35 var(--mono);color:var(--dim);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .find .pts{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .find .kept{font-size:13px;color:var(--red);margin-left:8px}
 #empty{padding:4px 16px 16px;color:var(--dim)}
+#book{padding:0 16px 20px;display:grid;gap:14px;align-content:start}
+#write{display:grid;gap:8px}
+#typed{display:block;max-width:100%;image-rendering:pixelated;border-radius:3px}
+#cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:8px 6px}
+.cell{display:grid;justify-items:center;gap:2px;padding:3px;border:1px solid transparent;border-radius:5px;background:none;cursor:pointer;font-size:13px;line-height:1.25;color:var(--dim)}
+.cell:hover{border-color:var(--dim)}
+.cell canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block}
+.cell.got{color:var(--ink)}
 @media(min-width:680px){
   #list{display:grid;align-content:start;overflow:hidden auto;flex:1;padding-bottom:20px;scroll-snap-type:none}
   #list li{width:auto}
-  .find{grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+  #book{overflow-y:auto;flex:1}
+  .find{grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -158,26 +190,50 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <path d="M0 136C140 112 260 132 400 124S580 110 660 118V150H0Z" fill="#0c1d22"/>
       </svg>
       <figure id="plate">
-        <div id="well"><canvas id="view" width="16" height="16" role="img" aria-label="Current exhibit"></canvas></div>
+        <div id="well">
+          <canvas id="view" width="16" height="16" role="img" aria-label="Current exhibit"></canvas>
+          <svg id="trace" viewBox="0 0 16 16" aria-hidden="true"><path id="halo"/><path id="guide"/></svg>
+        </div>
         <figcaption id="caption">
+          <canvas id="stamp" width="8" height="8" aria-hidden="true" hidden></canvas>
           <div id="eid">&nbsp;</div>
-          <div id="score" title="Score: about 10 points for each standard deviation above pure static">0</div>
           <div id="trait">&nbsp;</div>
+          <div id="score" title="10 points for each factor of ten in rarity: 60 is about one in a million">0</div>
         </figcaption>
       </figure>
     </div>
 
     <div id="deck">
       <div>
-        <div class="row" id="status"><span id="note" role="status"></span><button class="link" id="live" hidden>Back to live</button></div>
+        <div class="row" id="status">
+          <span id="note" role="status"></span><button class="link" id="live" hidden>Back to live</button>
+          <div class="seg" id="looks" role="group" aria-label="How to show the plate">
+            <label title="Mark what the detector saw"><input type="radio" name="look" id="look-trace" value="trace" checked>Trace</label>
+            <label title="The bare image"><input type="radio" name="look" id="look-plain" value="plain">Plain</label>
+            <label title="Blur it so large shapes stand out"><input type="radio" name="look" id="look-squint" value="squint">Squint</label>
+          </div>
+        </div>
         <div class="row" id="acts">
-          <button class="btn" id="dl"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 2h2v7h3.500L9 13.500 4.500 9H8zM3 14.500h12v2H3z"/></svg>Download PNG</button>
+          <button class="btn" id="develop" title="Clear away the static around what the detector saw">Develop</button>
+          <button class="btn" id="undo" hidden>Undo</button>
           <button class="btn" id="keep" aria-pressed="false">Keep</button>
+          <button class="btn" id="pen" title="Draw your own picture and see where it lives">Draw</button>
+          <button class="btn" id="dl"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 2h2v7h3.500L9 13.500 4.500 9H8zM3 14.500h12v2H3z"/></svg>Download PNG</button>
           <button class="btn" id="copy">Copy ID</button>
-          <button class="btn" id="squint" aria-pressed="false" title="Blur the plate so large shapes stand out">Squint</button>
           <button class="btn" id="drop" hidden>Remove</button>
         </div>
       </div>
+
+      <section id="draw" aria-label="Draw your own" hidden>
+        <div id="inks" role="group" aria-label="Colors"></div>
+        <div class="row">
+          <button class="btn" id="unstroke">Undo</button>
+          <button class="btn" id="blank">Clear</button>
+          <label class="btn file">Load a picture<input type="file" id="photo" accept="image/*"></label>
+          <button class="btn" id="finish">Done</button>
+        </div>
+        <p class="small">Every picture you can draw on this grid is already in the library. The ID under the plate is where this exact one has always been.</p>
+      </section>
 
       <div id="transport">
         <div class="row">
@@ -191,9 +247,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         </div>
       </div>
 
-      <form id="jump">
+      <form id="jump" class="row">
         <label class="vh" for="seed">Jump to an exhibit ID, a number or any word</label>
-        <input id="seed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ID, number or any word">
+        <input class="field" id="seed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ID, number or any word">
         <button class="btn">Jump</button>
       </form>
 
@@ -202,24 +258,39 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
           <span>Clustering</span><i><b></b></i><span></span>
           <span>Symmetry</span><i><b></b></i><span></span>
           <span>Shape</span><i><b></b></i><span></span>
-          <span>Solid form</span><i><b></b></i><span></span>
+          <span>Small picture</span><i><b></b></i><span></span>
         </div>
-        <p class="small" id="detail" style="margin-top:10px"></p>
+        <p class="small" id="detail"></p>
       </section>
     </div>
   </main>
 
-  <aside id="finds" aria-label="Caught anomalies">
+  <aside id="finds" aria-label="Caught anomalies and picture catalog">
     <div class="top">
-      <div class="lab"><h2>Caught anomalies</h2><small id="count">0</small></div>
-      <div class="row">
+      <div class="seg" id="tabs" role="group" aria-label="Show">
+        <label><input type="radio" name="tab" id="tab-list" value="list" checked><span>Caught<small id="count">0 anomalies</small></span></label>
+        <label><input type="radio" name="tab" id="tab-book" value="book"><span>Catalog<small id="found">0 of 94</small></span></label>
+      </div>
+      <div class="row" id="tools">
+        <label class="vh" for="only">Show which finds</label>
+        <select id="only"><option value="">All kinds</option><option value="picture">Pictures</option><option value="creature">Creatures</option><option value="symmetry">Symmetry</option><option value="mass">Blobs and shapes</option><option value="kept">Kept</option></select>
         <label class="vh" for="sort">Sort the gallery</label>
-        <select id="sort"><option value="new">Newest first</option><option value="score">Highest score</option></select>
+        <select id="sort"><option value="new">Newest</option><option value="score">Best score</option></select>
         <button class="btn" id="clear">Clear</button>
       </div>
     </div>
-    <p id="empty">Nothing caught yet. Press Play, or lower the sensitivity threshold.</p>
+    <p id="empty"></p>
     <ul id="list"></ul>
+    <div id="book" hidden>
+      <p class="small">94 little pictures the detector knows. Each keeps its closest match so far, from any hall. “6 off” means 6 of its 64 pixels are wrong.</p>
+      <form id="write">
+        <label for="word" class="small">Write with the letters found so far</label>
+        <canvas id="typed" role="img" aria-label="Your word in found letters"></canvas>
+        <div class="row"><input class="field" id="word" maxlength="12" autocomplete="off" spellcheck="false" placeholder="BABEL"><button class="btn">Save PNG</button></div>
+        <p class="small" id="lacking"></p>
+      </form>
+      <div id="cells"></div>
+    </div>
   </aside>
 
   <section id="tune" aria-label="Settings">
@@ -234,12 +305,16 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <div>
         <div class="lab"><label for="thr">Catch scores from</label><output id="thrOut" for="thr"></output></div>
         <div id="chartbox"><canvas id="hist" role="img" aria-label="Scores of scanned images"></canvas><div id="tip" hidden></div></div>
-        <input type="range" id="thr" min="0" max="90" step="2" value="64">
+        <input type="range" id="thr" min="0" max="120" step="2" value="60">
+        <label class="check"><input type="checkbox" id="self" checked><span>Set it for me: about one catch every few seconds</span></label>
         <p class="small" id="odds"></p>
       </div>
       <label class="check"><input type="checkbox" id="auto"><span>Pause on every hit</span></label>
       <fieldset><legend class="small">Above 60×, the plate shows</legend>
-        <div class="seg" id="modes" style="margin-top:6px"><label><input type="radio" name="mode" id="mode-best" value="best" checked>Best find</label><label><input type="radio" name="mode" id="mode-last" value="last">Latest</label></div>
+        <div class="seg" id="modes"><label><input type="radio" name="mode" id="mode-best" value="best" checked>Best find</label><label><input type="radio" name="mode" id="mode-last" value="last">Latest</label></div>
+      </fieldset>
+      <fieldset id="engines" hidden><legend class="small">Turbo runs on</legend>
+        <div class="seg"><label><input type="radio" name="engine" id="engine-auto" value="auto" checked>Fastest</label><label><input type="radio" name="engine" id="engine-gpu" value="gpu">Graphics</label><label><input type="radio" name="engine" id="engine-cpu" value="cpu">Processor</label></div>
       </fieldset>
     </div>
 
@@ -249,8 +324,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
         <label for="w0">Clustering</label><input type="range" id="w0" min="0" max="100" step="5" value="100"><output for="w0"></output>
         <label for="w1">Symmetry</label><input type="range" id="w1" min="0" max="100" step="5" value="100"><output for="w1"></output>
         <label for="w2">Shape</label><input type="range" id="w2" min="0" max="100" step="5" value="100"><output for="w2"></output>
+        <label for="w3">Small picture</label><input type="range" id="w3" min="0" max="100" step="5" value="100"><output for="w3"></output>
       </div>
-      <p class="small">A score counts about 10 points for each standard deviation above pure static. Keys: space plays, arrows step, D downloads, K keeps.</p>
+      <p class="small">A score counts 10 points for each factor of ten in rarity, so pure static reaches 60 about once in a million images. Keys: space plays, arrows step, D downloads, K keeps, V develops.</p>
     </div>
   </section>
 </div>
@@ -258,38 +334,82 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <script>
 /* ---------------------------------------------------------------------------
    Engine. Self-contained and DOM-free: the page runs one copy, and each Turbo
-   worker runs another from this same source text.
+   worker runs another from this same source text. The graphics-chip version
+   further down follows it step by step and is checked against it before use.
 
-   An exhibit is (grid, palette, 64-bit number). Its pixels are stored as
-   bitplanes, several rows packed per 32-bit word, so one XOR plus one popcount
-   compares up to 32 pixel pairs at once. Nothing is allocated while scanning.
+   An exhibit is (grid, palette, address). Its pixels are stored as bitplanes,
+   several rows packed per 32-bit word, so one XOR plus one popcount compares up
+   to 32 pixel pairs at once. Nothing is allocated while scanning.
+
+   Every trait is scored by rarity: 10 points for each factor of ten, so 60
+   points is something pure static does once in a million exhibits.
 --------------------------------------------------------------------------- */
 function createEngine() {
   'use strict';
-  // gen: bitplanes per image. scan: planes the scorer needs (full colour reads the
-  // top 2 bits of each channel). sim: planes compared, where the number of differing
-  // planes is the colour distance. lum: brightness carried by each compared plane.
+  // gen: bitplanes per image. scan: planes the scorer reads (full colour reads the top
+  // 2 bits of each channel). sim: planes compared, where the number of differing planes
+  // is the colour distance. Each pixel carries `parts` independent values of `levels`.
   const PALETTES = {
-    M: { gen: 1, scan: 1, sim: 1, lum: [1] },
-    G: { gen: 2, scan: 2, sim: 3, lum: [1, 1, 1] },
-    R: { gen: 4, scan: 4, sim: 4, lum: [0.33, 0.2, 0.39, 0.08] },
-    C: { gen: 24, scan: 6, sim: 9, lum: [0.3, 0.3, 0.3, 0.59, 0.59, 0.59, 0.11, 0.11, 0.11] },
+    M: { gen: 1, scan: 1, sim: 1, bits: 1, levels: 2, parts: 1 },
+    G: { gen: 2, scan: 2, sim: 3, bits: 2, levels: 4, parts: 1 },
+    R: { gen: 4, scan: 4, sim: 4, bits: 4, levels: 2, parts: 4 },
+    C: { gen: 24, scan: 6, sim: 9, bits: 6, levels: 4, parts: 3 },
   };
   // 16-colour retro: index bits are intensity, red, green, blue
   const RETRO = [0x000000, 0x0000aa, 0x00aa00, 0x00aaaa, 0xaa0000, 0xaa00aa, 0xaa5500, 0xaaaaaa,
                  0x555555, 0x5555ff, 0x55ff55, 0x55ffff, 0xff5555, 0xff55ff, 0xffff55, 0xffffff];
   const ABGR = RETRO.map(c => (0xff000000 | (c & 255) << 16 | (c & 0xff00) | c >>> 16) >>> 0);
-  const BINS = 50, BIN = 2, KEEP = 24, NF = 12;
-  // Clustering and shape tend to rise together and lift each other's score. Symmetry rises
-  // alone, so it gets a head start, measured to put it in a little under half of all hits.
-  const GAIN = [1, 1.15, 1];
 
-  const words = new Int32Array(24 * 32);
-  const sim = new Int32Array(9 * 32);
-  const F = new Float64Array(NF);          // raw features of the current image
-  const zs = new Float64Array(3);          // clustering, symmetry, shape in sigmas
-  const mask = new Uint8Array(1024), seen = new Uint8Array(1024), stack = new Int16Array(4096);
-  const form = { blob: 0, solid: 0, pocket: 0 };
+  // The catalog: 8x8 pictures, one byte per row, left pixel in the high bit.
+  const PICTURES = (
+    'Letter A 3c66667e66666600|Letter B 7c66667c66667c00|Letter C 3c66606060663c00|Letter D 786c6666666c7800|' +
+    'Letter E 7e60607c60607e00|Letter F 7e60607c60606000|Letter G 3c66606e66663c00|Letter H 6666667e66666600|' +
+    'Letter I 3c18181818183c00|Letter J 0e06060666663c00|Letter K 666c7870786c6600|Letter L 6060606060607e00|' +
+    'Letter M c6eefed6c6c6c600|Letter N 66767e7e6e666600|Letter O 3c66666666663c00|Letter P 7c66667c60606000|' +
+    'Letter Q 3c666666663c0e00|Letter R 7c66667c786c6600|Letter S 3c66603c06663c00|Letter T 7e18181818181800|' +
+    'Letter U 6666666666663c00|Letter V 66666666663c1800|Letter W c6c6c6d6feeec600|Letter X 66663c183c666600|' +
+    'Letter Y 6666663c18181800|Letter Z 7e060c1830607e00|Number 0 3c666e7e76663c00|Number 1 1838181818187e00|' +
+    'Number 2 3c66060c30607e00|Number 3 3c66061c06663c00|Number 4 0e1e36667f060600|Number 5 7e607c0606663c00|' +
+    'Number 6 3c60607c66663c00|Number 7 7e060c0c18181800|Number 8 3c66663c66663c00|Number 9 3c66663e060c3800|' +
+    'Heart 66ffffff7e3c1800|Smiley 3c7edbffdbe77e3c|Skull 3c7e99997e3c243c|Alien 423c7edbffbda518|' +
+    'Robot 187e5a7effbd2466|Ghost 3c7e5a7e7e7e5a00|Cat 81c3ffbdffe77e3c|Bone 0042e77e7ee74200|' +
+    'Paw 24a5813c7e7e2400|Fish 0071fbbffffb7100|Duck 70d0f0333f3e1c00|Butterfly c3e77e3c7ee7c300|' +
+    'Pine tree 183c7e3c7eff1818|House 183c7eff7e666600|Key 0070d8dfdfdb7000|Arrow up 183c7eff18181818|' +
+    'Arrow down 18181818ff7e3c18|Arrow left 103070ffff703010|Arrow right 080c0effff0e0c08|' +
+    'Star 1818ff7e3c7e6642|Cross 181818ffff181818|Diamond 183c7effff7e3c18|Spade 183c7effff5a183c|' +
+    'Club 3c3c5affff5a183c|Mushroom 3c7edbffff3c3c3c|Crown 009999dbffffff00|Moon 3870e0e0e0f17e3c|' +
+    'Sun 99423cbdbd3c4299|Umbrella 183c7eff18185870|Sailboat 10181c1e10ff7e3c|Anchor 3c243c1899db7e18|' +
+    'Music note 3f3f212121e7e700|Bell 183c7e7e7eff1800|Flag c0fefffec0c0c0c0|Hourglass ff7e3c18183c7eff|' +
+    'Lightning 0e1c387e1c386080|Check mark 0103068cd8702000|Question mark 3c66060c18001818|' +
+    'Eye 003c66dbdb663c00|Ring 3c7ec3c3c3c37e3c|Ball 3c7effffffff7e3c|Box ffffc3c3c3c3ffff|' +
+    'Square 007e7e7e7e7e7e00|Person 18187ebd3c3c2466|Rocket 183c243c3c7edb81|Flying saucer 00183c7eff5a0000|' +
+    'Padlock 3c6666ffe7e7ff00|Mug 00f8fff9f9fff800|Sword 03070e9c78305888|Pawn 183c3c183c3c7eff|' +
+    'Trophy 7e7e7e3c18183c7e|Airplane 18187eff18183c00|Cactus 181a5a5e7818183c|Apple 08106effffff7e24|' +
+    'Stairs 03030f0f3f3fffff|Checks f0f0f0f00f0f0f0f|Stripes ffff0000ffff0000|Triangle 0018183c3c7e7eff'
+  ).split('|').map(s => ({ name: s.slice(0, -17), rows: s.slice(-16).match(/../g).map(b => parseInt(b, 16)) }));
+
+  // Odds of clustering, measured over 5 million to a billion exhibits per hall: mean and
+  // spread of the raw count, then points = a + b z + c z^2 for z spreads above the mean.
+  const CLUSTER = {
+    '8M': [-113.597, 8.115, 3.714, 5.083, -0.02], '16M': [-505.671, 17.683, 1.588, 6.31, 0.127],
+    '24M': [-1176.855, 27.256, 1.82, 5.817, 0.423], '32M': [-2127.118, 36.847, 2.462, 4.886, 0.753],
+    '8G': [-285.045, 19.775, 0.469, 7.175, 0.331], '16G': [-1269.923, 43.02, 2.204, 4.734, 1.106],
+    '24G': [-2956.283, 66.263, 2.704, 3.881, 1.417], '32G': [-5344.227, 89.5, 2.935, 3.517, 1.551],
+    '8R': [-456.495, 14.087, 0.602, 7.175, 0.211], '16R': [-2034.173, 29.872, 1.888, 5.261, 0.893],
+    '24R': [-4735.74, 45.66, 2.637, 4.103, 1.281], '32R': [-8561.246, 61.463, 2.908, 3.648, 1.458],
+    '8C': [-856.54, 33.384, 2.664, 3.949, 1.375], '16C': [-3817.424, 72.321, 3.314, 2.915, 1.74],
+    '24C': [-8887.789, 111.273, 3.049, 3.248, 1.686], '32C': [-16067.715, 150.118, 3.511, 2.538, 1.9],
+  };
+
+  const BINS = 60, BIN = 2, KEEP = 24, WRONG = 7;   // WRONG: most wrong pixels for a picture to count
+  const V = PICTURES.length;
+  const words = new Int32Array(24 * 32);            // bitplanes of the current image
+  const sim = new Int32Array(9 * 32);               // planes the scorer compares
+  const tone = new Int32Array(32);                  // light or dark, packed like `words`
+  const rows = new Int32Array(32);                  // light or dark, one grid row per entry
+  const pts = new Float64Array(4);                  // clustering, symmetry, shape, patch
+  const M = { near: 0, lr: 0, tb: 0, shape: 0, light: false, tilt: 0 };
+  const B = { pts: 0, kind: 0, x: 0, y: 0, pic: 0, inv: 0, err: 0, s: 0 };   // best patch; kind 1 picture, 2 mirrored
   const halls = new Map();
 
   const fmix = x => {
@@ -302,11 +422,13 @@ function createEngine() {
     x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
     return Math.imul((x + (x >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24;
   };
+  const points = p => p > 0 ? Math.max(0, -10 * Math.log10(p)) : 3000;
 
-  // The exhibit number goes through a 4-round Feistel network, which is a bijection
-  // on 64 bits. An 8x8 one-bit image is exactly those 64 bits, so every possible one
-  // has exactly one ID. Larger images continue the stream with sfc32.
-  function generate(h, hi, lo, n) {
+  // Addresses. The first 64 bits go through a 4-round Feistel network, which is reversible.
+  // The rest of the image is an sfc32 stream grown from those scrambled bits, XORed with
+  // the rest of the address, which is empty for the short addresses a scan walks through.
+  // So every possible image has an address, and locate() works it out from the pixels.
+  function generate(h, hi, lo, n, tail) {
     let L = hi | 0, R = lo | 0;
     L ^= fmix((R + h.salt) | 0);
     R ^= fmix((L + 0x9e3779b9) | 0);
@@ -324,26 +446,93 @@ function createEngine() {
       c = (c + t) | 0;
       if (i > 1) words[i] = t;
     }
+    if (tail) for (let i = Math.min(tail.length, n - 2) - 1; i >= 0; i--) words[i + 2] ^= tail[i];
+  }
+  function locate(h) {                     // the address of the image in `words`
+    const n = h.genWords, want = words.slice(0, n).map(w => w & h.full), tail = new Int32Array(n - 2);
+    let L = want[0], R = want[1], used = 0;
+    R ^= fmix((L + 0xdaa66d2b) | 0);
+    L ^= fmix((R + 0x3c6ef372) | 0);
+    R ^= fmix((L + 0x9e3779b9) | 0);
+    L ^= fmix((R + h.salt) | 0);
+    generate(h, L, R, n);
+    for (let i = 2; i < n; i++) if ((tail[i - 2] = (words[i] ^ want[i]) & h.full) !== 0) used = i - 1;
+    words.set(want);
+    return { hi: L >>> 0, lo: R >>> 0, tail: used ? tail.slice(0, used) : null };
   }
 
-  // Shapes the detector looks for, on a unit square. Halves are handled separately.
+  /* ---------- odds ---------- */
+  // Exact odds, in points, that n independent draws from `pmf` add up to s or less, for every s.
+  function odds(pmf, n) {
+    const mul = (a, b) => {
+      const o = new Float64Array(a.length + b.length - 1);
+      for (let i = 0; i < a.length; i++) if (a[i]) for (let j = 0; j < b.length; j++) o[i + j] += a[i] * b[j];
+      return o;
+    };
+    let r = Float64Array.of(1), p = Float64Array.from(pmf), sum = 0;
+    for (; n; n >>= 1) { if (n & 1) r = mul(r, p); if (n > 1) p = mul(p, p); }
+    return r.map(v => points(sum += v));
+  }
+  const spread = (levels, size, gap) => {  // how often each total difference turns up
+    const out = new Float64Array(size), all = levels ** 4;
+    for (let i = 0; i < all; i++) out[gap(i % levels, (i / levels | 0) % levels, (i / levels ** 2 | 0) % levels, i / levels ** 3 | 0)] += 1 / all;
+    return out;
+  };
+  const dist = Math.abs;
+
+  /* ---------- the catalog index ---------- */
+  // With at most 7 wrong pixels in 64, one of the four pairs of rows has at most one. So each
+  // 16-bit row pair points straight at the pictures it nearly fits, and most patches point
+  // at nothing. On an 8x8 grid there is only one patch, so pictures also get room to shift.
+  function buildBank(roomy) {
+    const lo = [], hi = [], pic = [], at = [];
+    PICTURES.forEach((p, i) => {
+      const r = p.rows.map(b => { let v = 0; for (let x = 0; x < 8; x++) if (b & 128 >> x) v |= 1 << x; return v; });
+      const any = r.reduce((a, b) => a | b, 0);
+      for (const dy of roomy ? [0, -1, 1] : [0]) for (const dx of roomy ? [0, -1, 1] : [0]) {
+        if ((dx < 0 && any & 1) || (dx > 0 && any & 128) || (dy < 0 && r[0]) || (dy > 0 && r[7])) continue;
+        const s = r.map((_, y) => { const v = r[y - dy] || 0; return dx > 0 ? v << 1 : v >> -dx; });
+        lo.push(s[0] | s[1] << 8 | s[2] << 16 | s[3] << 24);
+        hi.push(s[4] | s[5] << 8 | s[6] << 16 | s[7] << 24);
+        pic.push(i); at.push([dx, dy]);
+      }
+    });
+    const n = pic.length, b = { n, lo: Int32Array.from([...lo, ...lo.map(v => ~v)]), hi: Int32Array.from([...hi, ...hi.map(v => ~v)]),
+      pic: Uint8Array.from([...pic, ...pic]), at, flag: new Uint8Array(65536), head: new Int32Array(4 * 65536), item: null };
+    const near = f => {                    // every row pair within one pixel of each picture, and of its negative
+      for (let s = 0; s < 2 * n; s++) for (let k = 0; k < 4; k++) {
+        const v = ((k < 2 ? b.lo : b.hi)[s] >>> (k & 1) * 16) & 0xffff;
+        f(k, v, s);
+        for (let j = 0; j < 16; j++) f(k, v ^ 1 << j, s);
+      }
+    };
+    const count = new Int32Array(4 * 65536);
+    near((k, v) => { count[k << 16 | v]++; b.flag[v] |= 1 << k; });
+    let sum = 0;
+    for (let i = 0; i < count.length; i++) { b.head[i] = sum << 10 | count[i]; sum += count[i]; count[i] = b.head[i] >>> 10; }
+    b.item = new Uint16Array(sum);
+    near((k, v, s) => { b.item[count[k << 16 | v]++] = s; });
+    return b;
+  }
+  const banks = [null, null];
+  const bankFor = N => banks[N === 8 ? 1 : 0] || (banks[N === 8 ? 1 : 0] = buildBank(N === 8));
+
+  // Large shapes, on a unit square. The two halves are handled separately.
   const SHAPES = [
     (x, y) => Math.hypot(x - 0.5, y - 0.5) < 0.31,
     (x, y) => { const r = Math.hypot(x - 0.5, y - 0.5); return (r > 0.27 && r < 0.47) || r < 0.1; },
-    (x, y) => (Math.abs(Math.abs(x - 0.5) - 0.19) < 0.075 && Math.abs(y - 0.36) < 0.13) ||
-              (Math.abs(x - 0.5) < 0.25 && Math.abs(y - 0.72) < 0.07),
+    (x, y) => !((Math.abs(Math.abs(x - 0.5) - 0.19) < 0.075 && Math.abs(y - 0.36) < 0.13) ||
+                (Math.abs(x - 0.5) < 0.25 && Math.abs(y - 0.72) < 0.07)),
   ];
 
   function hall(N, pal) {
     const key = N + pal;
     let h = halls.get(key);
     if (h) return h;
-    const rpw = Math.floor(32 / N), W = N / rpw, P = PALETTES[pal];
-    h = { key, N, pal, rpw, W, n: N * N, P, scanWords: P.scan * W, genWords: P.gen * W,
-          salt: fmix(N * 2654435 + pal.charCodeAt(0) * 40503), full: N === 24 ? 0xffffff : -1,
-          mH: 0, mH2: 0, mL: 0, mV: new Int32Array(W), mV2: new Int32Array(W),
-          shapes: SHAPES.map(() => new Int32Array(W)), frac: null,
-          mean: new Float64Array(NF), sd: new Float64Array(NF), skew: 0, solidMean: 0, solidSd: 1 };
+    const rpw = Math.floor(32 / N), W = N / rpw, P = PALETTES[pal], n = N * N, patches = (N - 7) ** 2, bank = bankFor(N);
+    h = { key, N, pal, rpw, W, n, P, bank, patches, scanWords: P.scan * W, genWords: P.gen * W,
+          salt: fmix(N * 2654435 + pal.charCodeAt(0) * 40503), full: N === 24 ? 0xffffff : -1, row: N === 32 ? -1 : (1 << N) - 1,
+          mH: 0, mH2: 0, mL: 0, mV: new Int32Array(W), mV2: new Int32Array(W), shapes: SHAPES.map(() => new Int32Array(W)), cluster: CLUSTER[key] };
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const k = Math.floor(y / rpw), bit = 1 << ((y % rpw) * N + x);
       if (k === 0) { if (x < N - 1) h.mH |= bit; if (x < N - 2) h.mH2 |= bit; if (x < N / 2) h.mL |= bit; }
@@ -351,172 +540,254 @@ function createEngine() {
       if (y < N - 2) h.mV2[k] |= bit;
       SHAPES.forEach((f, i) => { if (f((x + 0.5) / N, (y + 0.5) / N)) h.shapes[i][k] |= bit; });
     }
-    h.frac = h.shapes.map(m => m.reduce((s, w) => s + pop(w), 0) / h.n);
-    calibrate(h);
+    // which of a patch's four row pairs can start at row y without the patch leaving the grid
+    h.fits = Uint8Array.from({ length: N - 1 }, (_, y) => [0, 1, 2, 3].reduce((m, k) => y - 2 * k >= 0 && y - 2 * k <= N - 8 ? m | 1 << k : m, 0));
+    const L = P.levels, less = by => v => Math.max(0, v - 10 * Math.log10(by));   // charge for the number of guesses
+    h.one = odds(spread(L, L, (a, b) => dist(a - b)), n / 2 * P.parts).map(less(3));
+    h.two = odds(spread(L, 4 * L - 3, (a, b, c, d) => dist(a - b) + dist(c - d) + dist(a - c) + dist(b - d)), n / 4 * P.parts).map(less(3));
+    h.fit = odds([0.5, 0.5], n).map(less(10));
+    h.pic = odds([0.5, 0.5], 64).slice(0, WRONG + 1).map(less(2 * bank.n * patches));
+    h.mir = odds([0.5, 0.5], 32).slice(0, 4).map(less(patches));
+    // A pattern spread thinly over a big or colourful grid can be very unlikely and still look like
+    // static. These factors, set by eye from sheets of finds, turn such patterns down.
+    const cells = n * P.bits;
+    h.seen = [Math.min(1, 256 / cells), Math.min(1, 12 / Math.sqrt(cells)), Math.min(1, 14 / N) * (P.parts > 1 ? 0.6 : 1), 1];
+    h.charge = h.seen[0] === 1 ? 5 : 0;    // the price of having several separate ways to stand out
+    h.cap = Math.min(999, cells * 10 * Math.log10(2));   // nothing is rarer than one image out of all there are
     halls.set(key, h);
     return h;
   }
 
-  function derive(h) {
-    const W = h.W, full = h.full;
-    if (h.pal === 'M' || h.pal === 'R') {
-      for (let i = 0; i < h.scanWords; i++) sim[i] = words[i] & full;
-      return;
+  /* ---------- the scorer ---------- */
+  function derive(h) {                     // raw planes -> compared planes, light-dark plane, rows
+    const W = h.W, full = h.full, N = h.N, pal = h.pal;
+    if (pal === 'M') for (let k = 0; k < W; k++) tone[k] = sim[k] = words[k] & full;
+    else if (pal === 'R') {
+      for (let i = 0; i < 4 * W; i++) sim[i] = words[i] & full;
+      for (let k = 0; k < W; k++) { const i = sim[k], g = sim[2 * W + k]; tone[k] = (i & (sim[W + k] | g)) | (g & sim[3 * W + k] & ~i); }
+    } else {
+      const ch = pal === 'G' ? 1 : 3;      // levels 0-3 as three "at least" planes
+      for (let c = 0; c < ch; c++) for (let k = 0; k < W; k++) {
+        const p1 = words[c * W + k] & full, p0 = words[(ch + c) * W + k] & full, o = c * 3 * W + k;
+        sim[o] = p1 | p0; sim[o + W] = p1; sim[o + 2 * W] = p1 & p0;
+      }
+      if (ch === 1) for (let k = 0; k < W; k++) tone[k] = sim[W + k];
+      else for (let k = 0; k < W; k++) {   // brighter than mid-grey, judged on the same six bits
+        const r = words[k], g = words[W + k], b = words[2 * W + k], r0 = words[3 * W + k], g0 = words[4 * W + k], b0 = words[5 * W + k];
+        const out = ~(r ^ g0) & (r ^ g), mix = b ^ b0;   // red and the lower green bit outvote the top green bit
+        tone[k] = ((out & ((mix & r0) | (~mix & b))) | (~out & g)) & full;
+      }
     }
-    const ch = h.pal === 'G' ? 1 : 3;      // levels 0-3 as three "at least" planes
-    for (let c = 0; c < ch; c++) for (let k = 0; k < W; k++) {
-      const p1 = words[c * W + k] & full, p0 = words[(ch + c) * W + k] & full, o = c * 3 * W + k;
-      sim[o] = p1 | p0; sim[o + W] = p1; sim[o + 2 * W] = p1 & p0;
-    }
+    if (h.rpw === 1) for (let y = 0; y < N; y++) rows[y] = tone[y];
+    else if (h.rpw === 2) for (let k = 0; k < 8; k++) { rows[2 * k] = tone[k] & 0xffff; rows[2 * k + 1] = tone[k] >>> 16; }
+    else for (let y = 0; y < 8; y++) rows[y] = (tone[y >> 2] >>> (y & 3) * 8) & 255;
   }
 
+  // The whole grid: clustering, symmetry, large shapes. Small functions with few live variables run
+  // much faster here than one long one. Popcounts stop half way, at counts per 4 bits, so that
+  // several can be added before the last steps.
+  const nib = x => { x -= (x >>> 1) & 0x55555555; return (x & 0x33333333) + ((x >>> 2) & 0x33333333); };
+  const add8 = x => Math.imul((x & 0x0f0f0f0f) + ((x >>> 4) & 0x0f0f0f0f), 0x01010101) >>> 24;
+  const S = new Int32Array(9);             // across, down, diagonal, two apart, left-right, top-bottom, light, light left, light top
+  const fits = new Int32Array(3);          // pixels that disagree with each large shape
+
+  function neighbors(h, o) {               // differences within one plane
+    const W = h.W, rpw = h.rpw, mH = h.mH, mH2 = h.mH2, mV = h.mV, mV2 = h.mV2;
+    let H = 0, V = 0, D = 0, T = 0;
+    for (let k = 0; k < W; k++) {
+      const w = sim[o + k], nx = k + 1 < W ? sim[o + k + 1] : 0;
+      let d = nx, e = 0;                   // one row down, two rows down
+      if (rpw === 2) { d = (w >>> 16) | (nx << 16); e = nx; }
+      else if (rpw === 1) e = k + 2 < W ? sim[o + k + 2] : 0;
+      else { d = (w >>> 8) | (nx << 24); e = (w >>> 16) | (nx << 16); }
+      const v = mV[k], s = w >>> 1;
+      H += add8(nib((w ^ s) & mH)); V += add8(nib((w ^ d) & v));
+      D += add8(nib((w ^ (d >>> 1)) & mH & v) + nib((s ^ d) & mH & v));
+      T += add8(nib((w ^ (w >>> 2)) & mH2) + nib((w ^ e) & mV2[k]));
+    }
+    S[0] += H; S[1] += V; S[2] += D; S[3] += T;
+  }
+  function mirrored(h, o) {
+    const W = h.W, rpw = h.rpw, half = W >> 1, top = o + W - 1;
+    let L = 0, T = 0;
+    for (let k = 0; k < W; k++) {
+      const w = sim[o + k];
+      let r = ((w >>> 1) & 0x55555555) | ((w & 0x55555555) << 1);   // each row reversed
+      r = ((r >>> 2) & 0x33333333) | ((r & 0x33333333) << 2);
+      r = ((r >>> 4) & 0x0f0f0f0f) | ((r & 0x0f0f0f0f) << 4);
+      if (rpw < 4) r = ((r >>> 8) & 0x00ff00ff) | ((r & 0x00ff00ff) << 8);
+      if (rpw === 1) { r = (r >>> 16) | (r << 16); if (h.N === 24) r >>>= 8; }
+      L += add8(nib(w ^ r));
+    }
+    for (let k = 0; k < half; k++) {
+      let m = sim[top - k];
+      if (rpw === 2) m = (m >>> 16) | (m << 16);
+      else if (rpw === 4) { m = ((m >>> 8) & 0x00ff00ff) | ((m & 0x00ff00ff) << 8); m = (m >>> 16) | (m << 16); }
+      T += add8(nib(sim[o + k] ^ m));
+    }
+    S[4] += L; S[5] += T;
+  }
+  function solidity(h) {                   // pixels whose whole 3x3 neighbourhood is one tone
+    const N = h.N, full = h.row;
+    let a = rows[0], b = rows[1], solid = 0;
+    for (let y = 2; y < N; y++) {
+      const c = rows[y];
+      let on = a & b & c, off = ~(a | b | c) & full;
+      on &= (on >>> 1) & (on >>> 2); off &= (off >>> 1) & (off >>> 2);
+      solid += add8(nib(on | off));
+      a = b; b = c;
+    }
+    return solid;
+  }
+  function tones(h) {
+    const W = h.W, mL = h.mL, half = W >> 1;
+    let t = 0, l = 0, p = 0;
+    for (let k = 0; k < W; k++) {
+      const w = tone[k], c = add8(nib(w));
+      t += c; l += add8(nib(w & mL));
+      if (k < half) p += c;
+    }
+    S[6] = t; S[7] = l; S[8] = p;
+  }
+  function shapely(h, i) {
+    const m = h.shapes[i], W = h.W;
+    let c = 0;
+    for (let k = 0; k < W; k++) c += add8(nib(tone[k] ^ m[k]));
+    fits[i] = c;
+  }
   function measure(h) {
     derive(h);
-    const W = h.W, N = h.N, rpw = h.rpw, mH = h.mH, mH2 = h.mH2, mL = h.mL, mV = h.mV, mV2 = h.mV2;
-    const s0 = h.shapes[0], s1 = h.shapes[1], s2 = h.shapes[2], planes = h.P.sim, lum = h.P.lum, half = W >> 1;
-    let H = 0, V = 0, D = 0, L2 = 0, LR = 0, TB = 0, t0 = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0;
-    for (let p = 0, o = 0; p < planes; p++, o += W) {
-      let tot = 0, top = 0, left = 0, a = 0, b = 0, c = 0;
-      for (let k = 0; k < W; k++) {
-        const w = sim[o + k], nx = k + 1 < W ? sim[o + k + 1] : 0;
-        let d, d2, m = sim[o + W - 1 - k];               // one row down, two rows down, top-bottom partner
-        let r = ((w >>> 1) & 0x55555555) | ((w & 0x55555555) << 1);   // each row reversed
-        r = ((r >>> 2) & 0x33333333) | ((r & 0x33333333) << 2);
-        r = ((r >>> 4) & 0x0f0f0f0f) | ((r & 0x0f0f0f0f) << 4);
-        if (rpw === 1) {
-          d = nx; d2 = k + 2 < W ? sim[o + k + 2] : 0;
-          r = ((r >>> 8) & 0x00ff00ff) | ((r & 0x00ff00ff) << 8);
-          r = (r >>> 16) | (r << 16);
-          if (N === 24) r >>>= 8;
-        } else if (rpw === 2) {
-          d = (w >>> 16) | (nx << 16); d2 = nx;
-          r = ((r >>> 8) & 0x00ff00ff) | ((r & 0x00ff00ff) << 8);
-          m = (m >>> 16) | (m << 16);
-        } else {
-          d = (w >>> 8) | (nx << 24); d2 = (w >>> 16) | (nx << 16);
-          m = ((m >>> 8) & 0x00ff00ff) | ((m & 0x00ff00ff) << 8);
-          m = (m >>> 16) | (m << 16);
+    const n = h.n, mid = n / 2, planes = h.P.sim, W = h.W;
+    S.fill(0);
+    for (let p = 0; p < planes; p++) { neighbors(h, p * W); mirrored(h, p * W); }
+    const near = S[0] + S[1], LR = S[4] >> 1, TB = S[5];
+    tones(h);
+    for (let i = 0; i < 3; i++) shapely(h, i);
+    // more than half the pixels disagreeing means the shape's negative fits better
+    const e = mid - 2 * S[7] + S[6], f = mid - 2 * S[8] + S[6];
+    let best = fits[0], which = 0;
+    if (dist(fits[1] - mid) > dist(best - mid)) { best = fits[1]; which = 1; }
+    if (dist(fits[2] - mid) > dist(best - mid)) { best = fits[2]; which = 2; }
+    if (dist(e - mid) > dist(best - mid)) { best = e; which = 3; }
+    if (dist(f - mid) > dist(best - mid)) { best = f; which = 4; }
+    M.shape = which; M.light = best < mid;
+    M.near = near; M.tilt = S[1] - S[0]; M.lr = LR; M.tb = TB;
+
+    const q = h.cluster, zc = Math.max(-0.5, (5 * solidity(h) - near - 0.7 * S[2] - 0.5 * S[3] - q[0]) / q[1]);
+    pts[0] = Math.max(0, q[2] + zc * (q[3] + zc * q[4]));
+    pts[1] = Math.max(h.one[LR], h.one[TB], h.two[LR + TB]);
+    pts[2] = h.fit[Math.min(best, n - best)];
+  }
+
+  const patchLo = (x, y) => ((rows[y] >>> x) & 255) | ((rows[y + 1] >>> x) & 255) << 8 | ((rows[y + 2] >>> x) & 255) << 16 | (rows[y + 3] >>> x) << 24;
+
+  // Clustering of one 8x8 patch, by the same rule as a whole 8x8 grid.
+  function blob8(lo, hi) {
+    const d = (lo >>> 8) | (hi << 24), e = hi >>> 8, d2 = (lo >>> 16) | (hi << 16), e2 = hi >>> 16;
+    const near = pop((lo ^ (lo >>> 1)) & 0x7f7f7f7f) + pop((hi ^ (hi >>> 1)) & 0x7f7f7f7f) + pop(lo ^ d) + pop((hi ^ e) & 0xffffff);
+    const diag = pop((lo ^ (d >>> 1)) & 0x7f7f7f7f) + pop(((lo >>> 1) ^ d) & 0x7f7f7f7f) + pop((hi ^ (e >>> 1)) & 0x7f7f7f) + pop(((hi >>> 1) ^ e) & 0x7f7f7f);
+    const two = pop((lo ^ (lo >>> 2)) & 0x3f3f3f3f) + pop((hi ^ (hi >>> 2)) & 0x3f3f3f3f) + pop(lo ^ d2) + pop((hi ^ e2) & 0xffff);
+    let a = lo & d & d2, b = ~(lo | d | d2), f = hi & e & e2, g = ~(hi | e | e2);
+    a &= (a >>> 1) & (a >>> 2) & 0x3f3f3f3f; b &= (b >>> 1) & (b >>> 2) & 0x3f3f3f3f;
+    f &= (f >>> 1) & (f >>> 2) & 0x3f3f; g &= (g >>> 1) & (g >>> 2) & 0x3f3f;
+    const q = CLUSTER['8M'], zc = Math.max(-0.5, (5 * (pop(a | b) + pop(f | g)) - near - 0.7 * diag - 0.5 * two - q[0]) / q[1]);
+    return Math.max(0, q[2] + zc * (q[3] + zc * q[4]));
+  }
+
+  // Search every 8x8 patch for pictures. `need` holds the wrong-pixel count each picture still
+  // has to beat; the return value says whether this image beat any. `list` collects all sightings.
+  // At most 7 wrong pixels also means at most 3 in the upper or the lower half of the patch, and
+  // in that half one row pair has at most one. So a row pair that nearly fits only earns a look
+  // at the rest of its half, and one candidate in a hundred earns a look at the whole patch.
+  const pair = new Int32Array(31 * 25), queue = new Int32Array(31 * 25);
+  function pictures(h, need, list) {
+    const N = h.N, span = N - 7, bank = h.bank, flag = bank.flag, head = bank.head, item = bank.item, bl = bank.lo, bh = bank.hi;
+    let q = 0, i = 0;
+    for (let y = 0; y < N - 1; y++) {
+      const fits = h.fits[y];
+      let a = rows[y], b = rows[y + 1];
+      for (const end = i + span; i < end; i++, a >>>= 1, b >>>= 1) {
+        const v = (a & 255) | (b & 255) << 8;
+        pair[i] = v;
+        queue[q] = i;                      // overwritten next time round unless some picture is near
+        q += ((flag[v] & fits) + 15) >> 4;
+      }
+    }
+    let best = WRONG + 1, news = false;
+    for (let j = 0; j < q; j++) {
+      const at = queue[j], v = pair[at], y = at / span | 0;
+      for (let f = flag[v] & h.fits[y]; f; f &= f - 1) {
+        const k = 31 - Math.clz32(f & -f), upper = k < 2, g = head[k << 16 | v];
+        const half = k & 1 ? pair[at - 2 * span] | v << 16 : v | pair[at + 2 * span] << 16, ref = upper ? bl : bh;
+        for (let i = g >>> 10, end = i + (g & 1023); i < end; i++) {
+          const s = item[i], part = pop(half ^ ref[s]);
+          if (part > 3) continue;
+          const top = at - 2 * k * span, other = upper ? top + 4 * span : top;
+          const wrong = part + pop((pair[other] | pair[other + 2 * span] << 16) ^ (upper ? bh : bl)[s]);
+          if (wrong > WRONG) continue;
+          const x = top % span, t = top / span | 0, pic = bank.pic[s], inv = s >= bank.n ? 1 : 0;
+          if (wrong < best) { best = wrong; B.kind = 1; B.x = x; B.y = t; B.pic = pic; B.inv = inv; B.err = wrong; B.s = s; B.pts = h.pic[wrong]; }
+          if (need && wrong < need[pic]) { need[pic] = wrong; news = true; }
+          if (list && !list.some(l => l.s === s && l.x === x && l.y === t)) list.push({ s, pic, inv, x, y: t, err: wrong });
         }
-        const v = mV[k], hv = mH & v;
-        H += pop((w ^ (w >>> 1)) & mH);
-        V += pop((w ^ d) & v);
-        D += pop((w ^ (d >>> 1)) & hv) + pop(((w >>> 1) ^ d) & hv);
-        L2 += pop((w ^ (w >>> 2)) & mH2) + pop((w ^ d2) & mV2[k]);
-        LR += pop(w ^ r);
-        const on = pop(w);
-        tot += on;
-        if (k < half) { TB += pop(w ^ m); top += on; }
-        left += pop(w & mL);
-        a += pop(w & s0[k]); b += pop(w & s1[k]); c += pop(w & s2[k]);
       }
-      const l = lum[p];
-      t0 += l * (a - h.frac[0] * tot); t1 += l * (b - h.frac[1] * tot); t2 += l * (c - h.frac[2] * tot);
-      t3 += l * (left - tot / 2); t4 += l * (top - tot / 2);
     }
-    // differences are negated so that a larger feature always means more structure
-    F[0] = -H; F[1] = -V; F[2] = -D; F[3] = -L2; F[4] = -LR / 2; F[5] = -TB;
-    F[6] = t0; F[7] = t1; F[8] = t2; F[9] = t3; F[10] = t4;
-    F[11] = -(H + V + 0.7 * D + 0.5 * L2);
+    return news;
   }
 
-  const z = (h, f) => (F[f] - h.mean[f]) / h.sd[f];
-
-  // Learn what plain static looks like in this hall from a fixed set of exhibits,
-  // so every copy of the engine on every device gets the same scale.
-  function calibrate(h) {
-    const S = 8192, sum = new Float64Array(NF), sq = new Float64Array(NF);
-    let cube = 0, s1 = 0, s2 = 0;
-    for (let i = 0; i < S; i++) {
-      generate(h, 0x0ca11b8, i, h.scanWords); measure(h);
-      for (let f = 0; f < NF; f++) { sum[f] += F[f]; sq[f] += F[f] * F[f]; }
-      cube += F[11] ** 3;
-      if (i < 2048) { trace(h); s1 += form.solid; s2 += form.solid * form.solid; }
+  // Search every 8x8 patch for left-right symmetry, all columns at once: bit x of each word
+  // is the patch starting at column x. Keeps patches with at most 3 of 32 pairs broken.
+  const S0 = new Int32Array(32), S1 = new Int32Array(32), S2 = new Int32Array(32);
+  function mirrors(h) {
+    const N = h.N, span = N - 7, none = ~((1 << span) - 1);
+    for (let y = 0; y < N; y++) {
+      const r = rows[y], a = r ^ (r >>> 7), b = (r ^ (r >>> 5)) >>> 1, c = (r ^ (r >>> 3)) >>> 2, d = (r ^ (r >>> 1)) >>> 3;
+      const p = a ^ b, q = c ^ d, ab = a & b, cd = c & d;
+      S0[y] = p ^ q; S1[y] = (ab ^ cd) | (p & q); S2[y] = ab & cd;       // broken pairs in this row, 0 to 4
     }
-    for (let f = 0; f < NF; f++) {
-      const m = h.mean[f] = sum[f] / S;
-      h.sd[f] = Math.sqrt(Math.max(1e-9, sq[f] / S - m * m));
-    }
-    const m = h.mean[11], s = h.sd[11];
-    h.skew = Math.max(0.01, (cube / S - 3 * m * s * s - m * m * m) / (s * s * s));
-    h.solidMean = s1 / 2048;
-    h.solidSd = Math.sqrt(s2 / 2048 - h.solidMean ** 2);
-  }
-
-  // Flood-fill the figure (whatever differs from the border's main tone): its largest
-  // blob, how solid that blob is, and the largest pocket of background it seals off.
-  function trace(h) {
-    const N = h.N, n = h.n, W = h.W, rpw = h.rpw, lum = h.P.lum, planes = h.P.sim;
-    let mean = 0;
-    if (planes === 1) for (let i = 0; i < n; i++) mask[i] = (sim[(i / N | 0) / rpw | 0] >>> ((i / N | 0) % rpw * N + i % N)) & 1;
-    else {
-      for (let p = 0; p < planes; p++) for (let k = 0; k < W; k++) mean += lum[p] * pop(sim[p * W + k]);
-      mean /= n;
-      for (let i = 0; i < n; i++) {
-        const y = i / N | 0, k = y / rpw | 0, s = y % rpw * N + i % N;
-        let l = 0;
-        for (let p = 0; p < planes; p++) if ((sim[p * W + k] >>> s) & 1) l += lum[p];
-        mask[i] = l > mean ? 1 : 0;
+    for (let y = 0; y < span; y++) {
+      let n0 = 0, n1 = 0, over = none;
+      for (let i = y; i < y + 8 && over !== -1; i++) {
+        const s0 = S0[i], s1 = S1[i], c0 = n0 & s0, t = n1 ^ s1;
+        n0 ^= s0;
+        over |= (n1 & s1) | (t & c0) | S2[i];
+        n1 = t ^ c0;
       }
-    }
-    let rim = 0;
-    for (let i = 0; i < N; i++) rim += mask[i] + mask[n - 1 - i];
-    for (let y = 1; y < N - 1; y++) rim += mask[y * N] + mask[y * N + N - 1];
-    const ground = rim > 2 * N - 2 ? 1 : 0;
-    form.blob = form.pocket = form.solid = 0;
-    seen.fill(0, 0, n);
-    for (let i = 0; i < n; i++) {
-      if (seen[i]) continue;
-      const v = mask[i];
-      let sp = 0, size = 0, x0 = N, x1 = 0, y0 = N, y1 = 0;
-      stack[sp++] = i; seen[i] = 1;
-      while (sp) {
-        const j = stack[--sp], x = j % N, y = j / N | 0;
-        size++;
-        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-        if (x > 0 && !seen[j - 1] && mask[j - 1] === v) { seen[j - 1] = 1; stack[sp++] = j - 1; }
-        if (x < N - 1 && !seen[j + 1] && mask[j + 1] === v) { seen[j + 1] = 1; stack[sp++] = j + 1; }
-        if (y > 0 && !seen[j - N] && mask[j - N] === v) { seen[j - N] = 1; stack[sp++] = j - N; }
-        if (y < N - 1 && !seen[j + N] && mask[j + N] === v) { seen[j + N] = 1; stack[sp++] = j + N; }
+      for (let left = ~over; left; left &= left - 1) {
+        const x = 31 - Math.clz32(left & -left), m = ((n0 >>> x) & 1) + 2 * ((n1 >>> x) & 1);
+        // the halves repeat each other, so their clustering is only half as surprising
+        const s = h.mir[m] + blob8(patchLo(x, y), patchLo(x, y + 4)) / 2 - 8;
+        if (s > B.pts) { B.pts = s; B.kind = 2; B.x = x; B.y = y; B.err = m; }
       }
-      if (v !== ground) {
-        if (size > form.blob) { form.blob = size; form.solid = size * size / ((x1 - x0 + 1) * (y1 - y0 + 1)) / n; }
-      } else if (size > form.pocket && x0 > 0 && y0 > 0 && x1 < N - 1 && y1 < N - 1) form.pocket = size;
     }
   }
 
-  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-  const formBonus = h => clamp((form.solid - h.solidMean) / h.solidSd * 1.6, 0, 7) + clamp((form.pocket - 3) / h.n * 80, 0, 3);
-
-  // Score the image in `words`. The three traits combine as a cubic mean, so one strong
-  // trait beats three faint ones. From 30 points up, solid form adds as much as 10.
-  function score(h, w) {
+  // Score the image in `words`. Clustering and shape describe the same masses, so the stronger
+  // one counts; that, symmetry and the best patch then add like the sides of a box.
+  let news = false;
+  function score(h, w, need) {
     measure(h);
-    const g = h.skew, q = 1 + g * z(h, 11) / 2;           // straighten the lopsided tail
-    zs[0] = q > 0 ? 6 / g * (Math.cbrt(q) - 1) + g / 6 : -9;
-    const lr = z(h, 4), tb = z(h, 5);
-    zs[1] = Math.max(lr, tb, (lr + tb) * Math.SQRT1_2) - 0.15;
-    let s = 0;
-    for (let f = 6; f < 11; f++) { const a = Math.abs(z(h, f)); if (a > s) s = a; }
-    zs[2] = s - 0.3;                                      // small charge for having five guesses
-    let sum = 0;
-    for (let i = 0; i < 3; i++) { const v = zs[i] * w[i] * GAIN[i]; if (v > 0) sum += v * v * v; }
-    const base = 10 * Math.cbrt(sum);
-    if (base <= 30) return base;
-    trace(h);
-    return Math.min(100, base + formBonus(h) * clamp((base - 30) / 10, 0, 1));
+    B.pts = B.kind = 0;
+    news = pictures(h, need, null);
+    if (h.N > 8) mirrors(h);
+    pts[3] = B.pts;
+    const v = h.seen, a = Math.max(pts[0] * v[0] * w[0], pts[2] * v[2] * w[2]), b = pts[1] * v[1] * w[1], c = pts[3] * w[3];
+    return Math.max(0, Math.min(h.cap, Math.sqrt(a * a + b * b + c * c) - h.charge));
   }
 
-  // Scan `count` exhibits from (hi, lo). Only numbers come back: pixels are redrawn from IDs.
-  function scan(h, hi, lo, count, cutoff, stop, w, hist) {
+  // Scan `count` exhibits from (hi, lo). Only numbers come back: pixels are redrawn from addresses.
+  function scan(h, hi, lo, count, cutoff, stop, w, hist, need) {
     hi |= 0; lo |= 0;
-    const res = { n: 0, hitCount: 0, hits: [], best: null };
+    need = Uint8Array.from(need);          // a private copy, because score() ticks off what it finds
+    const res = { n: 0, hitCount: 0, hits: [], best: null, cat: [] };
     let bs = -1, bhi = 0, blo = 0;
-    const need = h.scanWords, hits = res.hits;
+    const size = h.scanWords, hits = res.hits;
     while (res.n < count) {
-      generate(h, hi, lo, need);
-      const s = score(h, w);
+      generate(h, hi, lo, size, null);
+      const s = score(h, w, need);
       hist[Math.min(BINS - 1, s / BIN | 0)]++;
       res.n++;
+      if (news) res.cat.push({ hi: hi >>> 0, lo: lo >>> 0 });
       if (s > bs) { bs = s; bhi = hi; blo = lo; }
       if (s >= cutoff) {
         res.hitCount++;
@@ -535,33 +806,65 @@ function createEngine() {
     return res;
   }
 
-  // Everything the inspector shows about one exhibit. Leaves all its planes in `words`.
-  function analyze(h, hi, lo, w) {
-    generate(h, hi, lo, h.genWords);
-    const s = score(h, w);
-    trace(h);
-    const lr = z(h, 4), tb = z(h, 5), planes = h.P.sim;
-    let f = 6;
-    for (let i = 7; i < 11; i++) if (Math.abs(z(h, i)) > Math.abs(z(h, f))) f = i;
-    const bright = F[f] > 0, tilt = z(h, 0) - z(h, 1);
-    const names = [
-      tilt > 2.5 ? 'Horizontal bands' : tilt < -2.5 ? 'Vertical streaks' : 'Cluster blob',
-      lr > 2 && tb > 2 && (lr + tb) * Math.SQRT1_2 > Math.max(lr, tb) ? 'Double symmetry' : lr >= tb ? 'Mirror symmetry' : 'Reflection',
-      f === 6 ? (bright ? 'Bright core' : 'Dark core') : f === 7 ? 'Eye' : f === 8 ? 'Face' : f === 9 ? 'Contrast pair' : 'Horizon',
-    ];
-    const pull = [0, 1, 2].map(i => zs[i] * w[i] * GAIN[i]), order = [0, 1, 2].sort((a, b) => pull[b] - pull[a]);
-    let trait = 'Static';
-    if (pull[order[0]] >= 2.5) {
-      trait = names[order[0]];
-      if (pull[order[1]] >= 2.8 && names[order[1]] !== 'Cluster blob') trait += ' + ' + names[order[1]].toLowerCase();
+  // Flood-fill the light-dark image: the largest mass standing out from the border's tone,
+  // and the largest pocket of background sealed inside it. `cells` marks the mass.
+  function mass(h) {
+    const N = h.N, n = h.n, at = i => (rows[i / N | 0] >>> i % N) & 1, label = new Int16Array(n).fill(-1), sizes = [], open = [];
+    let rim = 0;
+    for (let i = 0; i < N; i++) rim += at(i) + at(n - 1 - i) + (i && i < N - 1 ? at(i * N) + at(i * N + N - 1) : 0);
+    const ground = rim > 2 * N - 2 ? 1 : 0;
+    for (let i = 0; i < n; i++) {
+      if (label[i] >= 0) continue;
+      const v = at(i), id = sizes.length, stack = [i];
+      label[i] = id; sizes.push(0); open.push(false);
+      while (stack.length) {
+        const j = stack.pop(), x = j % N, y = j / N | 0;
+        sizes[id]++;
+        if (!x || !y || x === N - 1 || y === N - 1) open[id] = true;
+        for (const q of [x ? j - 1 : -1, x < N - 1 ? j + 1 : -1, j - N, j + N]) if (q >= 0 && q < n && label[q] < 0 && at(q) === v) { label[q] = id; stack.push(q); }
+      }
+      if (v === ground) { if (!open[id]) open[id] = 'pocket'; } else open[id] = 'mass';
     }
-    return { score: s, z: [zs[0], zs[1], zs[2]], form: formBonus(h), trait, top: order[0],
-             lr: 1 + 2 * F[4] / (planes * h.n), tb: 1 + 2 * F[5] / (planes * h.n),
-             near: 1 + (F[0] + F[1]) / (planes * 2 * h.N * (h.N - 1)),
-             guess: names[2], blob: form.blob, pocket: form.pocket };
+    const top = kind => sizes.reduce((m, s, i) => open[i] === kind && s > (m < 0 ? 0 : sizes[m]) ? i : m, -1), a = top('mass'), b = top('pocket');
+    return { size: a < 0 ? 0 : sizes[a], pocket: b < 0 ? 0 : sizes[b], cells: label.map(l => l === a && a >= 0 ? 1 : 0) };
   }
 
-  // Unpack the planes left by analyze/generate into RGBA pixels.
+  // Everything the inspector shows about the image in `words`.
+  function read(h, w) {
+    const s = score(h, w, null), N = h.N, P = h.P;
+    const ink = M.light ? 'Bright ' : 'Dark ', pair = h.n / 2 * P.parts * (P.levels - 1);
+    const name = [
+      M.tilt > 2.5 * Math.sqrt(N * (N - 1) * P.sim / 2) ? 'Horizontal bands' : M.tilt < -2.5 * Math.sqrt(N * (N - 1) * P.sim / 2) ? 'Vertical streaks' : 'Cluster blob',
+      h.two[M.lr + M.tb] > Math.max(h.one[M.lr], h.one[M.tb]) ? 'Double symmetry' : M.lr <= M.tb ? 'Mirror symmetry' : 'Reflection',
+      [ink + 'core', 'Eye', 'Face', 'Contrast pair', 'Horizon'][M.shape],
+      B.kind === 1 ? PICTURES[B.pic].name : 'Creature',
+    ];
+    const pull = h.seen.map((v, i) => pts[i] * v * w[i]);
+    const plain = B.kind === 1 && B.err <= 3 && w[3] > 0;   // plainly a catalog picture: say so, whatever else is going on
+    const order = [0, 1, 2, 3].sort((a, b) => pull[b] - pull[a]), top = plain ? 3 : order[0];
+    let trait = 'Static', kind = 'static';
+    if (M.near === 0) trait = 'Blank';
+    else if (pull[top] >= 20) {
+      trait = name[top];
+      kind = ['blob', 'symmetry', 'shape', B.kind === 1 ? 'picture' : 'creature'][top];
+      const next = plain ? undefined : order.find(i => i !== top && pull[i] >= 30 && !(top === 2 && i === 0) && !(top === 0 && i === 2 && pull[2] < 40));
+      if (next !== undefined) trait += ' + ' + name[next].toLowerCase().replace(/^(letter) (.)/, (_, a, b) => a + ' ' + b.toUpperCase());
+    }
+    return { score: s, pts: [...pts], trait, kind, top, shape: name[2], shapeId: M.shape, light: M.light,
+             near: 1 - M.near / (2 * N * (N - 1) * P.parts * (P.levels - 1)), lr: 1 - M.lr / pair, tb: 1 - M.tb / pair,
+             axis: h.two[M.lr + M.tb] > Math.max(h.one[M.lr], h.one[M.tb]) ? 3 : M.lr <= M.tb ? 1 : 2, patch: B.kind ? { ...B } : null };
+  }
+  // Is this palette value light? The same rule as the light-dark plane. And is this pixel part of a large shape?
+  function light(pal, v) {
+    if (pal === 'M') return v === 1;
+    if (pal === 'G') return v > 1;
+    if (pal === 'R') return v > 7 ? (v & 6) > 0 : (v & 3) === 3;
+    return 0.299 * (v >> 22 & 3) + 0.587 * (v >> 14 & 3) + 0.114 * (v >> 6 & 3) > 1.5;
+  }
+  const shapeAt = (h, id, x, y) => (h.shapes[id][y / h.rpw | 0] >>> (y % h.rpw * h.N + x) & 1) === 1;
+  function sightings(h) { const list = []; derive(h); pictures(h, null, list); return list; }
+
+  // Unpack the planes in `words` into RGBA pixels.
   function paint(h, out) {
     const { N, W, rpw, pal } = h;
     for (let y = 0, i = 0; y < N; y++) {
@@ -583,9 +886,276 @@ function createEngine() {
       }
     }
   }
-  return { hall, generate, score, scan, analyze, paint, words, BINS, BIN };
+  // The reverse, one pixel at a time. `value` is 0-1, 0-3, 0-15 or 0xRRGGBB.
+  function setPixel(h, x, y, value) {
+    const { W, rpw, N, pal, P } = h, k = y / rpw | 0, bit = 1 << (y % rpw * N + x);
+    for (let p = 0; p < P.gen; p++) {
+      const on = pal === 'C' ? value >>> (23 - (p % 3) * 8 - (p / 3 | 0)) & 1 : value >>> (P.gen - 1 - p) & 1;
+      if (on) words[p * W + k] |= bit; else words[p * W + k] &= ~bit;
+    }
+  }
+  function getPixel(h, x, y) {
+    const { W, rpw, N, pal, P } = h, k = y / rpw | 0, s = y % rpw * N + x;
+    let v = 0;
+    for (let p = 0; p < P.gen; p++) if (words[p * W + k] >>> s & 1) v |= pal === 'C' ? 1 << (23 - (p % 3) * 8 - (p / 3 | 0)) : 1 << (P.gen - 1 - p);
+    return v;
+  }
+  // how often a random patch comes within WRONG pixels of one given picture
+  let CLOSE = 0;
+  for (let k = 0, c = 2 ** -64; k <= WRONG; c *= (64 - k) / ++k) CLOSE += c;
+  return { hall, generate, locate, score, scan, read, sightings, mass, paint, setPixel, getPixel, words, rows, PICTURES, RETRO, light, shapeAt, WRONG, CLOSE, BINS, BIN };
 }
 /* end engine */
+</script>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Graphics-chip Turbo. shaderFor() writes the scorer above out as a WebGPU
+   compute shader for one hall, with loops over words unrolled and masks as
+   literals. The chip only nominates exhibits: the engine scores each nominee
+   again before it counts, and a shader has to agree with the engine on test
+   batches before it is used at all.
+--------------------------------------------------------------------------- */
+const NOMINEES = 4096, OUT_HEAD = 64;
+// First exhibit in each hall, by number, that holds a catalog picture, and a creature.
+const PROOF = {
+  '8M': [31147564], '8G': [60460683], '8R': [25875169], '8C': [24018489],
+  '16M': [1637602, 8839], '16G': [2582706, 10113], '16R': [1418866, 23295], '16C': [606680, 5577],
+  '24M': [594335, 7906], '24G': [156707, 394], '24R': [805571, 2782], '24C': [269609, 3004],
+  '32M': [21695, 224], '32G': [506558, 1012], '32R': [85734, 1906], '32C': [893087, 179],
+};
+const FLAG = 2048, HEADS = FLAG + 8192, ITEMS = HEADS + 262144;   // where each lookup table starts, after the first
+
+function shaderFor(h, patchOdds) {
+  const { N, W, rpw, pal, n, P, bank } = h, span = N - 7, lines = [], put = s => lines.push(s);
+  const u = v => (v >>> 0) + 'u', f = v => { const s = String(+v.toFixed(6)); return /[.e]/.test(s) ? s : s + '.0'; };
+  const ITEM_WORDS = Math.ceil(bank.item.length / 2), LO = ITEMS + ITEM_WORDS, HI = LO + 2 * bank.n, PIC = HI + 2 * bank.n;
+  const TWO = h.one.length, FIT = TWO + h.two.length, PICS = FIT + h.fit.length, MIR = PICS + 8;
+  const full = h.full === -1 ? '' : ' & ' + u(h.full), pop = s => `countOneBits(${s})`;
+
+  // address -> bitplanes
+  put(`var l = hi ^ fmix(lo + ${u(h.salt)}); var r = lo ^ fmix(l + 0x9e3779b9u);
+  l ^= fmix(r + 0x3c6ef372u); r ^= fmix(l + 0xdaa66d2bu);
+  let w0 = l${full}; let w1 = r${full};`);
+  if (h.scanWords > 2) {
+    put(`var a = l; var b = r; var c = ${u(0x6a09e667 ^ h.salt)}; var t = 0u;`);
+    for (let i = -3; i < h.scanWords; i++) put(`t = a + b + ${i + 4}u; a = b ^ (b >> 9u); b = c + (c << 3u); c = ((c << 21u) | (c >> 11u)) + t;${i > 1 ? ` let w${i} = t${full};` : ''}`);
+  }
+  // bitplanes -> compared planes s, light-dark plane t, one grid row per g
+  const s = [], tone = [];
+  for (let k = 0; k < W; k++) {
+    const w = p => `w${p * W + k}`;
+    if (pal === 'M') { s[k] = w(0); tone[k] = w(0); }
+    else if (pal === 'R') {
+      for (let p = 0; p < 4; p++) s[p * W + k] = w(p);
+      put(`let t${k} = (${w(0)} & (${w(1)} | ${w(2)})) | (${w(2)} & ${w(3)} & ~${w(0)});`); tone[k] = `t${k}`;
+    } else {
+      const ch = pal === 'G' ? 1 : 3;
+      for (let c = 0; c < ch; c++) {
+        const o = c * 3 * W + k, hiBit = w(c), loBit = w(ch + c);
+        put(`let s${o} = ${hiBit} | ${loBit}; let s${o + 2 * W} = ${hiBit} & ${loBit};`);
+        s[o] = `s${o}`; s[o + W] = hiBit; s[o + 2 * W] = `s${o + 2 * W}`;
+      }
+      if (ch === 1) tone[k] = w(0);
+      else {
+        put(`let o${k} = ~(${w(0)} ^ ${w(4)}) & (${w(0)} ^ ${w(1)}); let m${k} = ${w(2)} ^ ${w(5)};`);
+        put(`let t${k} = ((o${k} & ((m${k} & ${w(3)}) | (~m${k} & ${w(2)}))) | (~o${k} & ${w(1)}))${full};`); tone[k] = `t${k}`;
+      }
+    }
+  }
+  for (let y = 0; y < N; y++) put(`let g${y} = ${rpw === 1 ? tone[y] : `(${tone[y / rpw | 0]} >> ${y % rpw * N}u) & ${u(h.row)}`};`);
+
+  // the whole grid
+  put('var near = 0u; var diag = 0u; var two = 0u; var lr = 0u; var tb = 0u; var solid = 0u;');
+  for (let p = 0; p < P.sim; p++) for (let k = 0; k < W; k++) {
+    const o = p * W, next = j => k + j < W ? s[o + k + j] : '0u', flip = `reverseBits(x)`;
+    put('{');
+    put(`let x = ${s[o + k]}; let m = ${s[o + W - 1 - k]};`);
+    if (rpw === 1) put(`let d = ${next(1)}; let e = ${next(2)}; let r = ${N === 24 ? flip + ' >> 8u' : flip}; let q = m;`);
+    else if (rpw === 2) put(`let nx = ${next(1)}; let d = (x >> 16u) | (nx << 16u); let e = nx; let r0 = ${flip}; let r = (r0 >> 16u) | (r0 << 16u); let q = (m >> 16u) | (m << 16u);`);
+    else put(`let nx = ${next(1)}; let d = (x >> 8u) | (nx << 24u); let e = (x >> 16u) | (nx << 16u); let r = swap(${flip}); let q = swap(m);`);
+    const v = h.mV[k], hv = h.mH & v;
+    put(`near += ${pop(`(x ^ (x >> 1u)) & ${u(h.mH)}`)} + ${pop(`(x ^ d) & ${u(v)}`)};`);
+    put(`diag += ${pop(`(x ^ (d >> 1u)) & ${u(hv)}`)} + ${pop(`((x >> 1u) ^ d) & ${u(hv)}`)};`);
+    put(`two += ${pop(`(x ^ (x >> 2u)) & ${u(h.mH2)}`)} + ${pop(`(x ^ e) & ${u(h.mV2[k])}`)}; lr += ${pop('x ^ r')};`);
+    if (k < W / 2) put(`tb += ${pop('x ^ q')};`);
+    put('}');
+  }
+  put('lr >>= 1u;');
+  for (let y = 1; y < N - 1; y++) put(`solid += block(g${y - 1}, g${y}, g${y + 1});`);
+  const count = (name, term) => put(`let ${name} = i32(${tone.map((t, k) => term(t, k)).filter(Boolean).join(' + ')});`);
+  count('tot', t => pop(t)); count('left', t => pop(`${t} & ${u(h.mL)}`)); count('top', (t, k) => k < W / 2 ? pop(t) : '');
+  h.shapes.forEach((m, i) => count('f' + i, (t, k) => pop(`${t} ^ ${u(m[k])}`)));
+  put(`let off = max(max(max(abs(f0 - ${n / 2}), abs(f1 - ${n / 2})), abs(f2 - ${n / 2})), max(abs(tot - 2 * left), abs(tot - 2 * top)));`);
+  const q = h.cluster;
+  put(`let z = max(-0.5, (5.0 * f32(solid) - f32(near) - 0.7 * f32(diag) - 0.5 * f32(two) - ${f(q[0])}) / ${f(q[1])});`);
+  put(`let blob = max(0.0, ${f(q[2])} + z * (${f(q[3])} + z * ${f(q[4])}));`);
+  put(`let mirror = max(max(T[lr], T[tb]), T[${TWO}u + lr + tb]);`);
+  put(`let shape = T[${FIT + n / 2}u - u32(off)];`);
+
+  // pictures: mark the row pairs that nearly fit one, then look each of those up
+  put('var patchy = 0.0; var few = 8u; var row = array<u32, 32>(); var hit = array<u32, 31>(); var some = 0u; news = false;');
+  for (let y = 0; y < N; y++) put(`row[${y}] = g${y};`);
+  for (let y = 0; y < N - 1; y++) if (h.fits[y]) put(span === 1
+    ? `hit[${y}] = any(g${y} | (g${y + 1} << 8u)); some |= hit[${y}];`
+    : `{ var a = g${y}; var b = g${y + 1}; var m = 0u; for (var x = 0u; x < ${span}u; x++) { m |= any((a & 255u) | ((b & 255u) << 8u)) << x; a >>= 1u; b >>= 1u; } hit[${y}] = m; some |= m; }`);
+  const patch = (x, y) => `((row[${y}] >> ${x}) & 255u) | (((row[${y} + 1u] >> ${x}) & 255u) << 8u) | (((row[${y} + 2u] >> ${x}) & 255u) << 16u) | ((row[${y} + 3u] >> ${x}) << 24u)`;
+  put(`if (some != 0u) { for (var y = 0u; y < ${N - 1}u; y++) {
+    var m = hit[y];
+    while (m != 0u) {
+      let x = firstTrailingBit(m); m &= m - 1u;
+      let v = ((row[y] >> x) & 255u) | (((row[y + 1u] >> x) & 255u) << 8u);
+      var f = (K[${FLAG}u + (v >> 3u)] >> ((v & 7u) * 4u)) & 15u;
+      while (f != 0u) {
+        let k = firstTrailingBit(f); f &= f - 1u;
+        if (2u * k > y || y - 2u * k >= ${span}u) { continue; }
+        let t = y - 2u * k; let lo8 = ${patch('x', 't')}; let hi8 = ${patch('x', 't + 4u')};
+        let g = K[${HEADS}u + ((k << 16u) | v)]; let end = (g >> 10u) + (g & 1023u);
+        for (var i = g >> 10u; i < end; i++) {
+          let j = (K[${ITEMS}u + (i >> 1u)] >> ((i & 1u) * 16u)) & 65535u;
+          let wrong = ${pop(`lo8 ^ K[${LO}u + j]`)} + ${pop(`hi8 ^ K[${HI}u + j]`)};
+          if (wrong < 8u) {
+            few = min(few, wrong);
+            let p = K[${PIC}u + j];
+            if (wrong < P.need[p >> 2u][p & 3u]) { news = true; }
+          }
+        }
+      }
+    }
+  } }
+  if (few < 8u) { patchy = T[${PICS}u + few]; }`);
+
+  // creatures: count broken mirror pairs for every patch at once, adding rows two, four, eight at a time
+  if (N > 8) {
+    for (let y = 0; y < N; y++) put(`var c${y}: vec3<u32>; { let r = g${y}; let a = r ^ (r >> 7u); let b = (r ^ (r >> 5u)) >> 1u; let c = (r ^ (r >> 3u)) >> 2u; let d = (r ^ (r >> 1u)) >> 3u;
+      let p = a ^ b; let q = c ^ d; let ab = a & b; let cd = c & d; c${y} = vec3<u32>(p ^ q, (ab ^ cd) | (p & q), ab & cd); }`);
+    for (const step of [1, 2, 4]) for (let y = 0; y + 2 * step <= N; y++) put(`c${y} = add(c${y}, c${y + step});`);
+    for (let y = 0; y < span; y++) put(`{ var left = ~c${y}.z & ${u(2 ** span - 1)}; while (left != 0u) { let x = firstTrailingBit(left); left &= left - 1u;
+      let m = ((c${y}.x >> x) & 1u) + 2u * ((c${y}.y >> x) & 1u);
+      patchy = max(patchy, T[${MIR}u + m] + blob8(${patch('x', y + 'u')}, ${patch('x', y + 4 + 'u')}) * 0.5 - 8.0); } }`);
+  }
+  put(`let mass = max(blob * ${f(h.seen[0])} * P.w.x, shape * ${f(h.seen[2])} * P.w.z); let even = mirror * ${f(h.seen[1])} * P.w.y; let bit = patchy * P.w.w;
+  return max(0.0, min(${f(h.cap)}, sqrt(mass * mass + even * even + bit * bit) - ${f(h.charge)}));`);
+
+  const q8 = patchOdds;
+  return `struct Params { hi: u32, lo: u32, per: u32, cut: f32, w: vec4<f32>, need: array<vec4<u32>, 24> }
+@group(0) @binding(0) var<uniform> P: Params;
+@group(0) @binding(1) var<storage, read> T: array<f32>;
+@group(0) @binding(2) var<storage, read> K: array<u32>;
+@group(0) @binding(3) var<storage, read_write> O: array<atomic<u32>>;
+var<workgroup> H: array<atomic<u32>, 60>;
+var<private> news: bool;
+fn fmix(v: u32) -> u32 { var x = v; x ^= x >> 16u; x *= 0x85ebca6bu; x ^= x >> 13u; x *= 0xc2b2ae35u; return x ^ (x >> 16u); }
+fn swap(v: u32) -> u32 { let x = ((v >> 8u) & 0x00ff00ffu) | ((v & 0x00ff00ffu) << 8u); return (x >> 16u) | (x << 16u); }
+fn any(v: u32) -> u32 { return (K[v >> 5u] >> (v & 31u)) & 1u; }
+fn block(a: u32, b: u32, c: u32) -> u32 {
+  var on = a & b & c; var off = ~(a | b | c) & ${u(h.row)};
+  on &= (on >> 1u) & (on >> 2u); off &= (off >> 1u) & (off >> 2u);
+  return countOneBits(on | off);
+}
+fn add(a: vec3<u32>, b: vec3<u32>) -> vec3<u32> {
+  let c = a.x & b.x; let t = a.y ^ b.y;
+  return vec3<u32>(a.x ^ b.x, t ^ c, a.z | b.z | (a.y & b.y) | (t & c));
+}
+fn blob8(lo: u32, hi: u32) -> f32 {
+  let d = (lo >> 8u) | (hi << 24u); let e = hi >> 8u; let d2 = (lo >> 16u) | (hi << 16u); let e2 = hi >> 16u;
+  let near = countOneBits((lo ^ (lo >> 1u)) & 0x7f7f7f7fu) + countOneBits((hi ^ (hi >> 1u)) & 0x7f7f7f7fu) + countOneBits(lo ^ d) + countOneBits((hi ^ e) & 0xffffffu);
+  let diag = countOneBits((lo ^ (d >> 1u)) & 0x7f7f7f7fu) + countOneBits(((lo >> 1u) ^ d) & 0x7f7f7f7fu) + countOneBits((hi ^ (e >> 1u)) & 0x7f7f7fu) + countOneBits(((hi >> 1u) ^ e) & 0x7f7f7fu);
+  let two = countOneBits((lo ^ (lo >> 2u)) & 0x3f3f3f3fu) + countOneBits((hi ^ (hi >> 2u)) & 0x3f3f3f3fu) + countOneBits(lo ^ d2) + countOneBits((hi ^ e2) & 0xffffu);
+  var a = lo & d & d2; var b = ~(lo | d | d2); var f = hi & e & e2; var g = ~(hi | e | e2);
+  a &= (a >> 1u) & (a >> 2u) & 0x3f3f3f3fu; b &= (b >> 1u) & (b >> 2u) & 0x3f3f3f3fu;
+  f &= (f >> 1u) & (f >> 2u) & 0x3f3fu; g &= (g >> 1u) & (g >> 2u) & 0x3f3fu;
+  let z = max(-0.5, (5.0 * f32(countOneBits(a | b) + countOneBits(f | g)) - f32(near) - 0.7 * f32(diag) - 0.5 * f32(two) - ${f(q8[0])}) / ${f(q8[1])});
+  return max(0.0, ${f(q8[2])} + z * (${f(q8[3])} + z * ${f(q8[4])}));
+}
+fn rate(hi: u32, lo: u32) -> f32 {
+  ${lines.join('\n  ')}
+}
+@compute @workgroup_size(64)
+fn main(@builtin(global_invocation_id) id: vec3<u32>, @builtin(local_invocation_index) li: u32) {
+  for (var j = 0u; j < P.per; j++) {
+    let at = id.x * P.per + j; let lo = P.lo + at;
+    let s = rate(P.hi + select(0u, 1u, lo < at), lo);
+    atomicAdd(&H[min(59u, u32(s * 0.5))], 1u);
+    if (s >= P.cut || news) {
+      let i = atomicAdd(&O[0], 1u);
+      if (i < ${NOMINEES}u) { atomicStore(&O[${OUT_HEAD}u + 2u * i], at | select(0u, 0x80000000u, news)); atomicStore(&O[${OUT_HEAD + 1}u + 2u * i], bitcast<u32>(s)); }
+    }
+  }
+  workgroupBarrier();
+  if (li < 60u) { atomicAdd(&O[4u + li], atomicLoad(&H[li])); }
+}`;
+}
+
+function shaderTables(h) {
+  const b = h.bank, half = Math.ceil(b.item.length / 2), K = new Uint32Array(ITEMS + half + 6 * b.n);
+  for (let v = 0; v < 65536; v++) if (b.flag[v]) { K[v >>> 5] |= 1 << (v & 31); K[FLAG + (v >>> 3)] |= b.flag[v] << (v & 7) * 4; }
+  K.set(b.head, HEADS);
+  b.item.forEach((s, i) => { K[ITEMS + (i >> 1)] |= s << (i & 1) * 16; });
+  K.set(b.lo, ITEMS + half); K.set(b.hi, ITEMS + half + 2 * b.n); K.set(b.pic, ITEMS + half + 4 * b.n);
+  return { K, T: Float32Array.from([...h.one, ...h.two, ...h.fit, ...h.pic, ...h.mir]) };
+}
+
+// Opens the graphics chip. Returns null where there is none, or only a slow software stand-in.
+async function openChip(E, anyAdapter) {
+  const adapter = navigator.gpu && await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  if (!adapter || (!anyAdapter && ((adapter.info && adapter.info.isFallbackAdapter) || adapter.isFallbackAdapter))) return null;
+  const device = await adapter.requestDevice(), plans = new Map(), chip = { lost: false, plan, run, ready: h => { const p = plans.get(h.key); return !p || p.ok === undefined ? undefined : p.ok ? p : null; } };
+  device.lost.then(() => { chip.lost = true; });
+  const buffer = (size, usage) => device.createBuffer({ size, usage });
+  const U = GPUBufferUsage, bytes = 4 * (OUT_HEAD + 2 * NOMINEES), spare = [];
+  const slot = () => spare.pop() || { params: buffer(32 + 384, U.UNIFORM | U.COPY_DST), out: buffer(bytes, U.STORAGE | U.COPY_SRC | U.COPY_DST), back: buffer(bytes, U.MAP_READ | U.COPY_DST) };
+  const noNeed = new Uint8Array(E.PICTURES.length);
+
+  // Run `groups` x 64 x `per` exhibits from (hi, lo); resolves to the raw output words.
+  async function run(p, hi, lo, groups, per, cut, w, need) {
+    const s = slot(), head = new ArrayBuffer(32 + 384), i = new Uint32Array(head), f = new Float32Array(head);
+    i[0] = hi; i[1] = lo; i[2] = per; f[3] = cut; f.set(w, 4);
+    (need || noNeed).forEach((v, j) => { i[8 + j] = v; });
+    device.queue.writeBuffer(s.params, 0, head);
+    s.bind = s.bind && s.plan === p ? s.bind : device.createBindGroup({ layout: p.pipe.getBindGroupLayout(0), entries: [s.params, p.T, p.K, s.out].map((buffer, binding) => ({ binding, resource: { buffer } })) });
+    s.plan = p;
+    const enc = device.createCommandEncoder();
+    enc.clearBuffer(s.out);
+    const pass = enc.beginComputePass();
+    pass.setPipeline(p.pipe); pass.setBindGroup(0, s.bind); pass.dispatchWorkgroups(groups); pass.end();
+    enc.copyBufferToBuffer(s.out, 0, s.back, 0, bytes);
+    device.queue.submit([enc.finish()]);
+    await s.back.mapAsync(GPUMapMode.READ);
+    const got = new Uint32Array(s.back.getMappedRange()), out = got.slice(0, OUT_HEAD + 2 * Math.min(NOMINEES, got[0]));
+    s.back.unmap();
+    spare.push(s);
+    return out;
+  }
+
+  // Compile the shader for a hall and make it prove itself. Resolves to null if it disagrees with the engine.
+  function plan(h) {
+    let p = plans.get(h.key);
+    if (!p) { p = { ok: undefined }; p.promise = build(h, p).catch(() => false).then(ok => { p.ok = ok; return ok ? p : null; }); plans.set(h.key, p); }
+    return p.promise;
+  }
+  async function build(h, p) {
+    const store = data => { const b = buffer(Math.ceil(data.byteLength / 4) * 4, U.STORAGE | U.COPY_DST); device.queue.writeBuffer(b, 0, data); return b; };
+    const t = shaderTables(h);
+    p.pipe = await device.createComputePipelineAsync({ layout: 'auto', compute: { module: device.createShaderModule({ code: shaderFor(h, E.hall(8, 'M').cluster) }), entryPoint: 'main' } });
+    p.T = store(t.T); p.K = store(t.K);
+    const w = [1, 0.9, 1.1, 1.2];
+    for (const at of PROOF[h.key]) {
+      const from = Math.max(0, at - 100), out = await run(p, 0, from, 1, 4, 0, w, null), f = new Float32Array(out.buffer);
+      if (out[0] !== 256) return false;
+      let seen = false;
+      for (let i = 0; i < 256; i++) {
+        const lo = from + (out[OUT_HEAD + 2 * i] & 0x7fffffff);
+        E.generate(h, 0, lo, h.scanWords, null);
+        if (Math.abs(E.score(h, w, null) - f[OUT_HEAD + 1 + 2 * i]) > 0.02) return false;
+        seen = seen || lo === at;
+      }
+      if (!seen) return false;
+    }
+    return true;
+  }
+  return chip;
+}
 </script>
 
 <script>
@@ -604,37 +1174,57 @@ const SPEEDS = [1, 4, 15, 60, 1000, 20000, Infinity];
 const CAP = 150, STORE = 'babel-observatory-1';
 const MAXLO = 4294967296;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cores = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 2) - 1));
 
 const full = new Intl.NumberFormat('en');
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2, minimumFractionDigits: 0 });
 const rough = new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 2 });
 const num = n => n < 1e5 ? full.format(Math.round(n)) : compact.format(n);
+const power = (base, n, tag = 'span') => {  // base to the n, as an element
+  const s = document.createElement(tag), u = document.createElement('sup');
+  s.textContent = base; u.textContent = full.format(n); s.append(u);
+  return s;
+};
+const oneIn = p => p < 3 ? ['ordinary'] : p < 125 ? ['1 in ' + rough.format(10 ** (p / 10))] : [power('1 in 10', Math.round(p / 10))];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ---------- state ---------- */
-const cfg = { N: 16, pal: 'M', speed: 6, thr: 64, auto: false, mode: 'best', w: [100, 100, 100], sort: 'new' };
-const weights = [1, 1, 1];
+const cfg = { v: 2, N: 16, pal: 'M', speed: 6, thr: 60, self: true, auto: false, mode: 'best', look: 'trace', engine: 'auto', tab: 'list', only: '', w: [100, 100, 100, 100], sort: 'new' };
+const weights = [1, 1, 1, 1];
 let hall, running = false, pinned = false, epoch = 0;
 let view = null;                         // the exhibit on the plate
+let past = [];                           // what Undo goes back to, while drawing or developing
 let front = { hi: 0, lo: 0 };            // next exhibit to scan
 let gaps = [];                           // ranges a pause left unscanned
 let credit = 0, total = 0, hitTotal = 0, hallScanned = 0;
 let hist = new Float64Array(E.BINS);
-let win = { n: 0, best: null, last: null }, winAt = 0;
+let win = { n: 0, best: null, last: null }, winAt = 0, hold = 850;   // what was scanned since the plate last changed, and how long to keep it
 const finds = new Map();                 // id -> saved anomaly
 let order = 0;
+const need = new Uint8Array(E.PICTURES.length).fill(E.WRONG + 1);   // wrong pixels each catalog entry still has to beat
+const book = new Array(E.PICTURES.length).fill(null);               // best specimen of each catalog picture
+const paces = {};                        // images per second Turbo last reached in each hall
 
-/* ---------- exhibit IDs ---------- */
+/* ---------- exhibit IDs ----------
+   grid and palette, then the 64-bit number, then the rest of the address if there is any.
+   Exhibits met while scanning have short IDs; a picture you drew usually needs the long kind. */
 const hex = n => (n >>> 0).toString(16).toUpperCase().padStart(8, '0');
-const idOf = v => v.N + v.pal + '-' + hex(v.hi) + '-' + hex(v.lo);
+const unit = N => N === 24 ? 6 : 8;
+const idOf = v => v.N + v.pal + '-' + hex(v.hi) + '-' + hex(v.lo) + (v.tail ? '-' + Array.from(v.tail, x => hex(x).slice(-unit(v.N))).join('') : '');
 const plus = (p, n) => {
   let lo = p.lo + n, hi = p.hi + Math.floor(lo / MAXLO);
   lo = ((lo % MAXLO) + MAXLO) % MAXLO;
   return { hi: hi >>> 0, lo };
 };
-function parseId(text) {
-  const m = /^(8|16|24|32)([MGRC])-?([0-9A-F]{8})-?([0-9A-F]{8})$/i.exec(text.trim());
-  return m && { N: +m[1], pal: m[2].toUpperCase(), hi: parseInt(m[3], 16), lo: parseInt(m[4], 16) };
+function parseId(text) {                 // spaces and a whole pasted link are fine too
+  const m = /^(8|16|24|32)([MGRC])-?([0-9A-F]{8})-?([0-9A-F]{8})(?:-([0-9A-F]+))?$/i.exec(text.replace(/\s+/g, '').replace(/^.*#/, ''));
+  if (!m) return null;
+  const N = +m[1], pal = m[2].toUpperCase(), u = unit(N), t = (m[5] || '').replace(new RegExp(`(0{${u}})+$`), '');
+  if (t.length % u || t.length / u > E.hall(N, pal).genWords - 2) return null;
+  const tail = t ? Int32Array.from({ length: t.length / u }, (_, i) => parseInt(t.substr(i * u, u), 16)) : null;
+  return { N, pal, hi: parseInt(m[3], 16), lo: parseInt(m[4], 16), tail };
 }
+const randomSpot = () => { const r = crypto.getRandomValues(new Uint32Array(2)); return { hi: r[0], lo: r[1] }; };
 function parseJump(text) {
   const t = text.trim(), id = parseId(t);
   if (id) return id;
@@ -655,38 +1245,95 @@ function parseJump(text) {
 const bufs = {};
 for (const N of SIZES) { const d = new ImageData(N, N); bufs[N] = { d, px: new Uint32Array(d.data.buffer) }; }
 const vctx = $('view').getContext('2d');
+const patchy = a => a.kind === 'picture' || a.kind === 'creature';
 
-function drawTo(canvas, ctx, h) {        // expects the exhibit's planes in the engine
-  const b = bufs[h.N];
+// Draw the exhibit whose planes are in the engine. With a patch, dim everything around it, and
+// in colour push its pixels towards light and dark, which is all the detector looked at there.
+function drawTo(canvas, ctx, h, patch, crop) {
+  const N = h.N, b = bufs[N], size = crop && patch ? Math.min(N, 12) : N;
   E.paint(h, b.px);
-  if (canvas.width !== h.N) canvas.width = canvas.height = h.N;
-  ctx.putImageData(b.d, 0, 0);
+  if (patch) for (let y = 0, i = 0; y < N; y++) for (let x = 0; x < N; x++, i++) {
+    const c = b.px[i], inside = N === 8 || (x >= patch.x && x < patch.x + 8 && y >= patch.y && y < patch.y + 8);
+    const to = !inside ? 0x1c180a : (E.rows[y] >>> x) & 1 ? 0xffffff : 0, k = !inside ? 0.74 : h.pal === 'M' ? 0 : 0.55;
+    const mix = s => Math.round((c >>> s & 255) * (1 - k) + (to >>> s & 255) * k) << s;
+    b.px[i] = (0xff000000 | mix(16) | mix(8) | mix(0)) >>> 0;
+  }
+  if (canvas.width !== size) canvas.width = canvas.height = size;
+  ctx.putImageData(b.d, size < N ? -clamp(patch.x - 2, 0, N - size) : 0, size < N ? -clamp(patch.y - 2, 0, N - size) : 0);
 }
 
+// What the tracing overlay marks: a find's corners, the axis of a symmetry, the outline of a mass.
+function guideFor(h, a) {
+  const N = h.N, c = N / 2, edge = v => clamp(v, 0.15, N - 0.15);
+  if (patchy(a)) {
+    if (N === 8) return '';
+    const x0 = edge(a.patch.x - 0.3), x1 = edge(a.patch.x + 8.3), y0 = edge(a.patch.y - 0.3), y1 = edge(a.patch.y + 8.3);
+    let d = '';
+    for (const [x, s] of [[x0, 1], [x1, -1]]) for (const [y, t] of [[y0, 1], [y1, -1]]) d += `M${x} ${y + 2 * t}V${y}H${x + 2 * s}`;
+    return d;
+  }
+  if (a.kind === 'symmetry') return (a.axis & 1 ? `M${c} 0V${N}` : '') + (a.axis & 2 ? `M0 ${c}H${N}` : '');
+  if (a.kind === 'shape' && a.shapeId === 3) return `M${c} 0V${N}`;
+  if (a.kind === 'shape' && a.shapeId === 4) return `M0 ${c}H${N}`;
+  if (a.kind !== 'shape' && a.kind !== 'blob') return '';
+  const cells = a.kind === 'blob' ? E.mass(h).cells : null, on = (x, y) => x >= 0 && y >= 0 && x < N && y < N && (cells ? cells[y * N + x] : E.shapeAt(h, a.shapeId, x, y));
+  let d = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (on(x, y)) {
+    if (!on(x, y - 1) && y) d += `M${x} ${y}h1`;
+    if (!on(x, y + 1) && y < N - 1) d += `M${x} ${y + 1}h1`;
+    if (!on(x - 1, y) && x) d += `M${x} ${y}v1`;
+    if (!on(x + 1, y) && x < N - 1) d += `M${x + 1} ${y}v1`;
+  }
+  return d;
+}
+function setGuide(d) { $('halo').setAttribute('d', d); $('guide').setAttribute('d', d); }
+
 const bars = [...$('bars').querySelectorAll('b')], barNums = [...$('bars').querySelectorAll('span')].filter((_, i) => i % 2);
+const sctx = $('stamp').getContext('2d');
+const lower = name => name[0].toLowerCase() + name.slice(1);
+function stampGlyph(ctx, rows, ink, x = 0, y = 0, lowFirst = false) {
+  ctx.fillStyle = ink;
+  for (let v = 0; v < 8; v++) for (let u = 0; u < 8; u++) if (rows[v] >> (lowFirst ? u : 7 - u) & 1) ctx.fillRect(x + u, y + v, 1, 1);
+}
+let film = 0;                            // changes whenever the plate does, which stops a developing run
 function show(p) {
-  const h = E.hall(p.N, p.pal), a = E.analyze(h, p.hi, p.lo, weights);
-  const grew = !view || view.N !== p.N;
-  drawTo($('view'), vctx, h);
-  const id = idOf(p), saved = finds.get(id), s = saved ? saved.score : a.score;
-  view = { N: p.N, pal: p.pal, hi: p.hi, lo: p.lo, id, score: s, trait: saved ? saved.trait : a.trait };
+  const h = E.hall(p.N, p.pal), grew = !view || view.N !== p.N;
+  film++;
+  E.generate(h, p.hi, p.lo, h.genWords, p.tail);
+  const a = E.read(h, weights), id = idOf(p), saved = finds.get(id), s = saved ? saved.score : a.score;
+  const traced = cfg.look === 'trace' && !pen && a.near < 0.8;   // a clean picture speaks for itself
+  drawTo($('view'), vctx, h, traced && patchy(a) ? a.patch : null);
+  setGuide(traced ? guideFor(h, a) : '');
+  view = { N: p.N, pal: p.pal, hi: p.hi, lo: p.lo, tail: p.tail || null, id, score: s, trait: saved ? saved.trait : a.trait };
   if (grew) fit();
+  const named = a.kind === 'picture' && view.trait.startsWith(E.PICTURES[a.patch.pic].name);   // a saved find keeps the name it was caught under
+  const label = named ? view.trait.replace(/( \+ .*)?$/, (a.patch.err ? `, ${a.patch.err} off` : ', exact') + '$1') : view.trait;
   $('eid').textContent = id;
-  $('score').textContent = s.toFixed(1);
-  $('trait').textContent = view.trait;
+  $('eid').title = id.length > 22 ? id : '';
+  $('score').textContent = s < 99.95 ? s.toFixed(1) : Math.round(s);
+  $('trait').textContent = label;
+  $('stamp').hidden = a.kind !== 'picture';
+  if (a.kind === 'picture') { sctx.clearRect(0, 0, 8, 8); stampGlyph(sctx, E.PICTURES[a.patch.pic].rows, '#12262b'); }
   $('plate').classList.toggle('hit', !!saved || s >= cfg.thr);
-  a.z.forEach((v, i) => {
-    bars[i].style.width = Math.max(0, Math.min(100, v * 12.5)) + '%';
-    bars[i].className = i === a.top && v >= 2.5 ? 'top' : '';
-    barNums[i].textContent = v.toFixed(1) + 'σ';
+  const rarest = h.n * h.P.bits * 10 * Math.log10(2);   // one image out of all the detector can tell apart
+  a.pts.forEach((v, i) => {
+    bars[i].style.width = clamp(v, 0, 100) + '%';
+    bars[i].className = i === a.top && a.kind !== 'static' ? 'top' : '';
+    barNums[i].replaceChildren(...oneIn(Math.min(v, rarest)));
   });
-  bars[3].style.width = a.form * 10 + '%';
-  barNums[3].textContent = '+' + a.form.toFixed(1);
-  const pc = v => Math.round(v * 100) + '%';
-  $('detail').textContent = `Neighbors match ${pc(a.near)}, left and right ${pc(a.lr)}, top and bottom ${pc(a.tb)}. ` +
-    `Nearest shape: ${a.guess.toLowerCase()}. Largest blob ${a.blob} px` + (a.pocket > 1 ? `, sealing off a ${a.pocket} px pocket.` : '.');
-  $('view').setAttribute('aria-label', `Exhibit ${id}: ${view.trait}, score ${s.toFixed(1)}`);
+  $('detail').textContent = describe(h, a);
+  $('view').setAttribute('aria-label', `Exhibit ${id.slice(0, 22)}: ${label}, score ${s.toFixed(1)}`);
   syncView();
+}
+function describe(h, a) {
+  const pc = v => Math.round(v * 100) + '%', P = a.patch, m = E.mass(h);
+  let t = '';
+  if (a.kind === 'picture') {
+    const name = lower(E.PICTURES[P.pic].name), also = new Set(E.sightings(h).sort((x, y) => x.err - y.err).filter(s => s.pic !== P.pic).map(s => lower(E.PICTURES[s.pic].name)));
+    t = (P.err ? `${P.err} of these 64 pixels differ from the catalog’s ${name}.` : `An exact match for the catalog’s ${name}.`) + (P.err && also.size ? ` Also close to: ${[...also].slice(0, 3).join(', ')}.` : '');
+  } else if (a.kind === 'creature') t = `An 8×8 patch whose halves mirror each other${P.err ? `, with ${P.err} of 32 pairs broken` : ' perfectly'}.`;
+  else if (a.kind === 'shape') t = `Light and dark fall roughly like this: ${lower(a.shape)}.`;
+  return (t && t + ' ') + `Neighbors match ${pc(a.near)}, left and right ${pc(a.lr)}, top and bottom ${pc(a.tb)}. Largest blob ${m.size} px` + (m.pocket > 1 ? `, sealing off a ${m.pocket} px pocket.` : '.');
 }
 function syncView() {
   const saved = view && finds.get(view.id);
@@ -694,13 +1341,18 @@ function syncView() {
   $('keep').textContent = saved && saved.kept ? 'Kept' : 'Keep';
   $('drop').hidden = !saved || (running && !pinned);
   $('live').hidden = !(pinned && running);
+  $('undo').hidden = !past.length; $('unstroke').disabled = !past.length;
   for (const f of finds.values()) if (f.el) f.el.firstChild.setAttribute('aria-current', String(!!saved && f === saved));
 }
-function note(t) { if ($('note').textContent !== t) $('note').textContent = t; }
+function note(t, chatter) {              // running commentary stays silent for screen readers
+  if ($('note').textContent === t) return;
+  $('note').setAttribute('aria-live', chatter ? 'off' : 'polite');
+  $('note').textContent = t;
+}
 
 /* ---------- running ---------- */
 function setRunning(on, why) {
-  if (on && !running) { pinned = false; credit = 1; resetWindow(); rateMark = { t: performance.now(), n: total }; }
+  if (on && !running) { leavePen(); past = []; pinned = false; credit = 1; resetWindow(); rateMark = { t: performance.now(), n: total }; }
   running = on;
   $('playText').textContent = on ? 'Pause' : 'Play';
   $('playIcon').setAttribute('d', on ? 'M4 3h3.500v12H4zM10.500 3H14v12h-3.500z' : 'M4 2.500v13L15 9z');
@@ -711,16 +1363,18 @@ function setRunning(on, why) {
 }
 function resetWindow() { win = { n: 0, best: null, last: null }; winAt = performance.now(); }
 
-// Take the results of one scanned range, from this thread or from a worker.
+// Take the results of one scanned range, from this thread, a worker or the graphics chip.
 function absorb(start, want, r) {
+  const here = { N: hall.N, pal: hall.pal };
   total += r.n; hallScanned += r.n; hitTotal += r.hitCount;
   if (r.n < want) gaps.push({ ...plus(start, r.n), n: want - r.n });
-  for (const x of r.hits) catchOne({ N: hall.N, pal: hall.pal, hi: x.hi, lo: x.lo, score: x.score });
+  for (const x of r.cat) logPictures({ ...here, hi: x.hi, lo: x.lo });
+  for (const x of r.hits) catchOne({ ...here, hi: x.hi, lo: x.lo, score: x.score });
   win.n += r.n;
-  if (!win.best || r.best.score > win.best.score) win.best = r.best;
+  if (r.best && (!win.best || r.best.score > win.best.score)) win.best = r.best;
   win.last = plus(start, r.n - 1);
   if (cfg.auto && running && !pinned && r.hits.length) {
-    show({ N: hall.N, pal: hall.pal, ...r.hits[0] });
+    show({ ...here, ...r.hits[0] });
     setRunning(false, 'Paused on a hit');
   }
 }
@@ -741,40 +1395,44 @@ function scanHere(n, budget) {
   const stop = cfg.auto && !pinned;
   while (n > 0 && running) {
     const { at, n: take } = takeRange(Math.min(n, 256));
-    const r = E.scan(hall, at.hi, at.lo, take, cfg.thr, stop, weights, hist);
+    const r = E.scan(hall, at.hi, at.lo, take, cfg.thr, stop, weights, hist, need);
     absorb(at, take, r);
     n -= r.n;
     if (performance.now() > end) break;
   }
 }
 
-/* Turbo: a small pool of workers, each running its own copy of the engine. Jobs are
-   sized to take about 40 ms, so a pause or a new setting takes effect at once. */
+/* Turbo on the processor: a pool of workers, each running its own copy of the engine. Jobs
+   are sized to take about 40 ms, so a pause or a new setting takes effect at once. */
 let pool = [], poolTried = false;
 function startPool() {
   if (poolTried) return;
   poolTried = true;
   try {
     const src = `const E=(${createEngine})();onmessage=e=>{const j=e.data,h=E.hall(j.N,j.pal),t=performance.now(),hist=new Float64Array(E.BINS);
-      const r=E.scan(h,j.hi,j.lo,j.n,j.thr,j.stop,j.w,hist);postMessage({epoch:j.epoch,r,hist,ms:performance.now()-t})}`;
+      const r=E.scan(h,j.hi,j.lo,j.n,j.thr,j.stop,j.w,hist,j.need);postMessage({epoch:j.epoch,r,hist,ms:performance.now()-t})}`;
     const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
-    const n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
-    for (let i = 0; i < n; i++) {
-      const w = { port: new Worker(url), job: null, size: 2000, epoch: 0 };
+    for (let i = 0; i < cores; i++) {
+      const w = { port: new Worker(url), job: null, size: 1000, epoch: 0 };
       w.port.onmessage = e => done(w, e.data);
-      w.port.onerror = e => { e.preventDefault(); w.port.terminate(); pool = pool.filter(x => x !== w); };
+      w.port.onerror = e => {
+        e.preventDefault(); w.port.terminate(); pool = pool.filter(x => x !== w);
+        if (w.job && w.epoch === epoch) gaps.push({ ...w.job.at, n: w.job.n });
+      };
       pool.push(w);
     }
   } catch { pool = []; }                 // no workers here: Turbo runs in the frame loop instead
 }
 function feed() {
   if (!running || SPEEDS[cfg.speed] !== Infinity) return;
+  const plan = chipPlan();
+  if (plan) { while (running && flying < 2) fly(plan); return; }
   startPool();
   for (const w of pool) if (!w.job && running) {
-    if (w.epoch !== epoch) { w.epoch = epoch; w.size = 2000; }
+    if (w.epoch !== epoch) { w.epoch = epoch; w.size = 1000; }
     const { at, n } = takeRange(w.size);
     w.job = { at, n };
-    w.port.postMessage({ epoch, N: hall.N, pal: hall.pal, hi: at.hi, lo: at.lo, n, thr: cfg.thr, stop: cfg.auto && !pinned, w: weights });
+    w.port.postMessage({ epoch, N: hall.N, pal: hall.pal, hi: at.hi, lo: at.lo, n, thr: cfg.thr, stop: cfg.auto && !pinned, w: weights, need });
   }
 }
 function done(w, m) {
@@ -782,35 +1440,106 @@ function done(w, m) {
   w.job = null;
   if (m.epoch === epoch && job) {
     for (let i = 0; i < hist.length; i++) hist[i] += m.hist[i];
-    if (m.r.n > 500) w.size = Math.max(256, Math.min(1e6, Math.round(m.r.n * 40 / Math.max(1, m.ms))));
+    if (m.r.n > 300) { w.size = clamp(Math.round(m.r.n * 40 / Math.max(1, m.ms)), 256, 1e6); cpuSpeed = m.r.n / m.ms * pool.length * 1000; }
     absorb(job.at, job.n, m.r);
   }
   feed();
 }
 
-let lastT = 0, rate = 0, rateMark = { t: 0, n: 0 }, slowAt = 0;
+/* Turbo on the graphics chip: two batches in flight, each sized to take a few milliseconds so
+   the page stays smooth. The processor scans until the chip has compiled and proved itself. */
+let chip = null, flying = 0, batch = 1, landedAt = 0, slice = 8, cpuSpeed = 0;
+let chipN = 0, chipMs = 0;
+const asked = new Set(), dull = new Set();   // halls sent to the chip, and halls it turned out slower in
+function chipPlan() {
+  if (!chip || chip.lost || cfg.engine === 'cpu' || (cfg.engine === 'auto' && dull.has(hall.key))) return null;
+  const plan = chip.ready(hall);
+  if (plan === undefined && !asked.has(hall.key)) { asked.add(hall.key); chip.plan(hall).then(() => feed()); }
+  return plan;
+}
+function fly(plan) {
+  const { at, n } = takeRange(batch * 1024), odd = n % 1024, whole = n - odd;
+  if (odd) {                             // a scrap left over from a pause: too small for the chip
+    const from = plus(at, whole);
+    absorb(from, odd, E.scan(hall, from.hi, from.lo, odd, cfg.thr, false, weights, hist, need));
+    if (whole && !running) gaps.push({ ...at, n: whole });   // that scrap held a hit to pause on
+    if (!whole || !running) return;
+  }
+  const job = { at, n: whole, epoch, h: hall, thr: cfg.thr, t: performance.now() };
+  // Nominate enough to know the best of the batch, and everything over the line. The chip has room
+  // to report 4096, so when the line is very low, stop at the score about 1000 of the batch reach.
+  let bin = E.BINS, above = 0;
+  while (bin > 0 && (above + hist[bin - 1]) * whole < 1000 * hallScanned) above += hist[--bin];
+  const cut = Math.max(Math.min(cfg.thr, 10 * Math.log10(whole) - 6), hallScanned ? bin * E.BIN : 0);
+  flying++;
+  chip.run(plan, at.hi, at.lo, whole / 1024, 16, cut - 0.05, weights, need)
+    .then(out => { flying--; landed(job, out); }, () => { flying--; chip.lost = true; if (job.epoch === epoch) gaps.push({ ...at, n: whole }); feed(); });
+}
+function landed(job, out) {
+  const now = performance.now(), ms = Math.max(0.3, now - Math.max(job.t, landedAt)), h = job.h;
+  landedAt = now;
+  if (job.epoch === epoch) {
+    batch = clamp(Math.round(batch * clamp(slice / ms, 0.4, 3)), 1, 65535);
+    const points = new Float32Array(out.buffer), r = { n: job.n, hitCount: 0, hits: [], best: null, cat: [] };
+    for (let i = 0; i < E.BINS; i++) { hist[i] += out[4 + i]; if (i * E.BIN >= job.thr) r.hitCount += out[4 + i]; }
+    const nominees = Array.from({ length: (out.length - OUT_HEAD) / 2 }, (_, i) => OUT_HEAD + 2 * i).sort((a, b) => points[b + 1] - points[a + 1]);
+    nominees.forEach((i, rank) => {
+      const p = plus(job.at, out[i] & 0x7fffffff);
+      if (out[i] >>> 31) r.cat.push(p);
+      if (rank >= 24) return;
+      E.generate(h, p.hi, p.lo, h.scanWords, null);
+      p.score = E.score(h, weights, null);
+      if (!r.best || p.score > r.best.score) r.best = p;
+      if (p.score >= job.thr) r.hits.push(p);
+    });
+    absorb(job.at, job.n, r);
+    chipN += job.n; chipMs += ms;
+    if (cfg.engine === 'auto' && chipMs > 1200 && !judged) {
+      judged = true;
+      if (chipN / chipMs * 1000 < guessCpu()) dull.add(h.key);
+    }
+  }
+  if (document.hidden) setTimeout(feed, 150); else feed();   // ease off in a hidden tab
+}
+let judged = false;
+function guessCpu() {                    // images per second the worker pool manages in this hall
+  if (!cpuSpeed) {
+    const t = performance.now(), n = 1500;
+    E.scan(hall, 1, 2, n, 999, false, weights, new Float64Array(E.BINS), need);
+    cpuSpeed = n / Math.max(0.1, performance.now() - t) * 1000 * cores;
+  }
+  return cpuSpeed;
+}
+
+let lastT = 0, beat = 0.1, rate = 0, rateMark = { t: 0, n: 0 }, slowAt = 0;
 function frame(t) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (t - lastT) / 1000);
   lastT = t;
   const speed = SPEEDS[cfg.speed];
   if (running) {
-    if (speed === Infinity) { if (pool.length) feed(); else scanHere(1e6, 11); }
-    else {
+    if (speed === Infinity) {
+      beat = clamp(dt, 0.004, beat * 1.002);   // the screen's own frame time
+      if (flying) slice = clamp(slice * (dt > Math.max(0.024, beat * 1.5) ? 0.85 : 1.02), 2, 9);   // give way when frames run late
+      if (pool.length || flying || chipPlan()) feed(); else { startPool(); scanHere(1e6, 11); }
+    } else {
       credit += dt * speed;
       const n = Math.floor(credit);
       if (n > 0) { credit -= n; scanHere(n, 8); }
     }
   }
   if (running && !pinned && win.last) {
-    if (speed <= 60) { const p = win.last; resetWindow(); show({ N: hall.N, pal: hall.pal, ...p }); note(`Scanning at ${speed}×`); }
-    else if (t - winAt > (cfg.mode === 'best' ? 650 : 90)) {
+    const here = { N: hall.N, pal: hall.pal };
+    if (speed <= 60) { const p = win.last; resetWindow(); show({ ...here, ...p }); note(`Scanning at ${speed}×`, true); }
+    else if (cfg.mode === 'last' ? t - winAt > 90 : t - winAt > hold && win.best) {
       const best = cfg.mode === 'best', p = best ? win.best : win.last, n = win.n;
       resetWindow();
-      show({ N: hall.N, pal: hall.pal, hi: p.hi, lo: p.lo });
-      note(best ? `Best of the last ${num(n)}` : 'Latest exhibit');
+      show({ ...here, hi: p.hi, lo: p.lo });
+      const caught = best && finds.has(view.id);
+      hold = caught ? 2400 : 850;          // a catch stays long enough to look at
+      note(!best ? 'Latest exhibit' : `${caught ? 'Caught: best' : 'Best'} of the last ${num(n)}`, true);
     }
-  } else if (running && pinned) { win.last = null; note('Inspecting. The scan goes on behind it.'); }
+  } else if (running && pinned) { win.last = null; if (!pen && !past.length) note('Inspecting. The scan goes on behind it.'); }
   if (t - slowAt > 300) {
     slowAt = t;
     const now = performance.now(), el = now - rateMark.t;
@@ -818,9 +1547,11 @@ function frame(t) {
       const r = (total - rateMark.n) / el * 1000;
       rate = rate ? rate * 0.6 + r * 0.4 : r;
       rateMark = { t: now, n: total };
+      if (speed === Infinity) paces[hall.key] = Math.round(rate);
     }
-    if (running) { stats(); drawHist(); }
+    if (running) { stats(); setSelf(); drawHist(); showSpeed(); }
     if (dirty) renderFinds();
+    if (bookDirty) renderBook();
   }
 }
 function stats() {
@@ -833,12 +1564,14 @@ function stats() {
 /* ---------- moving around ---------- */
 function goTo(p) {                       // show one exhibit, and carry on from there next time
   setRunning(false);
+  leavePen(); past = [];
   pinned = false;
   if (p.N !== cfg.N || p.pal !== cfg.pal) setHall(p.N, p.pal);
   show(p);
+  epoch++;                               // results still on their way belong to the old place
   front = plus(p, 1); gaps = [];
 }
-const step = d => goTo({ N: view.N, pal: view.pal, ...plus(view, d) });
+const step = d => goTo({ N: view.N, pal: view.pal, tail: view.tail, ...plus(view, d) });
 function setHall(N, pal) {
   cfg.N = N; cfg.pal = pal;
   hall = E.hall(N, pal);
@@ -847,7 +1580,8 @@ function setHall(N, pal) {
 }
 function fresh() {                       // the score scale changed: start a new tally
   epoch++; gaps = []; hallScanned = 0; hist.fill(0); rate = 0; rateMark = { t: performance.now(), n: total };
-  resetWindow(); drawHist(); spaceNote(); save();
+  batch = 1; chipN = chipMs = cpuSpeed = 0; judged = false;
+  resetWindow(); setSelf(); drawHist(); spaceNote(); save();
 }
 
 /* ---------- gallery ---------- */
@@ -861,8 +1595,10 @@ function catchOne(p, kept) {
     if (!low || low.score >= p.score) return null;
     remove(low);
   }
-  const a = E.analyze(E.hall(p.N, p.pal), p.hi, p.lo, weights);
-  const f = { id, N: p.N, pal: p.pal, hi: p.hi, lo: p.lo, score: a.score, trait: a.trait, kept: !!kept, seq: ++order, el: null };
+  const h = E.hall(p.N, p.pal);
+  E.generate(h, p.hi, p.lo, h.scanWords, p.tail);
+  const a = E.read(h, weights);
+  const f = { id, N: p.N, pal: p.pal, hi: p.hi, lo: p.lo, tail: p.tail || null, score: a.score, trait: a.trait, kind: a.kind, kept: !!kept, seq: ++order, el: null };
   finds.set(id, f);
   dirty = true;
   return f;
@@ -874,28 +1610,33 @@ function card(f) {
   const text = document.createElement('span'), name = document.createElement('strong'), pts = document.createElement('span'), kept = document.createElement('span'), id = document.createElement('span');
   b.className = 'find'; b.type = 'button'; c.setAttribute('aria-hidden', 'true');
   name.textContent = f.trait; pts.className = 'pts'; pts.textContent = f.score.toFixed(1);
-  kept.className = 'kept'; id.className = 'id'; id.textContent = f.id;
+  kept.className = 'kept'; id.className = 'id'; id.textContent = f.id.slice(0, 60);
   c.width = c.height = f.N;
   const h = E.hall(f.N, f.pal);
-  E.generate(h, f.hi, f.lo, h.genWords);
-  drawTo(c, c.getContext('2d'), h);
+  E.generate(h, f.hi, f.lo, h.genWords, f.tail);
+  const a = E.read(h, weights);
+  drawTo(c, c.getContext('2d'), h, patchy(f) ? a.patch : null, true);
   text.append(name, pts, kept, id); b.append(c, text); li.append(b);
-  b.onclick = () => {
-    pinned = running;
-    show(f);
-    if (!running) note('Inspecting a saved exhibit');
-    try { history.replaceState(null, '', '#' + f.id); } catch {}
-    if (innerWidth < 680) $('sky').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-  };
+  b.onclick = () => inspect(f, 'Inspecting a saved exhibit');
   f.el = li; f.keptEl = kept;
 }
+function inspect(p, why) {               // look at an exhibit without stopping the scan
+  leavePen(); past = [];
+  pinned = running;
+  show(p);
+  if (!running) note(why);
+  try { if (view.id.length < 300) history.replaceState(null, '', '#' + view.id); } catch {}
+  if (innerWidth < 680) $('sky').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+}
+const chosen = f => !cfg.only || (cfg.only === 'kept' ? f.kept : cfg.only === 'mass' ? f.kind === 'blob' || f.kind === 'shape' : f.kind === cfg.only);
 function renderFinds(force) {
-  $('count').textContent = finds.size >= CAP ? `${CAP}, full: new finds replace the weakest` : num(finds.size);
-  $('empty').hidden = finds.size > 0;
+  const n = finds.size;
+  $('count').textContent = n >= CAP ? `${CAP}, full` : n === 1 ? '1 anomaly' : num(n) + ' anomalies';
+  $('count').title = n >= CAP ? 'New finds replace the weakest one you have not kept' : '';
   if (holding && !force) return;         // keep cards still while the pointer is over them
   dirty = false;
   for (const el of gone.splice(0)) el.remove();
-  const all = [...finds.values()].sort(cfg.sort === 'new' ? (a, b) => b.seq - a.seq : (a, b) => b.score - a.score);
+  const all = [...finds.values()].filter(chosen).sort(cfg.sort === 'new' ? (a, b) => b.seq - a.seq : (a, b) => b.score - a.score);
   const list = $('list'), side = innerWidth < 680, from = side ? list.scrollLeft : list.scrollTop, pos = el => side ? el.offsetLeft : el.offsetTop;
   const anchor = from > 24 ? [...list.children].find(el => pos(el) - pos(list.firstChild) >= from - 1) : null, was = anchor && pos(anchor);
   let at = list.firstChild;
@@ -904,24 +1645,295 @@ function renderFinds(force) {
     f.keptEl.textContent = f.kept ? 'Kept' : '';
     if (f.el === at) at = at.nextSibling; else list.insertBefore(f.el, at);
   }
-  list[side ? 'scrollLeft' : 'scrollTop'] = anchor ? from + pos(anchor) - was : 0;   // new cards never move what you are looking at
+  while (at) { const next = at.nextSibling; at.remove(); at = next; }   // filtered out
+  $('empty').hidden = all.length > 0 || cfg.tab === 'book';
+  $('empty').textContent = n ? 'Nothing of this kind yet.' : 'Nothing caught yet. Press Play, or lower the score to catch from.';
+  list[side ? 'scrollLeft' : 'scrollTop'] = anchor && anchor.isConnected ? from + pos(anchor) - was : 0;   // new cards never move what you are looking at
   if (view) syncView();
   save();
 }
 $('list').addEventListener('pointerenter', e => { holding = e.pointerType === 'mouse'; });
 $('list').addEventListener('pointerleave', () => { holding = false; });
 
+/* ---------- catalog: the closest match found so far for each picture the detector knows ---------- */
+let bookDirty = true;
+function logPictures(p) {                // only scanned exhibits count, not what you draw
+  const h = E.hall(p.N, p.pal);
+  E.generate(h, p.hi, p.lo, h.scanWords, null);
+  for (const s of E.sightings(h)) if (s.err < need[s.pic]) {
+    need[s.pic] = s.err;
+    const rows = Array.from({ length: 8 }, (_, y) => ((E.rows[s.y + y] >>> s.x) & 255) ^ (s.inv ? 255 : 0));
+    book[s.pic] = { N: p.N, pal: p.pal, hi: p.hi, lo: p.lo, err: s.err, rows };
+    bookDirty = true;
+  }
+}
+const cells = E.PICTURES.map((p, i) => {
+  const b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
+  b.type = 'button'; b.className = 'cell'; c.width = c.height = 10;
+  b.append(c, s);
+  b.onclick = () => {
+    const f = book[i];
+    if (f) return inspect({ ...f, tail: null }, p.name);
+    const here = hall.patches * hall.bank.pic.filter(v => v === i).length * E.CLOSE, speed = running ? rate : paces[hall.key] || 0;
+    note(`${p.name}: not found yet. It turns up in about 1 of every ${rough.format(1 / here)} images on this grid` + (speed > 1e4 ? `, or every ${span(1 / here / speed)} at this speed.` : '.'));
+  };
+  $('cells').append(b);
+  return { b, c: c.getContext('2d'), s };
+});
+const span = s => s < 90 ? Math.max(1, Math.round(s)) + ' seconds' : s < 5400 ? Math.round(s / 60) + ' minutes' : s < 172800 ? Math.round(s / 3600) + ' hours' : Math.round(s / 86400) + ' days';
+function renderBook() {
+  bookDirty = false;
+  let got = 0;
+  cells.forEach(({ b, c, s }, i) => {
+    const f = book[i], name = E.PICTURES[i].name, text = f ? (f.err ? f.err + ' off' : 'exact') : '';
+    if (f) got++;
+    if (b.dataset.err === text) return;
+    b.dataset.err = text;
+    b.classList.toggle('got', !!f);
+    c.fillStyle = f ? '#1a4244' : '#0c1d22'; c.fillRect(0, 0, 10, 10);
+    if (f) stampGlyph(c, f.rows, '#e9f0ea', 1, 1, true); else stampGlyph(c, E.PICTURES[i].rows, '#2f4d55', 1, 1);
+    s.textContent = text || '\u00a0';
+    b.title = name;
+    b.setAttribute('aria-label', f ? `${name}, closest match ${text}` : `${name}, not found yet`);
+  });
+  $('found').textContent = `${got} of ${cells.length}`;
+  drawWord();
+  save();
+}
+const glyphOf = ch => E.PICTURES.findIndex(p => p.name === (/\d/.test(ch) ? 'Number ' : 'Letter ') + ch);
+const wordNow = () => ($('word').value.toUpperCase().replace(/[^A-Z0-9 ]/g, '') || 'BABEL').slice(0, 12);
+function drawWord() {
+  const text = wordNow(), c = $('typed'), g = c.getContext('2d'), missing = new Set();
+  c.width = text.length * 9 + 1; c.height = 10;
+  c.style.width = c.width * 12 + 'px';
+  g.fillStyle = '#16393f'; g.fillRect(0, 0, c.width, 10);
+  [...text].forEach((ch, i) => {
+    const k = glyphOf(ch), f = book[k];
+    if (k < 0) return;
+    if (f) stampGlyph(g, f.rows, '#e9f0ea', 1 + i * 9, 1, true);
+    else { missing.add(ch); stampGlyph(g, E.PICTURES[k].rows, '#2f5a61', 1 + i * 9, 1); }
+  });
+  $('lacking').textContent = missing.size ? `Still to be found: ${[...missing].join(', ')}.` : '';
+}
+$('word').oninput = drawWord;
+$('write').onsubmit = e => { e.preventDefault(); savePng($('typed'), 32, wordNow().trim().toLowerCase().replace(/ +/g, '-') + '.png'); };
+
+/* ---------- drawing your own: every stroke moves the plate to another exhibit ---------- */
+let pen = null;                          // { ink, last, cell } while the plate can be drawn on
+const rgbOf = (pal, v) => pal === 'M' ? (v ? 0xffffff : 0) : pal === 'G' ? v * 0x555555 : pal === 'R' ? E.RETRO[v] : v;
+function nearestValue(pal, rgb) {
+  const r = rgb >> 16, g = rgb >> 8 & 255, b = rgb & 255, lum = 0.299 * r + 0.587 * g + 0.114 * b;
+  if (pal === 'M') return lum > 127 ? 1 : 0;
+  if (pal === 'G') return Math.round(lum / 85);
+  if (pal === 'C') return rgb;
+  let best = 0, near = 1e9;
+  E.RETRO.forEach((c, i) => { const d = 3 * (r - (c >> 16)) ** 2 + 6 * (g - (c >> 8 & 255)) ** 2 + (b - (c & 255)) ** 2; if (d < near) { near = d; best = i; } });
+  return best;
+}
+function recall(p) { const h = E.hall(p.N, p.pal); E.generate(h, p.hi, p.lo, h.genWords, p.tail); return h; }   // its planes, back in the engine
+// Put pixels on the plate from a function (x, y) -> palette value, and go to where that image lives.
+function place(N, pal, value) {
+  const h = E.hall(N, pal);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) E.setPixel(h, x, y, value(x, y));
+  show({ N, pal, ...E.locate(h) });
+}
+function remember() { past.push(view); if (past.length > 300) past.shift(); }
+const reveal = () => $('plate').scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });   // on a phone the buttons sit below the plate
+function takePen() {
+  if (pen) return;
+  if (running) pinned = true;
+  past = [];
+  pen = { ink: 0, last: null, cell: null };
+  $('draw').hidden = false; $('looks').hidden = $('acts').hidden = true; $('plate').classList.add('drawing');
+  $('view').tabIndex = 0;
+  showInks();
+  remember();
+  place(cfg.N, cfg.pal, () => 0);
+  note('Draw on the plate');
+  reveal();
+}
+function leavePen() {
+  if (!pen) return;
+  pen = null;
+  $('draw').hidden = true; $('looks').hidden = $('acts').hidden = false; $('plate').classList.remove('drawing');
+  $('view').removeAttribute('tabindex');
+  setGuide('');
+}
+function showInks() {
+  const box = $('inks'), count = { M: 2, G: 4, R: 16, C: 0 }[cfg.pal];
+  box.className = cfg.pal === 'R' || cfg.pal === 'C' ? 'many' : '';
+  box.replaceChildren();
+  const pick = (ink, el) => { pen.ink = ink; for (const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === el)); };
+  const swatch = (ink, css) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.style.background = css; b.setAttribute('aria-label', 'Color ' + css); b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => pick(ink, b);
+    box.append(b);
+    return b;
+  };
+  const css = v => '#' + rgbOf(cfg.pal === 'C' ? 'R' : cfg.pal, v).toString(16).padStart(6, '0');
+  const all = Array.from({ length: count || 16 }, (_, v) => swatch(cfg.pal === 'C' ? E.RETRO[v] : v, css(v)));
+  if (cfg.pal === 'C') {
+    const any = document.createElement('input');
+    any.type = 'color'; any.id = 'anyInk'; any.value = '#ff6f59'; any.setAttribute('aria-label', 'Any color');
+    any.oninput = () => pick(parseInt(any.value.slice(1), 16), any);
+    any.onclick = any.oninput;
+    box.append(any);
+  }
+  pick(cfg.pal === 'C' ? 0xffffff : all.length - 1, all[all.length - 1]);
+}
+function dot(h, x, y) { if (x >= 0 && y >= 0 && x < h.N && y < h.N) E.setPixel(h, x, y, pen.laid); }
+function stroke(x, y) {                  // from the last cell to this one
+  const h = recall(view), [x0, y0] = pen.last || [x, y], n = Math.max(Math.abs(x - x0), Math.abs(y - y0), 1);
+  for (let i = 0; i <= n; i++) dot(h, Math.round(x0 + (x - x0) * i / n), Math.round(y0 + (y - y0) * i / n));
+  pen.last = [x, y];
+  show({ N: h.N, pal: h.pal, ...E.locate(h) });
+}
+function startStroke(x, y) {
+  const h = recall(view);
+  remember();
+  pen.laid = h.pal === 'M' && E.getPixel(h, clamp(x, 0, h.N - 1), clamp(y, 0, h.N - 1)) === pen.ink ? 1 - pen.ink : pen.ink;   // in black & white, a second touch flips back
+  pen.last = null;
+  stroke(x, y);
+}
+const cellAt = e => { const r = $('view').getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * view.N), Math.floor((e.clientY - r.top) / r.height * view.N)]; };
+$('view').addEventListener('pointerdown', e => {
+  if (!pen || e.button) return;
+  e.preventDefault();
+  try { $('view').setPointerCapture(e.pointerId); } catch {}
+  pen.cell = null;
+  startStroke(...cellAt(e));
+});
+$('view').addEventListener('pointermove', e => { if (pen && pen.last) { const c = cellAt(e); if (c[0] !== pen.last[0] || c[1] !== pen.last[1]) stroke(...c); } });
+for (const t of ['pointerup', 'pointercancel']) $('view').addEventListener(t, () => { if (pen) pen.last = null; });
+$('view').addEventListener('keydown', e => {   // drawing from the keyboard: arrows move a cursor, space paints
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!pen || (!d && e.key !== ' ' && e.key !== 'Enter')) return;
+  e.preventDefault(); e.stopPropagation();
+  const N = view.N, c = pen.cell = pen.cell || [N >> 1, N >> 1];
+  if (d) { c[0] = clamp(c[0] + d[0], 0, N - 1); c[1] = clamp(c[1] + d[1], 0, N - 1); } else { startStroke(...c); pen.last = null; }
+  setGuide(`M${c[0]} ${c[1]}h1v1h-1z`);
+});
+$('pen').onclick = takePen;
+$('finish').onclick = () => { const v = view; leavePen(); show(v); note('This exact picture has always been at this ID'); $('pen').focus(); };
+$('blank').onclick = () => { remember(); place(cfg.N, cfg.pal, () => 0); };
+$('undo').onclick = $('unstroke').onclick = () => { if (past.length) { show(past.pop()); syncView(); note(past.length || pen ? 'Undone' : 'Back to the original'); } };
+$('photo').onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file || !pen) return;
+  let pic;
+  try { pic = await createImageBitmap(file); } catch { return note('That file could not be read as a picture'); }
+  const N = cfg.N, pal = cfg.pal, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), side = Math.min(pic.width, pic.height);
+  c.width = c.height = N; g.imageSmoothingQuality = 'high';
+  g.drawImage(pic, (pic.width - side) / 2, (pic.height - side) / 2, side, side, 0, 0, N, N);
+  const d = g.getImageData(0, 0, N, N).data, lum = Array.from({ length: N * N }, (_, i) => 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2]);
+  const sorted = [...lum].sort((a, b) => a - b), lo = sorted[N * N * 0.05 | 0], hi = Math.max(lo + 1, sorted[N * N * 0.95 | 0]);
+  if (!pen) return;
+  remember();
+  place(N, pal, (x, y) => {              // few shades: stretch the contrast first, so the picture survives
+    const i = y * N + x, v = clamp((lum[i] - lo) / (hi - lo), 0, 1);
+    return pal === 'M' ? (v > 0.5 ? 1 : 0) : pal === 'G' ? Math.round(v * 3) : nearestValue(pal, d[4 * i] << 16 | d[4 * i + 1] << 8 | d[4 * i + 2]);
+  });
+  note('Your picture was already in the library, at this ID');
+};
+
+/* ---------- developing ----------
+   Each pixel in turn takes the color that agrees best with its old self, its neighbors and what
+   the detector saw there: the catalog picture, the mirror image or the large shape. */
+function developer(h, a) {
+  const { N, n, pal } = h, P = a.patch, spot = patchy(a), V = new Int32Array(n), twin = new Int32Array(n).fill(-1), want = new Int8Array(n);
+  const inside = i => !spot || N === 8 || (i % N >= P.x && i % N < P.x + 8 && (i / N | 0) >= P.y && (i / N | 0) < P.y + 8);
+  const rgb = v => rgbOf(pal, v), light = v => E.light(pal, v);
+  const gap = (a, b) => { a = rgb(a); b = rgb(b); return (Math.abs((a >> 16) - (b >> 16)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255))) / 765; };
+  for (let i = 0; i < n; i++) V[i] = E.getPixel(h, i % N, i / N | 0);
+  const old = V.slice();
+  let ground = a.kind === 'picture' ? !!P.inv : false, rim = 0;
+  for (let i = 0; i < n; i++) {
+    const x = i % N, y = i / N | 0, u = x - (P ? P.x : 0), v = y - (P ? P.y : 0);
+    if (a.kind === 'picture' && inside(i)) want[i] = (v < 4 ? h.bank.lo : h.bank.hi)[P.s] >>> ((v & 3) * 8 + u) & 1 ? 1 : -1;
+    else if (a.kind === 'creature' && inside(i)) { twin[i] = y * N + 2 * P.x + 7 - x; if (!u || !v || u === 7 || v === 7) rim += light(V[i]) ? 1 : -1; }
+    else if (a.kind === 'symmetry') twin[i] = a.axis === 2 ? (N - 1 - y) * N + x : y * N + N - 1 - x;
+    else if (a.kind === 'shape') want[i] = !!(a.shapeId === 3 ? x < N / 2 : a.shapeId === 4 ? y < N / 2 : E.shapeAt(h, a.shapeId, x, y)) === a.light ? 1 : -1;
+  }
+  if (a.kind === 'creature') {           // the tone around its edge is the background, unless that leaves only a few dots
+    ground = rim > 0;
+    let body = 0;
+    for (let i = 0; i < n; i++) if (inside(i) && light(V[i]) !== ground) body++;
+    if (body < 24) ground = !ground;
+  }
+  // one typical color for light and one for dark, pushed apart so that they read as such
+  const push = (v, to, k) => [16, 8, 0].reduce((s, b) => s | Math.round((v >> b & 255) + (to - (v >> b & 255)) * k) << b, 0);
+  const typical = (bright, near) => {
+    const some = [...V].filter((v, i) => inside(i) === near && light(v) === bright);
+    if (pal === 'M' || pal === 'G') return bright ? (pal === 'M' ? 1 : 3) : 0;
+    if (pal === 'R') { const c = new Map(); let best = bright ? 15 : 0, most = 0; for (const v of some) { c.set(v, (c.get(v) || 0) + 1); if (c.get(v) > most) { most = c.get(v); best = v; } } return best; }
+    const mean = [16, 8, 0].reduce((s, b) => s | Math.round(some.reduce((t, v) => t + (v >> b & 255), 0) / Math.max(1, some.length)) << b, 0);
+    return push(mean, bright ? 255 : 0, 0.5);
+  };
+  const back = typical(ground, false), pair = [typical(false, true), typical(true, true)], few = pal === 'C' ? null : Array.from({ length: { M: 2, G: 4, R: 16 }[pal] }, (_, v) => v);
+  const calm = a.kind === 'creature' ? 0.5 : 1, self = a.kind === 'creature' ? 3 : 1.5, pull = a.kind === 'picture' ? 9 : 1.4;
+  let seed = 7;
+  const rnd = () => (seed = Math.imul(seed, 1103515245) + 12345 >>> 0) / 4294967296;
+  return {
+    step(last) {
+      for (let i = 0; i < n; i++) {
+        if (rnd() > 0.2 && !last) continue;
+        if (!inside(i)) { V[i] = back; continue; }
+        const x = i % N, y = i / N | 0, near = [];
+        for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) {
+          const j = i + v * N + u;
+          if ((u || v) && x + u >= 0 && y + v >= 0 && x + u < N && y + v < N && inside(j)) near.push(V[j], u && v ? 0.7 * calm : calm);
+        }
+        let best = V[i], low = 1e9;
+        for (const v of few || [V[i], old[i], ...near.filter((_, k) => k % 2 === 0), ...pair]) {
+          let cost = self * gap(v, old[i]);
+          for (let k = 0; k < near.length; k += 2) cost += near[k + 1] * gap(v, near[k]);
+          if (twin[i] >= 0) cost += 3.5 * gap(v, V[twin[i]]);
+          if (want[i] && light(v) !== want[i] > 0) cost += pull;
+          if (cost < low - 1e-9) { low = cost; best = v; }
+        }
+        V[i] = best;
+      }
+      if (!last) return;
+      for (let i = 0; i < n; i++) if (inside(i)) {
+        if (spot && light(V[i]) === ground) V[i] = back;
+        else if (pal === 'C' && (spot || a.kind === 'shape')) V[i] = push(V[i], light(V[i]) ? 255 : 0, 0.45);
+      }
+    },
+    write() { for (let i = 0; i < n; i++) E.setPixel(h, i % N, i / N | 0, V[i]); },
+  };
+}
+async function develop() {
+  if (running) pinned = true;
+  const from = view, h = recall(from), work = developer(h, E.read(h, weights)), mine = ++film, frames = 26;
+  setGuide('');
+  syncView();
+  note('Developing');
+  reveal();
+  for (let i = 0; i < frames; i++) {
+    work.step(i === frames - 1);
+    if (still) continue;
+    work.write();
+    drawTo($('view'), vctx, h, null);
+    await new Promise(r => setTimeout(r, 50));
+    if (mine !== film) return;           // the plate moved on
+  }
+  work.write();
+  const to = { N: h.N, pal: h.pal, ...E.locate(h) }, same = idOf(to) === from.id;
+  if (!same) past.push(from);
+  show(to);
+  note(same ? 'Nothing left to clear away' : 'Developed: this cleaner picture has an ID of its own');
+}
+
 /* ---------- saving PNGs: a link on its own, the host's save dialog inside claude.ai ---------- */
 const saver = window.claude && window.claude.use ? window.claude.use('downloads').catch(() => null) : null;
-async function download() {
-  const v = view, h = E.hall(v.N, v.pal), side = 768, src = document.createElement('canvas'), out = document.createElement('canvas');
-  E.generate(h, v.hi, v.lo, h.genWords);
-  drawTo(src, src.getContext('2d'), h);
-  out.width = out.height = side;
-  const c = out.getContext('2d');
+async function savePng(src, scale, filename) {
+  const out = document.createElement('canvas'), c = out.getContext('2d');
+  out.width = src.width * scale; out.height = src.height * scale;
   c.imageSmoothingEnabled = false;
-  c.drawImage(src, 0, 0, side, side);
-  const blob = await new Promise(r => out.toBlob(r, 'image/png')), filename = v.id + '.png';
+  c.drawImage(src, 0, 0, out.width, out.height);
+  const blob = await new Promise(r => out.toBlob(r, 'image/png'));
   if (saver) {
     const d = await saver;
     if (!d) return note('Saving is not available in this view');
@@ -935,25 +1947,27 @@ async function download() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   note('Saved ' + filename);
 }
+function download() {                    // always the bare image, without the tracing
+  const src = document.createElement('canvas');
+  drawTo(src, src.getContext('2d'), recall(view), null);
+  return savePng(src, 768 / view.N, view.id.slice(0, 60) + '.png');
+}
 
 /* ---------- score chart ---------- */
-const hctx = $('hist').getContext('2d'), DOMAIN = 90, PAD = 10;
-const bins = DOMAIN / E.BIN;
+const hctx = $('hist').getContext('2d'), DOMAIN = E.BINS * E.BIN, PAD = 10;
 function drawHist() {
-  const c = $('hist'), dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  const c = $('hist'), dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight, bins = E.BINS;
   if (!w) return;
   if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
   hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   hctx.clearRect(0, 0, w, h);
-  const base = h - 18, plot = w - 2 * PAD, bw = plot / bins, max = Math.max(1000, ...hist), top = Math.log10(max) + 0.3;
-  const y = n => n > 0 ? Math.max(2, (Math.log10(n) + 0.3) / top * (base - 20)) : 0;
+  const base = h - 18, plot = w - 2 * PAD, bw = plot / bins, top = Math.log10(Math.max(1000, ...hist)) + 0.3;
   for (let i = 0; i < bins; i++) {
-    const n = i === bins - 1 ? hist.slice(i).reduce((a, b) => a + b, 0) : hist[i];
-    if (!n) continue;
-    const t = y(n);
+    if (!hist[i]) continue;
+    const t = Math.max(2, (Math.log10(hist[i]) + 0.3) / top * (base - 20));
     hctx.fillStyle = i * E.BIN >= cfg.thr ? '#ff6f59' : '#5f8a90';
     hctx.beginPath();
-    hctx.roundRect ? hctx.roundRect(PAD + i * bw, base - t, bw - 2, t, [Math.min(2, t), Math.min(2, t), 0, 0]) : hctx.rect(PAD + i * bw, base - t, bw - 2, t);
+    hctx.roundRect ? hctx.roundRect(PAD + i * bw, base - t, bw - 1, t, [Math.min(2, t), Math.min(2, t), 0, 0]) : hctx.rect(PAD + i * bw, base - t, bw - 1, t);
     hctx.fill();
   }
   hctx.fillStyle = '#2a464e'; hctx.fillRect(PAD, base, plot, 1);
@@ -964,20 +1978,18 @@ function drawHist() {
   hctx.textAlign = 'left'; hctx.fillText('pure static', PAD, h);
   hctx.textAlign = 'right'; hctx.fillText('structure', w - PAD, h);
   let over = 0;
-  for (let i = Math.ceil(cfg.thr / E.BIN); i < hist.length; i++) over += hist[i];
+  for (let i = Math.ceil(cfg.thr / E.BIN); i < bins; i++) over += hist[i];
   const text = !hallScanned ? 'Bar height is a log scale: each step up means ten times more images.'
     : over ? `About 1 in ${rough.format(hallScanned / over)} images here scores that high.`
     : `None of the ${rough.format(hallScanned)} images scanned here scored that high.`;
   if ($('odds').textContent !== text) $('odds').textContent = text;
 }
 $('hist').addEventListener('pointermove', e => {
-  const r = $('hist').getBoundingClientRect(), i = Math.floor((e.clientX - r.left - PAD) / (r.width - 2 * PAD) * bins);
-  const tip = $('tip');
-  if (i < 0 || i >= bins) { tip.hidden = true; return; }
-  const last = i === bins - 1, n = last ? hist.slice(i).reduce((a, b) => a + b, 0) : hist[i];
+  const r = $('hist').getBoundingClientRect(), i = Math.floor((e.clientX - r.left - PAD) / (r.width - 2 * PAD) * E.BINS), tip = $('tip');
+  if (i < 0 || i >= E.BINS) { tip.hidden = true; return; }
   tip.hidden = false;
-  tip.textContent = `Score ${i * E.BIN}${last ? ' and up' : ' to ' + (i + 1) * E.BIN}: ${num(n)} images`;
-  tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, e.clientX - r.left - tip.offsetWidth / 2)) + 'px';
+  tip.textContent = `Score ${i * E.BIN}${i === E.BINS - 1 ? ' and up' : ' to ' + (i + 1) * E.BIN}: ${num(hist[i])} images`;
+  tip.style.left = clamp(e.clientX - r.left - tip.offsetWidth / 2, 0, r.width - tip.offsetWidth) + 'px';
 });
 $('hist').addEventListener('pointerleave', () => { $('tip').hidden = true; });
 
@@ -987,41 +1999,46 @@ function spaceNote() {
   const key = cfg.N + cfg.pal + Math.round(Math.log10(rate || 1) * 4);
   if (spaceNote.key === key) return;
   spaceNote.key = key;
-  const el = $('space'), sup = (a, b) => { const s = document.createElement('b'), u = document.createElement('sup'); s.textContent = a; u.textContent = full.format(b); s.append(u); return s; };
-  el.replaceChildren('This hall holds ', sup('2', bits), ' possible images');
+  const el = $('space');
+  el.replaceChildren('This hall holds ', power('2', bits, 'b'), ' possible images, and every one of them has an ID.');
   if (rate > 100) {
     const y = log - Math.log10(rate * 3.156e7);
-    el.append('. At this rate, seeing them all would take ', y > 6 ? sup('10', Math.round(y)) : 'about ' + rough.format(10 ** y), ' years');
+    el.append(' At this rate, seeing them all would take ', y > 6 ? power('10', Math.round(y), 'b') : 'about ' + rough.format(10 ** y), ' years.');
   }
-  el.append(bits <= 64 ? '. Each one has its own ID.' : '. IDs reach ', ...(bits <= 64 ? [] : [sup('2', 64), ' of them. Smaller grids give better odds.']));
 }
 
-/* ---------- remembering settings and finds in this browser ---------- */
+/* ---------- remembering settings, finds and the catalog in this browser ---------- */
 let saveT = 0;
 function save() { saveT = saveT || setTimeout(saveNow, 1000); }
 function saveNow() {
   clearTimeout(saveT); saveT = 0;
   try {
-    localStorage.setItem(STORE, JSON.stringify({ cfg, finds: [...finds.values()].map(f => [f.id, +f.score.toFixed(3), f.trait, f.kept ? 1 : 0]) }));
+    localStorage.setItem(STORE, JSON.stringify({ cfg, pace: paces[hall.key] || 0,
+      finds: [...finds.values()].map(f => [f.id, +f.score.toFixed(3), f.trait, f.kept ? 1 : 0, f.kind]),
+      book: book.map(f => f && idOf(f)) }));
   } catch {}
 }
 function load() {
   let s;
   try { s = JSON.parse(localStorage.getItem(STORE)); } catch {}
   if (!s) return;
-  const c = s.cfg || {}, ok = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
-  if (SIZES.includes(c.N)) cfg.N = c.N;
-  if (PALS.some(p => p.k === c.pal)) cfg.pal = c.pal;
+  const c = s.cfg || {}, ok = (v, a, b) => Number.isFinite(v) && v >= a && v <= b, known = c.v === 2, from = (k, list) => { if (list.includes(c[k])) cfg[k] = c[k]; };
+  from('N', SIZES); from('pal', PALS.map(p => p.k)); from('mode', ['best', 'last']); from('sort', ['new', 'score']);
+  from('look', ['trace', 'plain', 'squint']); from('engine', ['auto', 'gpu', 'cpu']); from('tab', ['list', 'book']);
   if (ok(c.speed, 0, 6)) cfg.speed = c.speed | 0;
-  if (ok(c.thr, 30, 90)) cfg.thr = c.thr & ~1;
   cfg.auto = c.auto === true;
-  if (c.mode === 'last') cfg.mode = 'last';
-  if (c.sort === 'score') cfg.sort = 'score';
-  if (Array.isArray(c.w) && c.w.length === 3 && c.w.every(v => ok(v, 0, 100))) cfg.w = c.w;
-  for (const [id, score, trait, kept] of Array.isArray(s.finds) ? s.finds.slice(0, 1000).reverse() : []) {
+  if (known && ok(c.thr, 10, 120)) cfg.thr = c.thr & ~1;     // scores from before version 2 were on another scale
+  if (known && c.self === false) cfg.self = false;
+  if (Array.isArray(c.w) && c.w.every(v => ok(v, 0, 100))) cfg.w = cfg.w.map((v, i) => i in c.w ? c.w[i] : v);
+  showMix();
+  if (ok(s.pace, 1, 1e12)) paces[cfg.N + cfg.pal] = s.pace;
+  for (const [id, score, trait, kept, kind] of Array.isArray(s.finds) ? s.finds.filter(Array.isArray).slice(0, 1000) : []) {
     const p = parseId(String(id));
-    if (p && Number.isFinite(score)) finds.set(idOf(p), { ...p, id: idOf(p), score, trait: String(trait), kept: !!kept, seq: ++order, el: null });
+    if (!p) continue;
+    const a = known && Number.isFinite(score) ? { score, trait: String(trait), kind: String(kind) } : E.read(recall(p), weights);
+    finds.set(idOf(p), { ...p, id: idOf(p), score: a.score, trait: a.trait, kind: a.kind, kept: !!kept, seq: ++order, el: null });
   }
+  for (const id of Array.isArray(s.book) ? s.book : []) { const p = id && parseId(String(id)); if (p) logPictures(p); }
 }
 addEventListener('pagehide', saveNow);
 
@@ -1029,10 +2046,19 @@ addEventListener('pagehide', saveNow);
 $('sizes').innerHTML = SIZES.map(n => `<label><input type="radio" name="size" id="size-${n}" value="${n}">${n}×${n}</label>`).join('');
 $('pals').innerHTML = PALS.map(p => `<label><input type="radio" name="pal" id="pal-${p.k}" value="${p.k}"><span><span class="sw" style="margin-inline:auto">${p.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>${p.name}</span></label>`).join('');
 
-function changeHall(N, pal) {            // same exhibit number, different hall
+function changeHall(N, pal) {            // the same exhibit number in another hall; a drawing comes along pixel by pixel
   const at = view || front;
+  if (pen) {
+    const old = recall(view), colors = Array.from({ length: old.n }, (_, i) => rgbOf(old.pal, E.getPixel(old, i % old.N, i / old.N | 0)));
+    setHall(N, pal);
+    past = [];
+    place(N, pal, (x, y) => nearestValue(pal, colors[(y * old.N / N | 0) * old.N + (x * old.N / N | 0)]));
+    front = randomSpot();
+    showInks();
+    return feed();
+  }
   setHall(N, pal);
-  pinned = false;
+  past = []; pinned = false;
   show({ N, pal, hi: at.hi, lo: at.lo });
   front = plus(at, 1);
   syncView(); feed();
@@ -1042,13 +2068,15 @@ $('pals').onchange = e => changeHall(cfg.N, e.target.value);
 $('play').onclick = () => setRunning(!running);
 $('fwd').onclick = () => step(1);
 $('back').onclick = () => step(-1);
-$('live').onclick = () => { pinned = false; resetWindow(); syncView(); note('Scanning'); };
+$('live').onclick = () => { leavePen(); past = []; pinned = false; resetWindow(); syncView(); note('Scanning'); };
 $('dl').onclick = download;
+$('develop').onclick = develop;
 $('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(view.id); note('Copied ' + view.id); }
+  try { await navigator.clipboard.writeText(view.id); note(view.id.length > 22 ? `Copied all ${full.format(view.id.length)} characters of the ID` : 'Copied ' + view.id); }
   catch { getSelection().selectAllChildren($('eid')); note('Press copy: the ID is selected'); }
 };
-$('squint').onclick = () => $('squint').setAttribute('aria-pressed', String($('plate').classList.toggle('squint')));
+function setLook() { $('plate').classList.toggle('squint', cfg.look === 'squint'); if (view) show(view); }
+$('looks').onchange = e => { cfg.look = e.target.value; setLook(); save(); };
 $('keep').onclick = () => {
   let f = finds.get(view.id);
   if (f) f.kept = !f.kept; else f = catchOne(view, true);
@@ -1059,29 +2087,52 @@ $('drop').onclick = () => { const f = finds.get(view.id); if (f) { remove(f); re
 $('jump').onsubmit = e => {
   e.preventDefault();
   const t = $('seed').value;
-  if (!t.trim()) return $('seed').focus();
+  if (!t.trim()) { goTo({ N: cfg.N, pal: cfg.pal, ...randomSpot() }); return note('A random exhibit'); }
   goTo(parseJump(t));
-  note(parseId(t) ? 'Exhibit found' : `“${t.trim()}” always opens this exhibit`);
+  note(parseId(t) ? 'Exhibit found' : `“${t.trim().slice(0, 40)}” always opens this exhibit`);
 };
 function showSpeed() {
-  const s = SPEEDS[cfg.speed], t = s === Infinity ? 'Turbo' : full.format(s) + '×';
-  $('speedOut').textContent = s === Infinity ? 'Turbo' : s === 1 ? '1×, one a second' : t;
-  $('speed').setAttribute('aria-valuetext', t);
+  const s = SPEEDS[cfg.speed], on = !running ? '' : flying ? ', on the graphics chip' : pool.length > 1 ? `, on ${pool.length} processor cores` : '';
+  const t = s === Infinity ? 'Turbo' + on : s === 1 ? '1×, one a second' : full.format(s) + '×';
+  if ($('speedOut').textContent !== t) $('speedOut').textContent = t;
+  $('speed').setAttribute('aria-valuetext', s === Infinity ? 'Turbo' : full.format(s) + '×');
 }
-$('speed').oninput = e => { cfg.speed = +e.target.value; credit = 0; resetWindow(); showSpeed(); feed(); save(); };
-$('thr').oninput = e => {
-  if (+e.target.value < 30) e.target.value = 30;
-  cfg.thr = +e.target.value;
+$('speed').oninput = e => { cfg.speed = +e.target.value; credit = 0; rate = 0; rateMark = { t: performance.now(), n: total }; resetWindow(); setSelf(); showSpeed(); feed(); save(); };
+const LOWEST = 10;
+function setThr(v) {
+  cfg.thr = clamp(v, LOWEST, DOMAIN);
+  $('thr').value = cfg.thr;
   $('thrOut').textContent = cfg.thr;
-  $('plate').classList.toggle('hit', finds.has(view.id) || view.score >= cfg.thr);
-  drawHist(); save();
-};
+  if (view) $('plate').classList.toggle('hit', finds.has(view.id) || view.score >= cfg.thr);
+}
+function setSelf() {                     // put the line where this speed brings a catch every 2.5 seconds or so
+  if (!cfg.self) return;
+  const s = SPEEDS[cfg.speed], want = 2.5 * (s === Infinity ? rate || paces[hall.key] || 1e6 : s);   // images per catch
+  let v = Math.max(36, 10 * Math.log10(want));   // what the scale promises: 10 points per factor of ten
+  if (hallScanned > 1e5 && s > 60) {     // better: how scores have really fallen in this hall, with these weights
+    const level = count => { let i = E.BINS, n = 0; while (i > 0 && n < count) n += hist[--i]; return { v: i * E.BIN, n }; };
+    const a = level(Math.max(30, hallScanned / want)), b = level(100 * a.n);
+    if (a.v > b.v) v = a.v + (a.v - b.v) * Math.log10(want * a.n / hallScanned) / Math.log10(b.n / a.n);
+  }
+  if (Math.abs(v - cfg.thr) > 1.4) setThr(clamp(2 * Math.round(v / 2), LOWEST, 110));
+}
+$('thr').oninput = e => { cfg.self = $('self').checked = false; setThr(+e.target.value); drawHist(); save(); };
+$('self').onchange = e => { cfg.self = e.target.checked; setSelf(); drawHist(); save(); };
 $('auto').onchange = e => { cfg.auto = e.target.checked; save(); };
 $('modes').onchange = e => { cfg.mode = e.target.value; resetWindow(); save(); };
-const mix = [0, 1, 2].map(i => $('w' + i));
-function showMix() { mix.forEach((m, i) => { m.nextElementSibling.textContent = cfg.w[i] + '%'; weights[i] = cfg.w[i] / 100; }); }
+$('engines').onchange = e => { cfg.engine = e.target.value; rate = 0; rateMark = { t: performance.now(), n: total }; feed(); save(); };
+const mix = [0, 1, 2, 3].map(i => $('w' + i));
+function showMix() { mix.forEach((m, i) => { m.value = cfg.w[i]; m.nextElementSibling.textContent = cfg.w[i] + '%'; weights[i] = cfg.w[i] / 100; }); }
 mix.forEach((m, i) => { m.oninput = () => { cfg.w[i] = +m.value; showMix(); fresh(); show(view); feed(); }; });
 $('sort').onchange = e => { cfg.sort = e.target.value; renderFinds(true); };
+$('only').onchange = e => { cfg.only = e.target.value; renderFinds(true); };
+function showTab() {
+  const on = cfg.tab === 'book';
+  $('tab-' + cfg.tab).checked = true;
+  $('book').hidden = !on; $('list').hidden = $('tools').hidden = on;
+  renderFinds(true);
+}
+$('tabs').onchange = e => { cfg.tab = e.target.value; showTab(); };
 let sure = 0;
 $('clear').onclick = () => {
   if (!finds.size) return;
@@ -1091,13 +2142,17 @@ $('clear').onclick = () => {
   renderFinds(true); syncView();
 };
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=checkbox]),select')) return;
   const k = e.key.toLowerCase();
-  if (k === ' ' && !e.target.closest('button,input')) { e.preventDefault(); $('play').click(); }
+  if (e.target.closest('input:not([type=checkbox]),select')) return;
+  if ((e.ctrlKey || e.metaKey) && k === 'z' && past.length) { e.preventDefault(); $('undo').onclick(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (k === ' ' && !e.target.closest('button,input')) { e.preventDefault(); if (!pen) $('play').click(); }
+  else if (pen) { if (k === 'escape') $('finish').click(); }   // a stray key must not lose a drawing
   else if (k === 'arrowright') { e.preventDefault(); step(1); }
   else if (k === 'arrowleft') { e.preventDefault(); step(-1); }
   else if (k === 'd') download();
   else if (k === 'k') $('keep').click();
+  else if (k === 'v') develop();
 });
 addEventListener('hashchange', () => { const p = parseId(location.hash.slice(1)); if (p && idOf(p) !== view.id) goTo(p); });
 
@@ -1110,6 +2165,7 @@ function fit() {
   if (s.width !== side + 'px') s.width = s.height = side + 'px';
   $('caption').style.maxWidth = side + 'px';
   $('plate').style.setProperty('--squint', side / N * 0.55 + 'px');
+  $('trace').setAttribute('viewBox', `0 0 ${N} ${N}`);
 }
 function drawSky() {                     // star trails turning about the pole
   const c = $('trails'), w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), g = c.getContext('2d');
@@ -1127,20 +2183,28 @@ function drawSky() {                     // star trails turning about the pole
 const watch = new ResizeObserver(() => { fit(); drawSky(); drawHist(); });
 
 /* ---------- start ---------- */
-load();
-hall = E.hall(cfg.N, cfg.pal);
-$('size-' + cfg.N).checked = true; $('pal-' + cfg.pal).checked = true;
-$('speed').value = cfg.speed; $('thr').value = cfg.thr; $('thrOut').textContent = cfg.thr;
-$('auto').checked = cfg.auto; $('mode-' + cfg.mode).checked = true; $('sort').value = cfg.sort;
-mix.forEach((m, i) => { m.value = cfg.w[i]; });
-showMix(); showSpeed();
-const r0 = crypto.getRandomValues(new Uint32Array(2)), linked = parseId(location.hash.slice(1));
-front = { hi: r0[0], lo: r0[1] };
-if (linked) { goTo(linked); note('Opened from a link'); }
-else { show({ N: cfg.N, pal: cfg.pal, ...front }); setRunning(!still); }
-watch.observe($('sky')); watch.observe($('chartbox'));
-renderFinds(); stats(); drawHist();
-requestAnimationFrame(frame);
+function start(was) {                    // `was` is what the page was showing when a newer version replaced it
+  load();
+  hall = E.hall(cfg.N, cfg.pal);
+  $('size-' + cfg.N).checked = true; $('pal-' + cfg.pal).checked = true;
+  $('speed').value = cfg.speed; $('self').checked = cfg.self;
+  $('auto').checked = cfg.auto; $('mode-' + cfg.mode).checked = true; $('sort').value = cfg.sort;
+  $('look-' + cfg.look).checked = true; $('engine-' + cfg.engine).checked = true;
+  if (was && was.seed) $('seed').value = was.seed;
+  if (was && was.word) $('word').value = was.word;
+  setThr(cfg.thr); setSelf(); showMix();
+  front = randomSpot();
+  const linked = parseId(String(was && was.at || location.hash.slice(1)));
+  if (linked) { goTo(linked); note(was && was.at ? 'Back where you were' : 'Opened from a link'); }
+  else { show({ N: cfg.N, pal: cfg.pal, ...front }); setRunning(!still); }
+  setLook(); showSpeed(); showTab(); renderBook(); stats(); drawHist();
+  watch.observe($('sky')); watch.observe($('chartbox'));
+  requestAnimationFrame(frame);
+  openChip(E, cfg.engine === 'gpu').then(c => { chip = c; $('engines').hidden = !c; feed(); }, () => {});
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ at: running && !pinned ? '' : view.id, seed: $('seed').value, word: $('word').value }));
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
 }
 </script>
 </body>
