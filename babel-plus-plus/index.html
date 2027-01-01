@@ -84,7 +84,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 26px; background: var
 
 /* header */
 header { display: grid; align-items: center; gap: 6px 26px; padding: 12px var(--gut) 10px; grid-template-columns: auto 1fr; grid-template-areas: "tools tools" "mark medium" "nav nav" "bar bar"; }
-#tools { grid-area: tools; display: flex; justify-content: flex-end; --claude-color: var(--ink); --claude-background: transparent; --claude-radius: 0px; margin-bottom: -6px; }
+#tools { grid-area: tools; display: flex; justify-content: flex-end; --claude-color: var(--ink); --claude-background: transparent; --claude-radius: 0px; }
 #tools:not(:has(:defined)) { display: none; }
 h1 { grid-area: mark; font: 400 48px/1 'Jacquard 24', 'UnifrakturCook', Georgia, serif; margin-left: -3px; }
 #medium { grid-area: medium; justify-self: end; }
@@ -119,6 +119,7 @@ nav [aria-current] { color: var(--ink); border-color: var(--ink); }
 .acts .b { flex: 1 1 auto; padding: 0 12px; }
 .acts .go { flex: 1 1 100%; min-height: 54px; font-size: 19px; }
 .acts .small { flex: 0 0 48px; padding: 0; }
+.two { display: flex; flex: 2 1 auto; gap: 8px; }   /* Pin and PNG never part */
 #parent { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: center; margin: 18px 0 14px; }
 #parent strong { font-size: 19px; }
 #line { display: flex; gap: 6px; min-height: 52px; overflow-x: auto; margin: 6px -3px 14px; padding: 3px; scrollbar-width: thin; }
@@ -235,6 +236,7 @@ body.drop::after { content: 'Drop it to find its address'; position: fixed; inse
   .acts .go { flex: 1 1 0; order: -1; padding: 0; font-size: 17px; }
   .acts .small { flex: 0 0 42px; padding: 0; }
   .acts .wide, .b kbd { display: none; }
+  .two { display: contents; }
   /* hunting: mosaic, then the blue floor with its counters, then the settings */
   body[data-view=hunt] main, body[data-view=hunt] #room { display: contents; }
   body[data-view=hunt] #show { order: 1; margin: 6px var(--gut) 78px; }
@@ -243,7 +245,7 @@ body.drop::after { content: 'Drop it to find its address'; position: fixed; inse
   #sea { flex: none; min-height: max(300px, calc(100dvh - 580px)); }
   body:not([data-view=wall]) #note { bottom: 86px; }
 }
-@media (max-width: 429px) { header { column-gap: 12px; } h1 { font-size: 42px; } .seg button { padding: 0 9px; font-size: 15px; } }
+@media (max-width: 429px) { header { column-gap: 12px; } h1 { font-size: 42px; } .acts .go { font-size: 16px; } .seg button { padding: 0 9px; font-size: 15px; } }
 @media (max-width: 379px) { h1 { font-size: 38px; } .acts .b { padding: 0 9px; font-size: 15px; } .acts .go { white-space: normal; line-height: 1.1; } .cuts { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 349px) { h1 { font-size: 34px; } .seg button { padding: 0 6px; font-size: 14px; } }
 
@@ -357,8 +359,10 @@ body.drop::after { content: 'Drop it to find its address'; position: fixed; inse
         <button type="button" class="b small" id="back" aria-label="Back" title="Back (left arrow)"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 3 5.5 10l7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
         <button type="button" class="b small" id="forward" aria-label="Forward" title="Forward (right arrow)"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7.5 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
         <button type="button" class="b wide" data-on="roll" data-go="evolve" title="Evolve this picture (E)">Evolve</button>
-        <button type="button" class="b" id="pin" aria-pressed="false" title="Pin to your wall (P)"><i class="dot"></i><span>Pin</span></button>
-        <button type="button" class="b" id="png" title="Save as a PNG file">PNG</button>
+        <div class="two">
+          <button type="button" class="b" id="pin" aria-pressed="false" title="Pin to your wall (P)"><i class="dot"></i><span>Pin</span></button>
+          <button type="button" class="b" id="png" title="Save as a PNG file">PNG</button>
+        </div>
       </div>
     </section>
 
@@ -1674,8 +1678,8 @@ function HunterLoop(core, hunter, send) {
   let pins = list('pins', sound), finds = list('finds', sound);
   const T = { seen: 0, blank: 0, noisy: 0, saved: 0, ...store.get('totals', {}) };
 
-  const snapshot = () => { const e = now(), { view, mode, lock, force, hunting, dice, want, oneIn } = S; return { view, mode, lock, force, hunting, dice, want, oneIn, s: e.s.length < 1e5 ? e.s : '', name: e.name, via: e.via, gen: e.gen }; };
-  const remember = () => store.set('now', snapshot());
+  const snapshot = () => { const e = now(), { view, mode, lock, force, hunting, dice, want, oneIn } = S; if (!e) return {}; return { view, mode, lock, force, hunting, dice, want, oneIn, s: e.s.length < 1e5 ? e.s : '', name: e.name, via: e.via, gen: e.gen }; };
+  const remember = () => now() && store.set('now', snapshot());
 
   /* ---------- pictures ---------- */
   function put(canvas, g, n) {
@@ -2158,7 +2162,7 @@ function HunterLoop(core, hunter, send) {
     say((added === 1 ? '1 picture pinned.' : `${num(added)} pictures pinned.`) + (bad ? ` ${bad === 1 ? '1 line had' : num(bad) + ' lines had'} no usable address.` : ''));
   }
   addEventListener('storage', e => {    // another tab changed the wall
-    if (e.key === 'babel++/pins') { pins = list('pins', sound); hooks.clear(); showPinned(); }
+    if (e.key === 'babel++/pins') { pins = list('pins', sound); hooks.clear(); if (now()) showPinned(); }
   });
 
   /* ---------- files, and the address hidden inside each PNG ---------- */
@@ -2258,58 +2262,60 @@ function HunterLoop(core, hunter, send) {
   }
 
   /* ---------- wiring ---------- */
-  each('[data-go]', b => { b.onclick = () => { setView(b.dataset.go); }; });
-  each('#medium button', b => { b.onclick = () => setMode(b.dataset.mode); });
-  $('picture').onclick = $('next').onclick = next;
-  $('back').onclick = () => jump(at - 1); $('forward').onclick = () => jump(at + 1);
-  $('pin').onclick = () => togglePin(now().s, now().name); $('png').onclick = () => savePng(now().a, now().name);
-  $('step').oninput = () => frame(+$('step').value);
-  $('halt').onclick = () => { going = !going; hunt(); };
-  $('hunting').onclick = () => { S.hunting = !S.hunting; hunt(); remember(); };
-  $('seeall').onclick = () => { setView('wall'); $('keptbar').scrollIntoView(); };
-  $('spell').onclick = spellOut; $('how').onclick = () => $('howdialog').showModal();
-  $('find').onclick = $('choose').onclick = () => $('file').click(); $('file').onchange = () => { openFile($('file').files[0]); $('file').value = ''; };
-  $('copyall').onclick = () => copy(pins.map(p => `${p.title}  ${p.s}`).join('\n'), pins.length === 1 ? 'Address' : `${pins.length} addresses`);
-  $('addlist').onclick = () => showList('Add pictures from a list', 'Put one address on each line. Any other words on the line become the title.', '', addList);
-  $('wipe').onclick = () => {
-    const was = [finds, { ...T }], show = () => { dirty = true; saveTotals(); fillTray(); stocked = false; if (S.view === 'wall') showWall(); };
-    finds = []; waiting.length = 0; Object.assign(T, { seen: 0, blank: 0, noisy: 0, saved: 0 }); show();
-    say('Counters and finds are reset. Your wall is untouched.', () => { finds = [...finds, ...was[0]].slice(0, 300); for (const k in T) T[k] += was[1][k]; show(); });
-  };
+  function wire() {                     // start() calls this last, so nothing can act before there is a picture
+    each('[data-go]', b => { b.onclick = () => { setView(b.dataset.go); }; });
+    each('#medium button', b => { b.onclick = () => setMode(b.dataset.mode); });
+    $('picture').onclick = $('next').onclick = next;
+    $('back').onclick = () => jump(at - 1); $('forward').onclick = () => jump(at + 1);
+    $('pin').onclick = () => togglePin(now().s, now().name); $('png').onclick = () => savePng(now().a, now().name);
+    $('step').oninput = () => frame(+$('step').value);
+    $('halt').onclick = () => { going = !going; hunt(); };
+    $('hunting').onclick = () => { S.hunting = !S.hunting; hunt(); remember(); };
+    $('seeall').onclick = () => { setView('wall'); $('keptbar').scrollIntoView(); };
+    $('spell').onclick = spellOut; $('how').onclick = () => $('howdialog').showModal();
+    $('find').onclick = $('choose').onclick = () => $('file').click(); $('file').onchange = () => { openFile($('file').files[0]); $('file').value = ''; };
+    $('copyall').onclick = () => copy(pins.map(p => `${p.title}  ${p.s}`).join('\n'), pins.length === 1 ? 'Address' : `${pins.length} addresses`);
+    $('addlist').onclick = () => showList('Add pictures from a list', 'Put one address on each line. Any other words on the line become the title.', '', addList);
+    $('wipe').onclick = () => {
+      const was = [finds, { ...T }], show = () => { dirty = true; saveTotals(); fillTray(); stocked = false; if (S.view === 'wall') showWall(); };
+      finds = []; waiting.length = 0; Object.assign(T, { seen: 0, blank: 0, noisy: 0, saved: 0 }); show();
+      say('Counters and finds are reset. Your wall is untouched.', () => { finds = [...finds, ...was[0]].slice(0, 300); for (const k in T) T[k] += was[1][k]; show(); });
+    };
 
-  // After a mouse click the keys go back to the page, so space rolls instead of pressing that button again.
-  document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail && !b.closest('dialog')) b.blur(); });
+    // After a mouse click the keys go back to the page, so space rolls instead of pressing that button again.
+    document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail && !b.closest('dialog')) b.blur(); });
 
-  $('bar').onsubmit = e => { e.preventDefault(); if (edited()) { go($('address').value); $('address').blur(); } else copy(now().s, 'Address'); };
-  $('address').oninput = retitle; $('address').onfocus = () => $('address').select();
-  $('address').onkeydown = e => { if (e.key === 'Escape') { writeAddress(); $('address').blur(); } };
-  $('address').onblur = () => { if (!$('address').value.trim()) writeAddress(); };
-  addEventListener('hashchange', () => { const s = location.hash.slice(1); if (core.looksLikeAddress(s) && s !== now().s) go(s); });
+    $('bar').onsubmit = e => { e.preventDefault(); if (edited()) { go($('address').value); $('address').blur(); } else copy(now().s, 'Address'); };
+    $('address').oninput = retitle; $('address').onfocus = () => $('address').select();
+    $('address').onkeydown = e => { if (e.key === 'Escape') { writeAddress(); $('address').blur(); } };
+    $('address').onblur = () => { if (!$('address').value.trim()) writeAddress(); };
+    addEventListener('hashchange', () => { const s = location.hash.slice(1); if (core.looksLikeAddress(s) && s !== now().s) go(s); });
 
-  document.addEventListener('paste', e => {
-    const data = e.clipboardData, file = data && [...data.files].find(f => f.type.startsWith('image/')), box = e.target.closest && e.target.closest('input, textarea');
-    if (file) { e.preventDefault(); return openFile(file); }
-    const text = data ? data.getData('text') : '';
-    if (box === $('address') ? text.length > 600 : !box && core.looksLikeAddress(text.trim())) { e.preventDefault(); $('address').blur(); go(text); }
-  });
-  addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drop'); });
-  addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
-  addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drop'); const d = e.dataTransfer; if (d.files[0]) openFile(d.files[0]); else if (d.getData('text')) go(d.getData('text')); });
+    document.addEventListener('paste', e => {
+      const data = e.clipboardData, file = data && [...data.files].find(f => f.type.startsWith('image/')), box = e.target.closest && e.target.closest('input, textarea');
+      if (file) { e.preventDefault(); return openFile(file); }
+      const text = data ? data.getData('text') : '';
+      if (box === $('address') ? text.length > 600 : !box && core.looksLikeAddress(text.trim())) { e.preventDefault(); $('address').blur(); go(text); }
+    });
+    addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drop'); });
+    addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
+    addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drop'); const d = e.dataTransfer; if (d.files[0]) openFile(d.files[0]); else if (d.getData('text')) go(d.getData('text')); });
 
-  addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || e.target.closest('input, select, textarea')) return;
-    const key = e.key.toLowerCase(), go = key === 'r' || key === ' ' && !e.target.closest('button');
-    const seen = S.view === 'roll' || S.view === 'evolve';      // most keys act on the picture, so it has to be in sight
-    const run = key === 'e' ? () => setView('evolve') : S.view === 'hunt' ? go && $('halt').onclick : !seen ? null : go ? next
-      : key === 'arrowleft' ? () => jump(at - 1) : key === 'arrowright' ? () => jump(at + 1) : key === 'p' ? $('pin').onclick
-      : S.view === 'evolve' && key >= '1' && key <= '9' ? () => choose(key - 1) : null;
-    if (!run) return; e.preventDefault(); if (!e.repeat) run();   // holding a key must not make the picture strobe
-  });
+    addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || e.target.closest('input, select, textarea')) return;
+      const key = e.key.toLowerCase(), go = key === 'r' || key === ' ' && !e.target.closest('button');
+      const seen = S.view === 'roll' || S.view === 'evolve';      // most keys act on the picture, so it has to be in sight
+      const run = key === 'e' ? () => setView('evolve') : S.view === 'hunt' ? go && $('halt').onclick : !seen ? null : go ? next
+        : key === 'arrowleft' ? () => jump(at - 1) : key === 'arrowright' ? () => jump(at + 1) : key === 'p' ? $('pin').onclick
+        : S.view === 'evolve' && key >= '1' && key <= '9' ? () => choose(key - 1) : null;
+      if (!run) return; e.preventDefault(); if (!e.repeat) run();   // holding a key must not make the picture strobe
+    });
 
-  document.addEventListener('visibilitychange', () => { hunt(); saveTotals(); }); addEventListener('pagehide', saveTotals);
-  const room = new ResizeObserver(() => { layoutSea(); if (now() && S.view !== 'wall' && S.view !== 'hunt') drawTower(); }); room.observe($('storeys')); room.observe($('sea'));
-  new MutationObserver(drawTower).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawTower);
+    document.addEventListener('visibilitychange', () => { hunt(); saveTotals(); }); addEventListener('pagehide', saveTotals);
+    const room = new ResizeObserver(() => { layoutSea(); if (S.view !== 'wall' && S.view !== 'hunt') drawTower(); }); room.observe($('storeys')); room.observe($('sea'));
+    new MutationObserver(drawTower).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawTower);
+  }
 
   /* ---------- start ---------- */
   function start(data) {
@@ -2328,7 +2334,7 @@ function HunterLoop(core, hunter, send) {
       while (!found && performance.now() < end) { quick.step(8); found = quick.finds()[0]; }
       if (found) visit(found.a, `Kept by the hunter: the best of ${num(found.of)}.`); else roll();
     }
-    const view = linked && S.view !== 'evolve' ? 'roll' : S.view; S.view = ''; setView(view); showTower();
+    const view = linked && S.view !== 'evolve' ? 'roll' : S.view; S.view = ''; setView(view); showTower(); wire();
     if (linked && trouble) oops('That link has a broken address. ' + trouble);
   }
   if (claude && claude.hot && claude.hot.snapshot) claude.hot.snapshot(snapshot);
