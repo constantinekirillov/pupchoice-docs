@@ -155,15 +155,15 @@ const UI = (() => {
 
   /* --- leaving the page -------------------------------------------------------- */
 
-  /** Call from a click. @param {string} text @param {string} what  for the message, e.g. "Address" */
-  async function copy(text, what) {
-    try { await navigator.clipboard.writeText(text); say(`${what} copied, ${int(text.length)} characters`); return; } catch { /* try the old way */ }
+  /** Call from a click. @param {string} text @param {string} what  its name, e.g. "Address" @param {string} [note]  what to say once it is copied */
+  async function copy(text, what, note = `${what} copied, ${int(text.length)} characters`) {
+    try { await navigator.clipboard.writeText(text); say(note); return; } catch { /* try the old way */ }
     const area = el('textarea', { value: text, class: 'sr' });
     document.body.append(area); area.select();
     let ok = false;
     try { ok = document.execCommand('copy'); } catch { /* handled below */ }
     area.remove();
-    if (ok) say(`${what} copied, ${int(text.length)} characters`);
+    if (ok) say(note);
     else showFile(what, 'Copying is blocked here. Select the text and copy it yourself.', text);
   }
 

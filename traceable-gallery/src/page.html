@@ -83,20 +83,17 @@
 
         <div id="tree" role="tabpanel" aria-labelledby="tab-tree">
           <div id="path" role="group" aria-label="The same address, cut off at each scale"></div>
-          <div class="row">
+          <div class="row" id="kin">
             <button id="parent" title="Zero the finest scale in use">Parent</button>
-            <span class="gap"></span>
-            <label class="inline" for="branch">Branch at</label>
-            <select id="branch"></select>
+            <span><label class="inline" for="branch">Branch at</label> <select id="branch"></select></span>
           </div>
           <div id="kids"></div>
-          <div class="row">
+          <div class="row" id="pager">
             <div class="join" role="group" aria-label="More children">
               <button id="kidsprev" class="icon" aria-label="Previous set"><svg><use href="#i-prev"/></svg></button>
               <output id="kidspage" class="num">Set 1</output>
               <button id="kidsnext" class="icon" aria-label="Next set"><svg><use href="#i-next"/></svg></button>
             </div>
-            <span class="gap"></span>
             <div class="seg" id="kidsize" role="radiogroup" aria-label="Number of children"></div>
           </div>
           <p class="note" id="treenote"></p>

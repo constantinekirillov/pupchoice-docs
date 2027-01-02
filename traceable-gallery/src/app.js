@@ -116,10 +116,12 @@ const App = (() => {
   /* --- links ---------------------------------------------------------------------- */
 
   const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
-  const LINK_LIMIT = framed ? 2000 : 8000, TOKEN = /^[sc]-\d+-\d+-[msf]-/;
+  /** Inside claude.ai the page cannot see its own public address, so the copy kept there carries it in a <link>. */
+  const own = /** @type {HTMLLinkElement|null} */ (document.querySelector('link[rel=canonical]'));
+  // claude.ai passes at most 128 characters after the "#". It drops a longer text without a word.
+  const LINK_LIMIT = framed && own ? 128 : 8000, TOKEN = /^[sc]-\d+-\d+-[msf]-/;
   const token = () => Address.toToken(D.sp, Panels.code().bytes, D.classic);
-  /** Inside claude.ai the page cannot see its own public address, so the published copy carries it in a <link>. */
-  const home = () => { const own = /** @type {any} */ (document.querySelector('link[rel=canonical]')); return framed ? (own ? own.href : '') : location.href.split('#')[0]; };
+  const home = () => (framed ? (own ? own.href : '') : location.href.split('#')[0]);
   let written = '';
   function writeHash() {
     const t = token(), next = t.length <= LINK_LIMIT ? t : '';
@@ -137,8 +139,8 @@ const App = (() => {
   });
   $('copylink').onclick = () => {
     const t = token();
-    if (t.length > LINK_LIMIT) { say(`This address needs ${int(t.length)} characters, too long for a link. Copy the address and open it with Jump to address.`); return; }
-    copy(`${home()}#${t}`, 'Link');
+    if (t.length <= LINK_LIMIT) copy(`${home()}#${t}`, 'Link');
+    else copy(Squeeze.text(D.sp, Panels.code().bytes), 'Compressed address', `A link here holds ${int(LINK_LIMIT)} characters and this image needs ${int(t.length)}. Copied its compressed address instead. Open that with Jump to address.`);
   };
 
   /* --- dialogs -------------------------------------------------------------------- */
@@ -297,6 +299,7 @@ const App = (() => {
     Finds.firstLook();
     let asleep = false;
     document.addEventListener('visibilitychange', () => {
+      if (document.hidden) saveSession();                 // the tab may be closing, perhaps in the middle of a drift
       if (document.hidden && Finds.hunting) { asleep = true; Finds.stop('Paused'); } else if (!document.hidden && asleep) { asleep = false; Finds.resume(); }
     });
   }

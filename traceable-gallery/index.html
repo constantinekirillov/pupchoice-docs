@@ -137,14 +137,15 @@ summary .num { margin-left: auto; color: var(--dim); font-weight: 400; }
 .body { display: grid; gap: 10px; padding: 0 16px 16px; }
 
 /* --- center ----------------------------------------------------------------- */
-#stage { display: grid; grid-template: 'plate bench' auto 'probe bench' auto 'walk bench' 1fr / auto minmax(0, 1fr); column-gap: 18px; align-items: start; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+/* The bench is at most 3/4 as wide as the plate, so the two end at about the same height. Spare width goes to the walk buttons. */
+#stage { display: grid; grid-template: 'plate bench' auto 'probe bench' auto 'walk bench' 1fr / minmax(calc(var(--side, 512px) + 18px), 1fr) minmax(0, max(268px, var(--side, 512px) * .75)); column-gap: 18px; align-items: start; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 #plate { grid-area: plate; position: relative; width: calc(var(--side, 512px) + 18px); height: calc(var(--side, 512px) + 18px); }
 #view { position: absolute; left: 18px; top: 18px; width: var(--side, 512px); height: var(--side, 512px); background: #000; }
 #over { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
 #over.still { touch-action: pan-y; }
 #over.pan { cursor: grab; }
 #over.panning { cursor: grabbing; }
-#bench { grid-area: bench; display: grid; gap: 12px; padding-top: 18px; max-width: 360px; }
+#bench { grid-area: bench; display: grid; gap: 12px; padding-top: 18px; }
 .tabs { display: flex; border-bottom: 1px solid var(--edge); }
 .tabs button { border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 0; color: var(--dim); }
 .tabs button[aria-selected=true] { color: var(--ink); border-color: var(--cyan); }
@@ -156,6 +157,11 @@ summary .num { margin-left: auto; color: var(--dim); font-weight: 400; }
 #path button[aria-current=true] { color: var(--cyan); }
 #path button[aria-current=true] canvas { outline-color: var(--cyan); }
 #path button.off { opacity: 0.35; }
+#kin { flex-wrap: wrap; gap: 6px 4px; }
+#kin span { display: flex; flex: none; align-items: center; gap: 6px; margin-left: auto; }
+#branch { padding-left: 8px; }
+#pager { justify-content: space-between; gap: 6px; }
+@media (pointer: fine) { #pager output, #pager .seg span { padding: 0 6px; } }
 #kids { display: grid; grid-template-columns: repeat(var(--across, 3), minmax(0, 1fr)); gap: 4px; }
 #kids.stale { opacity: 0.35; }
 #kids button { display: block; padding: 0; min-height: 0; border: 1px solid transparent; }
@@ -334,7 +340,7 @@ dialog h2 { font-size: 19px; }
 /* The center arranges itself by its own width, whatever stands beside it. */
 @container mid (max-width: 560px) {
   #stage { grid-template: 'plate' 'probe' 'walk' 'bench' / minmax(0, 1fr); }
-  #bench { max-width: none; padding-top: 14px; }
+  #bench { padding-top: 14px; }
   #probe { min-height: 66px; }
   #worlds { grid-template-columns: minmax(0, 1fr); }
   .coord { grid-template-columns: minmax(0, 1fr) auto; }
@@ -442,20 +448,17 @@ dialog h2 { font-size: 19px; }
 
         <div id="tree" role="tabpanel" aria-labelledby="tab-tree">
           <div id="path" role="group" aria-label="The same address, cut off at each scale"></div>
-          <div class="row">
+          <div class="row" id="kin">
             <button id="parent" title="Zero the finest scale in use">Parent</button>
-            <span class="gap"></span>
-            <label class="inline" for="branch">Branch at</label>
-            <select id="branch"></select>
+            <span><label class="inline" for="branch">Branch at</label> <select id="branch"></select></span>
           </div>
           <div id="kids"></div>
-          <div class="row">
+          <div class="row" id="pager">
             <div class="join" role="group" aria-label="More children">
               <button id="kidsprev" class="icon" aria-label="Previous set"><svg><use href="#i-prev"/></svg></button>
               <output id="kidspage" class="num">Set 1</output>
               <button id="kidsnext" class="icon" aria-label="Next set"><svg><use href="#i-next"/></svg></button>
             </div>
-            <span class="gap"></span>
             <div class="seg" id="kidsize" role="radiogroup" aria-label="Number of children"></div>
           </div>
           <p class="note" id="treenote"></p>
@@ -3120,15 +3123,15 @@ const UI = (() => {
 
   /* --- leaving the page -------------------------------------------------------- */
 
-  /** Call from a click. @param {string} text @param {string} what  for the message, e.g. "Address" */
-  async function copy(text, what) {
-    try { await navigator.clipboard.writeText(text); say(`${what} copied, ${int(text.length)} characters`); return; } catch { /* try the old way */ }
+  /** Call from a click. @param {string} text @param {string} what  its name, e.g. "Address" @param {string} [note]  what to say once it is copied */
+  async function copy(text, what, note = `${what} copied, ${int(text.length)} characters`) {
+    try { await navigator.clipboard.writeText(text); say(note); return; } catch { /* try the old way */ }
     const area = el('textarea', { value: text, class: 'sr' });
     document.body.append(area); area.select();
     let ok = false;
     try { ok = document.execCommand('copy'); } catch { /* handled below */ }
     area.remove();
-    if (ok) say(`${what} copied, ${int(text.length)} characters`);
+    if (ok) say(note);
     else showFile(what, 'Copying is blocked here. Select the text and copy it yourself.', text);
   }
 
@@ -3208,7 +3211,11 @@ const Stage = (() => {
     const box = stage.clientWidth, dpr = window.devicePixelRatio || 1, beside = getComputedStyle(stage).gridTemplateColumns.split(' ').length > 1;
     // Every image pixel must cover a whole number of screen pixels. Beside the bench the
     // plate also keeps one size for all four grids, so nothing jumps when you switch.
-    const unit = (beside ? 128 : D.sp.size) / dpr, room = beside ? min(box - RULER - 18 - 212, max(256, innerHeight - 322)) : min(box - RULER, 720);
+    const unit = (beside ? 128 : D.sp.size) / dpr;
+    // In a short window the plate shrinks until the address heading is in view (256 px of page
+    // around it), but not below 384 while the walk buttons still fit (204 px).
+    const tall = max(256, innerHeight - 256, min(384, innerHeight - 204));
+    const room = min(box - RULER - (beside ? 18 + 212 : 0), tall);
     const side = max(1, floor(room / unit)) * unit;
     if (side !== V.side || dpr !== V.dpr) {
       V.side = side; V.dpr = dpr;
@@ -4411,10 +4418,12 @@ const App = (() => {
   /* --- links ---------------------------------------------------------------------- */
 
   const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
-  const LINK_LIMIT = framed ? 2000 : 8000, TOKEN = /^[sc]-\d+-\d+-[msf]-/;
+  /** Inside claude.ai the page cannot see its own public address, so the copy kept there carries it in a <link>. */
+  const own = /** @type {HTMLLinkElement|null} */ (document.querySelector('link[rel=canonical]'));
+  // claude.ai passes at most 128 characters after the "#". It drops a longer text without a word.
+  const LINK_LIMIT = framed && own ? 128 : 8000, TOKEN = /^[sc]-\d+-\d+-[msf]-/;
   const token = () => Address.toToken(D.sp, Panels.code().bytes, D.classic);
-  /** Inside claude.ai the page cannot see its own public address, so the published copy carries it in a <link>. */
-  const home = () => { const own = /** @type {any} */ (document.querySelector('link[rel=canonical]')); return framed ? (own ? own.href : '') : location.href.split('#')[0]; };
+  const home = () => (framed ? (own ? own.href : '') : location.href.split('#')[0]);
   let written = '';
   function writeHash() {
     const t = token(), next = t.length <= LINK_LIMIT ? t : '';
@@ -4432,8 +4441,8 @@ const App = (() => {
   });
   $('copylink').onclick = () => {
     const t = token();
-    if (t.length > LINK_LIMIT) { say(`This address needs ${int(t.length)} characters, too long for a link. Copy the address and open it with Jump to address.`); return; }
-    copy(`${home()}#${t}`, 'Link');
+    if (t.length <= LINK_LIMIT) copy(`${home()}#${t}`, 'Link');
+    else copy(Squeeze.text(D.sp, Panels.code().bytes), 'Compressed address', `A link here holds ${int(LINK_LIMIT)} characters and this image needs ${int(t.length)}. Copied its compressed address instead. Open that with Jump to address.`);
   };
 
   /* --- dialogs -------------------------------------------------------------------- */
@@ -4592,6 +4601,7 @@ const App = (() => {
     Finds.firstLook();
     let asleep = false;
     document.addEventListener('visibilitychange', () => {
+      if (document.hidden) saveSession();                 // the tab may be closing, perhaps in the middle of a drift
       if (document.hidden && Finds.hunting) { asleep = true; Finds.stop('Paused'); } else if (!document.hidden && asleep) { asleep = false; Finds.resume(); }
     });
   }

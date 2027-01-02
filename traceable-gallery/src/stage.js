@@ -33,7 +33,11 @@ const Stage = (() => {
     const box = stage.clientWidth, dpr = window.devicePixelRatio || 1, beside = getComputedStyle(stage).gridTemplateColumns.split(' ').length > 1;
     // Every image pixel must cover a whole number of screen pixels. Beside the bench the
     // plate also keeps one size for all four grids, so nothing jumps when you switch.
-    const unit = (beside ? 128 : D.sp.size) / dpr, room = beside ? min(box - RULER - 18 - 212, max(256, innerHeight - 322)) : min(box - RULER, 720);
+    const unit = (beside ? 128 : D.sp.size) / dpr;
+    // In a short window the plate shrinks until the address heading is in view (256 px of page
+    // around it), but not below 384 while the walk buttons still fit (204 px).
+    const tall = max(256, innerHeight - 256, min(384, innerHeight - 204));
+    const room = min(box - RULER - (beside ? 18 + 212 : 0), tall);
     const side = max(1, floor(room / unit)) * unit;
     if (side !== V.side || dpr !== V.dpr) {
       V.side = side; V.dpr = dpr;

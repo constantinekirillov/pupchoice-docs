@@ -89,7 +89,7 @@ The files are plain scripts that share one scope. That lets the page build its w
 ## Know the limits
 
 - Almost all images are static. Reordering them cannot change that. Short addresses are rare by simple counting, and the **Inspector** shows the bound for the image on screen.
-- A link holds up to 8,000 characters, or 2,000 when the page runs inside a frame. For longer addresses, use **Copy** and **Jump to address**.
+- A link holds up to 8,000 characters. On claude.ai it holds 128, which fits calm images and most discoveries. When an image needs more, **Copy link** copies its compressed address instead. Open that with **Jump to address**.
 - The Atlas and your last session stay in this browser. Use **Export JSON** to move them.
 - The page is tested in Chromium. Current versions of Firefox and Safari have the features it uses, but it has not been tested there.
 
