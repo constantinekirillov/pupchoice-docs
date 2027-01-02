@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Voice of Babel</title>
+<meta name="claude:search" content="An audio version of the Library of Babel: an endless, addressable archive of computed voices speaking, singing and whispering random babble. You play, step back or scan through clips at any speed, find the address where a phrase of your own is already spoken, copy addresses, and pin discoveries in a log. A large hexagonal pink mouth with teeth and a tongue forms each sound above its phonetic transcription and waveform. A babble generator and formant speech synthesizer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An endless archive of computed voices, every clip at its own address.">
+<!--
+  Typeface: "Babel Phonetic", a renamed subset of Voces with a few added phonetic letters.
+  Voces is copyright 2012 The Voces Project Authors (github.com/googlefonts/VocesFont),
+  with Reserved Font Names "Voces", "Voceso Pro" and "Voces UGR",
+  under the SIL Open Font License 1.1 (openfontlicense.org). The subset keeps that licence.
+-->
+<style>
+@font-face { font-family: "Babel Phonetic"; font-display: block; src: url(data:font/woff2;base64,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) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --flesh: #F6ABA0; --ink: #2B0610; --vein: #322A8C; --soft: #2B061014; --line: #2B061047; --tooth: #FFF8F3; --on-tooth: #2B0610;
+  --deep: #3B0815; --pale: #FFDCD3; --vein-deep: #BFC3FF; --dim: #E8AFA6; --veil: #FFDCD31A; --hair: #FFDCD340;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --flesh: #22060E; --ink: #FFDCD3; --vein: #BFC3FF; --soft: #FFDCD31A; --line: #FFDCD340; --tooth: #FFF1EA; --on-tooth: #2B0610;
+  --deep: #371018;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --flesh: #22060E; --ink: #FFDCD3; --vein: #BFC3FF; --soft: #FFDCD31A; --line: #FFDCD340; --tooth: #FFF1EA; --on-tooth: #2B0610;
+    --deep: #371018;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--deep); }
+body { margin: 0; background: var(--deep); color: var(--pale); font: 17px/1.5 "Babel Phonetic", "Trebuchet MS", "Segoe UI", sans-serif; overflow-x: clip; }
+h1, h2, p, ul, dl, dd, dt, form, fieldset { margin: 0; padding: 0; border: 0; }
+h1, h2, h3 { font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(32px, 4.6vw, 50px); }
+h2 { font-size: 28px; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+svg { display: block; fill: currentColor; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+sup { font-size: .78em; line-height: 0; }
+
+/* The player */
+#player { background: var(--flesh); color: var(--ink); padding: 14px max(16px, 4vw) 0; display: flex; flex-direction: column; max-height: max(100vh - 92px, 520px); max-height: max(100dvh - 92px, 520px); }
+#player > * { flex: none; }
+#where { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+#mouth { display: block; width: calc(100% + 2 * max(16px, 4vw)); margin: 8px calc(-1 * max(16px, 4vw)) 6px; cursor: pointer; }
+#player #mouth { flex: 0 1 78vw; min-height: 170px; }
+#said { height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 27px; line-height: 1.6; }
+#syllables { text-wrap: balance; }
+#said span { display: inline-block; position: relative; padding: 0 .1em; border-radius: .2em; line-height: 1.3; cursor: pointer; }
+#said .b { color: var(--vein); }
+#said .faint { opacity: .62; font-size: .72em; }
+#said i { font-style: normal; opacity: .5; padding: 0 .22em; }
+#said .on { background: var(--ink); color: var(--flesh); opacity: 1; }
+#said .b.on { background: var(--vein); }
+#who { min-height: 3em; font-size: 16px; text-align: center; text-wrap: balance; }
+#who .b { color: var(--vein); }
+#wave { display: grid; grid-template-columns: 60px 1fr; gap: 8px; align-items: center; height: 56px; }
+#strip { position: relative; height: 48px; border-radius: 8px; }
+#strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#strip:focus-within:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+#pace { display: grid; grid-template-columns: 60px 1fr 52px; gap: 8px; align-items: center; height: 48px; }
+#pace label { text-align: center; font-size: 15px; }
+#pace output { text-align: right; font-size: 20px; }
+#speed { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+#speed::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--ink); }
+#speed::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ink); }
+#speed::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 26px; margin-top: -11px; border: 0; border-radius: 0; background: var(--ink); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+#speed::-moz-range-thumb { width: 30px; height: 26px; border: 0; border-radius: 0; background: var(--ink); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+
+#bar { position: fixed; inset: auto 0 0; z-index: 2; background: var(--flesh); color: var(--ink); padding: 4px max(10px, 3vw) 8px; }
+#bar > [role=group] { display: grid; grid-template-columns: 1fr 1fr 96px 1fr 1fr; align-items: center; max-width: 560px; margin: auto; }
+.key { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 60px; font-size: 14px; line-height: 1.1; border-radius: 14px; }
+.key svg { width: 26px; height: 26px; }
+.key:hover { background: var(--soft); }
+.key[aria-pressed=true] { background: var(--ink); color: var(--flesh); }
+#play { justify-self: center; position: relative; width: 92px; height: 80px; color: var(--on-tooth); }
+#play:focus-visible { outline-color: var(--ink); border-radius: 20px; }
+#play svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#play .hex { fill: var(--tooth); stroke: var(--tooth); stroke-width: 9; stroke-linejoin: round; }
+#play:active .hex { fill: var(--pale); stroke: var(--pale); }
+body.playing #play .go, body:not(.playing) #play .halt { display: none; }
+#toast { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); background: var(--ink); color: var(--flesh); border-radius: 12px; padding: 0 16px; min-height: 46px; display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.3; }
+#toast button { min-height: 46px; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+
+/* The library */
+#library { padding: 40px max(16px, 4vw) 130px; display: grid; gap: 48px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+#library section { display: grid; gap: 14px; align-content: start; }
+#library .wide { grid-column: 1 / -1; }
+#hex { font-size: 22px; line-height: 1.3; overflow-wrap: anywhere; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row.ends { justify-content: space-between; }
+.act { min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1.5px solid var(--hair); }
+.act:hover { background: var(--veil); }
+.act.main { background: var(--tooth); color: var(--on-tooth); border-color: transparent; }
+.act.main:hover { background: var(--pale); }
+.field { display: grid; gap: 8px; }
+.field > div { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.text { width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--hair); background: var(--veil); }
+.text::placeholder { color: var(--dim); opacity: 1; }
+.quiet { color: var(--dim); }
+.hint { font-size: 16px; min-height: 1.5em; overflow-wrap: anywhere; }
+.ways { display: flex; gap: 6px; flex-wrap: wrap; }
+.ways label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; cursor: pointer; }
+.ways input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.ways label:hover { background: var(--veil); }
+.ways label:has(:checked) { background: var(--pale); color: #2B0610; }
+.ways label:has(:focus-visible) { outline: 3px solid var(--pale); outline-offset: 2px; }
+.tries { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.tries button { min-height: 44px; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 5px; text-align: left; }
+.tries button:hover { text-decoration-color: currentColor; }
+.tries small { font-size: 15px; color: var(--dim); display: inline-block; padding-left: 7px; }
+
+#heard { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+#heard button { display: block; width: 100%; padding: 8px 12px 6px; border-radius: 12px; background: var(--veil); text-align: left; }
+#heard button:hover { background: #FFDCD333; }
+#heard .now button { background: var(--pale); color: #2B0610; }
+#heard svg, #log svg.wv { width: 100%; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+#log svg.wv { max-width: 280px; margin: 8px 0 4px; }
+#heard b { display: block; font-weight: 400; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#log { border-top: 1.5px solid var(--hair); }
+#log:empty { display: none; }
+#log li { display: grid; grid-template-columns: 52px 1fr; gap: 4px 14px; padding: 16px 0; border-bottom: 1.5px solid var(--hair); }
+#log .go { width: 52px; height: 46px; color: var(--on-tooth); position: relative; }
+#log .go svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#log .go .hex { fill: var(--tooth); stroke: var(--tooth); stroke-width: 9; stroke-linejoin: round; }
+#log .go .two, #log .go.on .tri { display: none; }
+#log .go.on .two { display: inline; }
+#log .text { font-size: 18px; }
+#log .more { grid-column: 2; display: grid; gap: 2px; }
+#log .ipa { font-size: 17px; overflow-wrap: anywhere; }
+#log .spot { font-size: 15px; color: var(--dim); overflow-wrap: anywhere; }
+#log .do { display: flex; gap: 20px; }
+#log .do button { min-height: 44px; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 5px; }
+
+#how { border-top: 1.5px solid var(--hair); padding-top: 40px; }
+#how .cols { display: grid; gap: 22px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+#how h3 { font-size: 20px; margin: 0 0 6px; }
+#how p { max-width: 62ch; }
+#odds { display: grid; gap: 10px; }
+#odds div { display: grid; grid-template-columns: 9.4em 1fr; gap: 14px; align-items: baseline; }
+#odds dt { font-size: 24px; white-space: nowrap; }
+#odds dd { margin: 0; }
+kbd { font: inherit; display: inline-block; min-width: 1.9em; text-align: center; border: 1.5px solid var(--hair); border-radius: 7px; padding: 0 .4em; }
+#keys-help { display: none; flex-wrap: wrap; gap: 8px 22px; }
+@media (hover: hover) and (pointer: fine) { #keys-help { display: flex; } }
+a { color: inherit; text-underline-offset: 4px; }
+
+@media (min-width: 600px) {
+  #who { min-height: 1.5em; }
+  #said { font-size: 32px; height: 116px; }
+}
+@media (min-width: 1000px) {
+  main { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); }
+  #player { position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 600px; max-height: none; padding: 26px 40px 14px; }
+  #mouth { width: calc(100% + 80px); margin: 6px -40px 4px; }
+  #player #mouth { flex: 1 1 0; min-height: 150px; }
+  #said { font-size: clamp(28px, 2.5vw, 36px); flex: none; }
+  #bar { position: relative; inset: auto; padding: 6px 0 0; }
+  #library { padding: 32px 44px 60px; grid-template-columns: minmax(0, 1fr); }
+  #how .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .key, .act, #play .hex { transition: background-color .12s, fill .12s, stroke .12s; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="player" role="region" aria-label="Player">
+    <h1>The Voice of Babel</h1>
+    <p id="where"></p>
+    <canvas id="mouth" role="img" aria-label="A hexagonal mouth that shapes each sound as you hear it"></canvas>
+    <div id="said"><div id="syllables" lang="und-fonipa"></div></div>
+    <p id="who"></p>
+    <div id="wave">
+      <button class="key" id="rewind" type="button" title="Back to the start of this clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5v14l-9-7zM12 5v14l-9-7z"/></svg>Rewind</button>
+      <div id="strip"><canvas id="bars"></canvas><input id="seek" type="range" min="0" max="1" step="0.005" value="0" aria-label="Position in this clip"></div>
+    </div>
+    <div id="pace"><label for="speed">Speed</label><input id="speed" type="range" min="0" max="14" step="1" value="5"><output id="rate" for="speed">1×</output></div>
+    <div id="bar">
+      <div role="group" aria-label="Playback">
+        <button class="key" id="pin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v2l-1.2 1v5.2L18 13.6V16h-5v5l-1 2-1-2v-5H6v-2.4l3.2-3.4V5L8 4z"/></svg><span>Pin</span></button>
+        <button class="key" id="back" type="button" title="Play the clip before this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zM20 5v14L9.5 12z"/></svg>Step back</button>
+        <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 100 87" aria-hidden="true"><path class="hex" d="M28 7h44l21 36.5L72 80H28L7 43.5z"/><path class="go" d="M39 24v39l32-19.500z"/><path class="halt" d="M36 25h10v37H36zM54 25h10v37H54z"/></svg></button>
+        <button class="key" id="next" type="button" title="Play the next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l10.500-7zM16 5h3v14h-3z"/></svg>Next</button>
+        <button class="key" id="scan" type="button" aria-pressed="false" title="Play one clip after another"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14l9-7zM12 5v14l9-7z"/></svg><span>Scan</span></button>
+      </div>
+      <div id="toast" role="status" hidden></div>
+    </div>
+  </div>
+
+  <div id="library">
+    <section aria-labelledby="h-find">
+      <h2 id="h-find">Find a phrase</h2>
+      <p>If it fits in 16 beats, someone in here is already saying it. Each press finds a different voice.</p>
+      <form id="find" class="field">
+        <div><input class="text" id="phrase" aria-labelledby="h-find" placeholder="Type anything" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="120"><button class="act main">Find</button></div>
+        <fieldset class="ways" aria-label="How it is said">
+          <label><input type="radio" name="way" id="way-spoken" value="spoken" checked>Spoken</label>
+          <label><input type="radio" name="way" id="way-sung" value="sung">Sung</label>
+          <label><input type="radio" name="way" id="way-whispered" value="whispered">Whispered</label>
+        </fieldset>
+        <p class="hint" id="beats" role="status"></p>
+      </form>
+      <div class="tries" id="tries" role="group" aria-label="Phrases to try"></div>
+    </section>
+
+    <section aria-labelledby="h-address">
+      <h2 id="h-address">Address</h2>
+      <div><p id="hex"></p><p id="spot"></p></div>
+      <div class="row">
+        <button class="act" id="copy" type="button">Copy address</button>
+        <button class="act" id="link" type="button" hidden>Copy link</button>
+        <button class="act" id="random" type="button">Random address</button>
+      </div>
+      <form id="visit" class="field">
+        <label for="to">Go to an address, or to any name</label>
+        <div><input class="text" id="to" placeholder="borges-4-5-32-410" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button class="act main">Go</button></div>
+        <p class="hint" id="astray" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section class="wide" aria-labelledby="h-heard">
+      <h2 id="h-heard">Just heard</h2>
+      <p id="fresh">Clips you play line up here, so you can go back to one that flew past.</p>
+      <ul id="heard"></ul>
+      <p class="quiet" id="count"></p>
+    </section>
+
+    <section class="wide" aria-labelledby="h-log">
+      <div class="row ends"><h2 id="h-log">Discovery log</h2><button class="act" id="copy-log" type="button" hidden>Copy all</button></div>
+      <p id="empty">Nothing pinned yet. When a voice says something you know, press Pin and write down what you heard.</p>
+      <ul id="log"></ul>
+      <p class="quiet" id="unsaved" hidden>This browser won't let the page save, so the log will be gone when you close it.</p>
+    </section>
+
+    <section class="wide" id="how" aria-labelledby="h-how">
+      <h2 id="h-how">How it works</h2>
+      <div class="cols">
+        <div><h3>Every sound is calculated</h3><p>There are no recordings in here and no AI. A formula for the pulse of the vocal folds makes the buzz, a chain of resonances shaped like a throat turns it into vowels, and bursts of noise at the lips and tongue make the consonants.</p></div>
+        <div><h3>An address is a number</h3><p>It names a hexagon, one of its 4 walls, 5 shelves, 32 volumes and 410 pages. The number is scrambled so that neighbours have nothing in common, then its digits are read as 16 beats, each with a consonant, a vowel, a length, a pitch and a stress. Every step also runs backwards, which is how a phrase finds its address. The same address always gives the same clip.</p></div>
+        <div><h3>Nearly all of it is babble</h3><p>There are about 3.6 × 10<sup>106</sup> clips. Longer speeches are in here too, in pieces, at several addresses. By chance alone you would hear:</p></div>
+        <dl id="odds">
+          <div><dt>1 clip in 80</dt><dd>a given short word, such as “no”</dd></div>
+          <div><dt>1 in 140,000</dt><dd>“hello”</dd></div>
+          <div><dt>1 in 10<sup>50</sup></dt><dd>a given sentence of 16 syllables</dd></div>
+        </dl>
+      </div>
+      <div id="keys-help"><span><kbd>Space</kbd> play or pause</span><span><kbd>←</kbd> step back</span><span><kbd>→</kbd> next</span><span><kbd>S</kbd> scan</span><span><kbd>P</kbd> pin</span><span><kbd>R</kbd> random address</span><span><kbd>↑</kbd> <kbd>↓</kbd> speed</span></div>
+      <p>After Jorge Luis Borges’s story “The Library of Babel” and Jonathan Basile’s <a href="https://libraryofbabel.info/">online library</a> of the same name.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+function VoiceOfBabel() {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     1. THE ALPHABET
+     Frequencies are in Hz for an adult male tract (17.5 cm) and are
+     scaled for every other speaker.
+     ------------------------------------------------------------------ */
+
+  // Vowels: symbol, [F1, F2, F3], optional second target for glides, flags.
+  const V = [
+    ['i', [285, 2260, 2980]], ['y', [275, 1860, 2160]], ['ɨ', [315, 1680, 2420]], ['ɯ', [330, 1300, 2340]],
+    ['u', [315, 790, 2240]], ['ɪ', [405, 1950, 2560]], ['ʊ', [450, 1060, 2260]], ['e', [395, 2140, 2640]],
+    ['ø', [395, 1610, 2190]], ['ə', [500, 1470, 2480]], ['ʉ', [310, 1430, 2200]], ['o', [420, 800, 2390]],
+    ['ɛ', [565, 1780, 2500]], ['œ', [550, 1450, 2260]], ['ʌ', [640, 1210, 2470]], ['ɔ', [575, 860, 2410]],
+    ['æ', [690, 1700, 2430]], ['a', [785, 1370, 2510]], ['ɑ', [725, 1090, 2450]], ['ɒ', [640, 910, 2440]],
+    ['ɚ', [480, 1330, 1670]],
+    ['aɪ', [745, 1260, 2500], [400, 1960, 2600]], ['aʊ', [745, 1310, 2480], [430, 930, 2330]],
+    ['ɔɪ', [540, 880, 2400], [390, 1960, 2530]], ['eɪ', [480, 1920, 2540], [330, 2210, 2720]],
+    ['oʊ', [520, 1000, 2380], [385, 840, 2280]],
+    ['ɑ̃', [700, 1080, 2450], 0, 'n'], ['ɛ̃', [600, 1640, 2460], 0, 'n'], ['ɔ̃', [545, 850, 2400], 0, 'n'], ['ĩ', [310, 2180, 2900], 0, 'n'],
+    ['m̩', [280, 1000, 2150], 0, 'm'], ['l̩', [420, 860, 2700], 0, 'l']
+  ];
+
+  // Places of articulation: F2 and F3 loci, how much the vowel still shows
+  // through at the closure (0 = not at all), transition times in and out (ms).
+  const P = {
+    lab: [850, .64, 2120, .5, 44, 44], den: [1380, .42, 2580, .4, 46, 46], alv: [1800, .38, 2680, .4, 46, 46],
+    pal: [1950, .28, 2680, .4, 52, 52], jod: [2240, .12, 2950, .2, 64, 64], vel: [2500, .68, 2150, .55, 58, 62],
+    uvu: [1060, .5, 2380, .5, 58, 58], glo: [0, 1, 0, 1, 20, 20]
+  };
+
+  // Noise spectra: high-pass corner, then [centre, bandwidth, gain] bands.
+  const N = {
+    p: [150, [700, 1100, 1], [3000, 4000, .16]], t: [2400, [4300, 1700, 1], [7000, 3000, .7]], q: [300, [1180, 380, 1], [3000, 1400, .18]],
+    f: [900, [1500, 1600, .35], [7800, 6500, 1]], T: [1500, [6200, 5200, 1], [1600, 900, .2]],
+    s: [3500, [5100, 1300, .9], [7600, 2600, 1]], S: [1700, [2650, 620, 1], [4700, 1900, .6]],
+    x: [500, [1500, 420, 1], [3300, 1300, .22]], R: [300, [1150, 420, 1], [2700, 1200, .25]],
+    k: [500], clop: [350, [1150, 240, 1], [2500, 700, .3]], tsk: [2200, [3900, 1100, 1], [6800, 2400, .6]]
+  };
+
+  // Consonants: symbol, kind, place, hold (ms), noise, noise level (dB re vowel), F1 in the hold.
+  const C = [
+    ['', 'nul', 'glo', 0], ['·', 'rest', 'glo', 110],
+    ['p', 'stop', 'lab', 74, 'p', -15, 220], ['t', 'stop', 'alv', 72, 't', -7, 220], ['k', 'stop', 'vel', 74, 'k', -8, 230], ['q', 'stop', 'uvu', 78, 'q', -9, 380],
+    ['pʰ', 'asp', 'lab', 66, 'p', -14, 220], ['tʰ', 'asp', 'alv', 62, 't', -6, 220], ['kʰ', 'asp', 'vel', 64, 'k', -7, 230],
+    ['b', 'voi', 'lab', 62, 'p', -22, 190], ['d', 'voi', 'alv', 56, 't', -15, 190], ['ɡ', 'voi', 'vel', 58, 'k', -14, 200],
+    ['ʔ', 'glot', 'glo', 52],
+    ['m', 'nas', 'lab', 76, 0, 0, 480], ['n', 'nas', 'alv', 70, 0, 0, 480], ['ɲ', 'nas', 'jod', 78, 0, 0, 480], ['ŋ', 'nas', 'vel', 74, 0, 0, 480],
+    ['r', 'tril', 'alv', 92, 0, 0, 430], ['ɾ', 'tap', 'alv', 26, 0, 0, 380], ['ʁ', 'vfri', 'uvu', 72, 'R', -21, 420],
+    ['f', 'fri', 'lab', 96, 'f', -20, 320], ['v', 'vfri', 'lab', 62, 'f', -29, 250], ['θ', 'fri', 'den', 92, 'T', -22, 320], ['ð', 'vfri', 'den', 52, 'T', -32, 280],
+    ['s', 'fri', 'alv', 104, 's', -12, 320], ['z', 'vfri', 'alv', 78, 's', -18, 250], ['ʃ', 'fri', 'pal', 104, 'S', -10, 310], ['ʒ', 'vfri', 'pal', 78, 'S', -16, 260],
+    ['x', 'fri', 'vel', 92, 'x', -16, 320], ['h', 'asp0', 'glo', 62],
+    ['ts', 'aff', 'alv', 50, 's', -11, 300], ['tʃ', 'aff', 'pal', 48, 'S', -9, 300], ['dʒ', 'vaff', 'pal', 42, 'S', -14, 240],
+    ['w', 'app', [640, .08, 2180, .25, 78, 74], 54, 0, 0, 300], ['j', 'app', [2260, .05, 3000, .1, 76, 72], 48, 0, 0, 275],
+    ['ɹ', 'app', [1160, .12, 1620, .05, 74, 72], 54, 0, 0, 330], ['l', 'lat', [1260, .28, 2760, .2, 42, 38], 60, 0, 0, 360],
+    ['ɓ', 'imp', 'lab', 78, 'p', -20, 190], ['kʼ', 'eje', 'vel', 72, 'k', -4, 230],
+    ['ǃ', 'clk', 'vel', 66, 'clop', 1, 230], ['ǀ', 'clk', 'alv', 66, 'tsk', -4, 230]
+  ];
+
+  // Speakers: tract scale and habitual pitch. Then pitch offsets in semitones,
+  // then phonation: [name, Rd, breath, pitch offset, jitter, shimmer].
+  const SIZE = [[.91, 93], [.96, 105], [1, 117], [1.05, 135], [1.13, 178], [1.19, 207], [1.27, 245], [1.39, 300]];
+  const LIFT = [-5, -3.4, -2, -.7, .6, 2, 3.8, 6];
+  const GRAIN = [
+    ['clear', .95, .005, 0, .006, .035], ['warm', 1.4, .009, 0, .006, .035], ['tight', .62, .003, 1, .007, .04], ['breathy', 2.25, .045, 0, .008, .05],
+    ['creaky', .55, .005, -7, .03, .12], ['husky', 1.7, .03, -1, .016, .09], ['airy', 2.05, .016, 6, .005, .03], ['whispered', 1, 1, 0, 0, 0]
+  ];
+  const TEMPO = [1.36, 1.22, 1.1, 1, .91, .83, .76, .69];
+  const SPREAD = [1, 1.8, 2.6, 3.5, 4.6, 6, 8, 11];        // spoken pitch range, ± semitones
+  const HOLD = [26, 66, 104, 172];                         // vowel lengths (ms)
+  const FORCE = [-7, -3.5, 0, 2.2, 4.2];                   // dB
+
+  const MORAE = 16;
+  const RC = C.length, RV = V.length, RL = 4, RT = 25, RX = 12;
+  const HEAD = [8, 12, 8, 8, 8, 8, 8, 8];                  // tempo, manner, then size/lift/grain for two speakers
+
+  /* ------------------------------------------------------------------
+     2. ADDRESSES
+     A clip is a string of digits, so the archive is the whole numbers
+     from 0 to SIZE-1. A keyed shuffle that can be run backwards decides
+     which shelf each one stands on.
+     ------------------------------------------------------------------ */
+
+  const RAD = HEAD.slice();
+  for (let i = 0; i < MORAE; i++) RAD.push(RC, RV, RL, RT, RX);
+  const TOTAL = RAD.reduce((a, r) => a * BigInt(r), 1n);
+  const ROOM = [4, 5, 32, 410];                            // walls, shelves, volumes, pages
+  const PER_HEX = BigInt(4 * 5 * 32 * 410);
+  const HEXES = TOTAL / PER_HEX;
+
+  // Split TOTAL into two halves of similar size for the shuffle.
+  let HI = 1n, LO = 1n;
+  RAD.forEach(r => { if (HI <= LO) HI *= BigInt(r); else LO *= BigInt(r); });
+
+  const rotl = (x, n) => x << n | x >>> 32 - n;
+  function stir(s) {
+    for (let k = 0; k < 3; k++) {
+      s[0] = s[0] + s[1] | 0; s[3] = rotl(s[3] ^ s[0], 16);
+      s[2] = s[2] + s[3] | 0; s[1] = rotl(s[1] ^ s[2], 12);
+      s[0] = s[0] + s[1] | 0; s[3] = rotl(s[3] ^ s[0], 8);
+      s[2] = s[2] + s[3] | 0; s[1] = rotl(s[1] ^ s[2], 7);
+    }
+  }
+  function soak(big, key) {
+    const s = [0x42414245, 0x4c564f58 ^ key, 0x1941 + key * 0x9e3779b1 | 0, 0x25410];
+    for (let x = big; x > 0n; x >>= 32n) { s[0] ^= Number(x & 0xffffffffn); stir(s); }
+    s[3] ^= 0xff; stir(s); stir(s);
+    return s;
+  }
+  function scatter(round, x, mod) {
+    const s = soak(x, round + 1);
+    let out = 0n;
+    for (let i = 0; i < 7; i++) { stir(s); out = out << 32n | BigInt(s[0] >>> 0); }
+    return out % mod;
+  }
+  const ROUNDS = 6;
+  const wrap = (x, m) => ((x % m) + m) % m;
+  function shuffle(n) {
+    let a = n / LO, b = n % LO;
+    for (let r = 0; r < ROUNDS; r++) r % 2 ? b = (b + scatter(r, a, LO)) % LO : a = (a + scatter(r, b, HI)) % HI;
+    return a * LO + b;
+  }
+  function unshuffle(n) {
+    let a = n / LO, b = n % LO;
+    for (let r = ROUNDS - 1; r >= 0; r--) r % 2 ? b = wrap(b - scatter(r, a, LO), LO) : a = wrap(a - scatter(r, b, HI), HI);
+    return a * LO + b;
+  }
+
+  function toDigits(n) {
+    const d = new Array(RAD.length);
+    for (let i = RAD.length - 1; i >= 0; i--) { const r = BigInt(RAD[i]); d[i] = Number(n % r); n /= r; }
+    return d;
+  }
+  const fromDigits = d => d.reduce((n, x, i) => n * BigInt(RAD[i]) + BigInt(x), 0n);
+
+  function fromBase36(s) {
+    let n = 0n;
+    for (let i = 0; i < s.length; i += 8) { const part = s.slice(i, i + 8); n = n * 36n ** BigInt(part.length) + BigInt(parseInt(part, 36)); }
+    return n;
+  }
+  function place(index) {
+    let n = wrap(index, TOTAL);
+    const out = [];
+    for (let i = 3; i >= 0; i--) { const r = BigInt(ROOM[i]); out.unshift(Number(n % r) + 1); n /= r; }
+    return { hex: n.toString(36), wall: out[0], shelf: out[1], volume: out[2], page: out[3] };
+  }
+  const format = index => { const p = place(index); return [p.hex, p.wall, p.shelf, p.volume, p.page].join('-'); };
+  function parse(text) {
+    const m = /([0-9a-z]{1,80})(?:-(\d{1,3}))(?:-(\d{1,3}))(?:-(\d{1,3}))(?:-(\d{1,3}))\s*$/i.exec(String(text).trim());
+    if (!m) return null;
+    let n = wrap(fromBase36(m[1].toLowerCase()), HEXES);
+    for (let i = 0; i < 4; i++) {
+      const v = +m[i + 2];
+      if (v < 1 || v > ROOM[i]) return null;
+      n = n * BigInt(ROOM[i]) + BigInt(v - 1);
+    }
+    return n;
+  }
+
+  /* A clip, readable: from an index, and back again. */
+  function open(index) {
+    const d = toDigits(shuffle(wrap(index, TOTAL)));
+    return { tempo: d[0], manner: d[1], who: [d.slice(2, 5), d.slice(5, 8)], morae: Array.from({ length: MORAE }, (_, i) => d.slice(8 + i * 5, 13 + i * 5)) };
+  }
+  const digitsOf = s => [s.tempo, s.manner, ...s.who[0], ...s.who[1], ...s.morae.flat()];
+  const find = score => unshuffle(fromDigits(digitsOf(score)));
+
+  /* ------------------------------------------------------------------
+     3. THE GLOTTIS
+     Liljencrants-Fant flow derivative, set by Fant's single shape
+     parameter Rd. Solved once for a grid of shapes.
+     ------------------------------------------------------------------ */
+
+  function solveLF(Rd) {
+    const Ra = (-1 + 4.8 * Rd) / 100, Rk = (22.4 + 11.8 * Rd) / 100;
+    const Rg = (Rk / 4) * (.5 + 1.2 * Rk) / (.11 * Rd - Ra * (.5 + 1.2 * Rk));
+    const Tp = 1 / (2 * Rg), Te = Tp * (1 + Rk), Ta = Math.max(Ra, .002), w = Math.PI / Tp, Tb = 1 - Te;
+    let e = 1 / Ta;
+    for (let i = 0; i < 60; i++) e = (1 - Math.exp(-e * Tb)) / Ta;
+    const tail = Math.exp(-e * Tb), ret = ((1 - tail) / e - Tb * tail) / (e * Ta);
+    const sn = Math.sin(w * Te), cs = Math.cos(w * Te);
+    const open = a => -((a * sn - w * cs) + w * Math.exp(-a * Te)) / (sn * (a * a + w * w));
+    let lo = -60, hi = 120;
+    for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; open(m) - ret > 0 ? lo = m : hi = m; }
+    const a = (lo + hi) / 2;
+    return { Te, w, a, E0: -1 / sn, aTe: a * Te, e, tail, k: -1 / (e * Ta), Oq: Math.min(1, Te + 2 * Ta) };
+  }
+  const LF = [];
+  for (let i = 0; i <= 48; i++) LF.push(solveLF(.3 + i * .05));
+
+  /* ------------------------------------------------------------------
+     4. TIMING AND MELODY
+     Turns a score into breath groups with absolute times in seconds.
+     ------------------------------------------------------------------ */
+
+  const VOT = { stop: { lab: 11, alv: 15, vel: 25, uvu: 24 }, asp: { lab: 48, alv: 54, vel: 60 }, voi: { lab: 3, alv: 6, vel: 12 }, eje: { vel: 42 }, clk: { vel: 20, alv: 20 }, aff: { alv: 8, pal: 8 } };
+  const SCALES = { 1: [0, 2, 4, 7, 9], 2: [0, 2, 3, 5, 7, 8, 10] };
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+
+  // Sung notes land on a scale; what was rounded away becomes the slide into the note.
+  function note(tone, tune) {
+    const t = tone - 12;
+    if (tune === 0) { const n = t <= -9 ? -5 : t <= -5 ? -2 : t < 5 ? 0 : t < 9 ? 2 : 5; return [n, clamp((t - n) / 6, -1, 1)]; }
+    const s = SCALES[tune];
+    if (!s) return [t, 0];
+    let best = 99;
+    for (let o = -2; o < 2; o++) for (const x of s) { const n = o * 12 + x; if (Math.abs(n - t) < Math.abs(best - t)) best = n; }
+    return [best, clamp(t - best, -1, 1)];
+  }
+
+  function plan(score, speed = 1) {
+    const tune = score.manner - 8, beat = TEMPO[score.tempo], ms = .001 / speed;
+    const unit = .142 * beat / speed;
+    const phrases = [], marks = [];
+    let t = .03, who = 0, cur = null;
+    const begin = () => { cur = { who, t0: t, segs: [] }; phrases.push(cur); };
+    begin();
+    for (let k = 0; k < MORAE; k++) {
+      const [c, v, l, tone, x] = score.morae[k], con = C[c], kind = con[1], vow = V[v];
+      const after = x < 10 ? 0 : x - 9, force = after ? 0 : (x >> 1) - 2, swing = after ? 1 : x & 1 ? 1.13 : .88;
+      if (kind === 'rest') {
+        // A rest is silence, or a breath coloured by its vowel.
+        const len = tune > 0 ? unit * (l + 1) : (con[3] + HOLD[l]) * beat * ms;
+        if (cur.segs.length) cur.t1 = t; else phrases.pop();
+        if (l) phrases.push({ who, t0: t, t1: t + len, breath: 1, v, out: tone > 12 });
+        marks.push({ k, who, a: t, r: t, b: t + len, rest: 1 });
+        t += len; begin();
+        if (after === 2) cur.who = who = 1 - who;
+        continue;
+      }
+      const place = typeof con[2] === 'string' ? con[2] : '';
+      let vot = ((VOT[kind] || {})[place] || 0) * Math.pow(beat, .6) * (1 + .09 * force) * ms;
+      let hold = con[3] * Math.pow(beat, .75) * (1 + .05 * force) * (l ? 1 : 1.12) * ms;
+      const fric = kind === 'aff' ? 92 * Math.pow(beat, .75) * ms : kind === 'vaff' ? 52 * Math.pow(beat, .75) * ms : 0;
+      let len;
+      if (l === 0) {
+        const tail = kind === 'nul' ? 48 : kind === 'asp' ? 46 : kind === 'stop' || kind === 'eje' || kind === 'clk' ? 30 : kind === 'voi' || kind === 'imp' ? 24 : kind === 'aff' || kind === 'vaff' ? 10 : 12;
+        len = tail * beat * ms;
+      } else {
+        const wide = vow[2] ? 1.45 : .86 + vow[1][0] / 2600;
+        len = HOLD[l] * beat * swing * wide * (1 + .07 * force) * ms + vot * .55;
+        if (tune === 0) len *= 1.45;
+      }
+      if (tune > 0) {
+        const whole = unit * (l + 1);
+        const pre = Math.min(hold + fric, whole * .45);
+        hold *= pre / (hold + fric || 1);
+        len = Math.max(whole - pre, .03);
+        vot = Math.min(vot, len * .5);
+      }
+      const last = after || k === MORAE - 1 || C[score.morae[k + 1][0]][1] === 'rest';
+      if (last && tune <= 0) { if (l) len *= 1.3; else if ('nas lat app fri vfri'.includes(kind)) hold *= 1.5; }
+      const s = { k, c, v, l, con, kind, place, vow, force, tone, tc: t, tf: t + hold, tr: t + hold + fric, vot, last, staccato: tune > 0 && !(x & 1) && !after };
+      s.te = s.tr + len;
+      cur.segs.push(s);
+      marks.push({ k, who, a: s.tc, r: s.tr, b: s.te });
+      t = s.te;
+      if (after) {
+        cur.t1 = t;
+        t += tune > 0 ? unit * 2 : (after === 1 ? .25 : .2) * (.6 + .4 * beat) / speed;
+        if (after === 2) who = 1 - who;
+        begin();
+      }
+    }
+    if (cur.segs.length) cur.t1 = t; else phrases.pop();
+    const end = phrases.length ? phrases[phrases.length - 1].t1 : .2;
+    return { phrases, marks, length: end + .09, tune, beat, speed };
+  }
+
+  /* ------------------------------------------------------------------
+     5. THE MOUTH
+     One breath group: control tracks at 1 ms, then glottis -> resonators.
+     ------------------------------------------------------------------ */
+
+  const FS = 32000, HOP = 32, HOPS = FS / HOP;
+  const LEVEL = { nul: 1, voi: .2, imp: .24, nas: .55, tril: .6, tap: .7, vfri: .36, vaff: .16, app: .66, lat: .6 };
+
+  function smoothTrack(x, half) {
+    const n = x.length, w = Math.max(1, Math.round(half));
+    for (let pass = 0; pass < 2; pass++) {
+      const src = Float32Array.from(x);
+      let sum = 0;
+      for (let i = -w; i <= w; i++) sum += src[clamp(i, 0, n - 1)];
+      for (let i = 0; i < n; i++) { x[i] = sum / (2 * w + 1); sum += src[Math.min(n - 1, i + w + 1)] - src[Math.max(0, i - w)]; }
+    }
+  }
+
+  function speak(out, ph, score, pl, seed, pitch) {
+    const [size, lift, grain] = score.who[ph.who], [scale, habit] = SIZE[size], g = GRAIN[grain];
+    const whisper = grain === 7, creak = grain === 4, speed = pl.speed, tune = pl.tune;
+    const PAD = .07, t0 = ph.t0 - PAD, n = Math.ceil((ph.t1 - ph.t0 + PAD * 2) * HOPS), at = t => Math.round((t - t0) * HOPS);
+    const T = () => new Float32Array(n);
+    const av = T(), ah = T(), rd = T().fill(g[1]), f0 = T(), F1 = T(), F2 = T(), F3 = T(), B1 = T(), B2 = T(), B3 = T(), nz = T(), dark = T(), gate = T().fill(1);
+    const fill = (x, a, b, v) => { for (let i = Math.max(0, at(a)), e = Math.min(n, at(b)); i < e; i++) x[i] = v; };
+    const ramp = (x, a, b, v, w) => { const i0 = at(a), i1 = Math.max(i0 + 1, at(b)); for (let i = Math.max(0, i0); i < Math.min(n, i1); i++) x[i] = Math.max(x[i], lerp(v, w, (i - i0) / (i1 - i0))); };
+    const segs = ph.segs || [], ms = .001 / speed;
+
+    // 5a. Vowel-to-vowel movement runs underneath everything.
+    const anchors = [];
+    if (ph.breath) anchors.push({ a: ph.t0, b: ph.t1, f: V[ph.v][1], g: V[ph.v][1], n: 0 });
+    segs.forEach((s, i) => {
+      const len = s.te - s.tr, next = segs[i + 1], flag = s.vow[3];
+      const on = s.tr + Math.min(len * (s.kind === 'nul' && i ? .42 : .3), (s.kind === 'nul' ? 52 : 30) * ms), off = s.te - Math.min(len * (next && next.kind === 'nul' ? .42 : .3), (next && next.kind === 'nul' ? 52 : 30) * ms);
+      const weak = clamp(1 - len / (80 * ms), 0, 1) * .3 + (s.force < 0 ? -s.force * .05 : 0);
+      const soften = f => [lerp(f[0], 480, weak), lerp(f[1], 1450, weak), lerp(f[2], 2450, weak)];
+      anchors.push({ a: on, b: off, f: soften(s.vow[1]), g: soften(s.vow[2] || s.vow[1]), n: flag === 'n' ? .8 : flag === 'm' ? 1 : 0, glide: !!s.vow[2] });
+    });
+    for (let i = 0, j = 0; i < n; i++) {
+      const t = t0 + i / HOPS;
+      while (j < anchors.length - 1 && t > anchors[j].b && t >= (anchors[j].b + anchors[j + 1].a) / 2 && t >= anchors[j + 1].a) j++;
+      const a = anchors[j];
+      let f = a.f, h = a.f, x = 0, na = a.n;
+      if (t <= a.a) { f = h = a.f; }
+      else if (t <= a.b) { f = a.f; h = a.g; x = a.glide ? ease(((t - a.a) / (a.b - a.a) - .12) / .8) : 0; }
+      else if (anchors[j + 1]) { const b = anchors[j + 1]; f = a.g; h = b.f; x = ease((t - a.b) / Math.max(1e-4, b.a - a.b)); na = lerp(a.n, b.n, x); }
+      else f = h = a.g;
+      F1[i] = lerp(f[0], h[0], x); F2[i] = lerp(f[1], h[1], x); F3[i] = lerp(f[2], h[2], x); nz[i] = na;
+    }
+    for (let i = 0; i < n; i++) { B1[i] = 52 + .05 * Math.max(0, F1[i] - 450); B2[i] = 52 + .028 * F2[i]; B3[i] = 60 + .045 * F3[i]; }
+
+    if (tune >= 0) for (let i = 0; i < n; i++) { B3[i] *= .62; B2[i] *= .85; }   // singers ring near 3 kHz
+
+    // 5b. Consonants bend that movement toward their own place, then let go.
+    segs.forEach((s, i) => {
+      const p = typeof s.con[2] === 'string' ? P[s.con[2]] : s.con[2], prev = segs[i - 1];
+      if (s.kind === 'nul') return;
+      const inT = Math.min(p[4] * ms, prev ? (prev.te - prev.tr) * .6 : .03), outT = Math.min(p[5] * ms, Math.max(.008, (s.te - s.tr) * .65));
+      const nasal = s.kind === 'nas', obst = 'stop asp voi fri vfri aff vaff imp eje clk'.includes(s.kind), glottal = s.place === 'glo';
+      for (let j = Math.max(0, at(s.tc - inT)), e = Math.min(n, at(s.tr + outT) + 1); j < e; j++) {
+        const t = t0 + j / HOPS;
+        const w = t < s.tc ? Math.pow(Math.max(0, 1 - (s.tc - t) / inT), 2) : t > s.tr ? Math.pow(Math.max(0, 1 - (t - s.tr) / outT), 2) : 1;
+        if (!glottal) {
+          F1[j] = lerp(F1[j], s.con[6], w * (s.kind === 'tap' || s.kind === 'tril' ? .7 : 1));
+          F2[j] += w * (1 - p[1]) * (p[0] - F2[j]);
+          F3[j] += w * (1 - p[3]) * (p[2] - F3[j]);
+        }
+        if (obst) { B1[j] += w * 150; B2[j] += w * 50; B3[j] += w * 90; }
+        else if (nasal) { B1[j] = lerp(B1[j], 50, w); B2[j] += w * 150; B3[j] += w * 150; }
+        else if (s.kind === 'lat') { B2[j] += w * 30; B3[j] += w * 150; }
+      }
+      if (nasal) for (let j = Math.max(0, at(s.tc - 60 * ms)), e = Math.min(n, at(s.tr + 55 * ms)); j < e; j++) {
+        const t = t0 + j / HOPS;
+        nz[j] = Math.max(nz[j], t < s.tc ? .5 * (1 - (s.tc - t) / (60 * ms)) : t > s.tr ? .55 * (1 - (t - s.tr) / (55 * ms)) : 1);
+      }
+    });
+
+    // 5c. Voicing, breath and effort.
+    const gain = s => Math.pow(10, FORCE[s.force + 2] / 20);
+    segs.forEach((s, i) => {
+      const loud = gain(s), lv = LEVEL[s.kind], prev = segs[i - 1], next = segs[i + 1], first = !prev;
+      const hum = s.vow[3] === 'm' ? .75 : s.vow[3] === 'l' ? .85 : 1;
+      if (s.kind !== 'nul') fill(av, s.tc, s.tr, lv ? lv * loud : 0);
+      const mute = s.l === 0 && !lv, soft = s.l === 0 ? .5 : 1, on = s.tr + s.vot;
+      if (!mute && s.kind !== 'nul' || s.kind === 'nul') fill(av, on, s.staccato ? s.tr + (s.te - s.tr) * .72 : s.te, loud * soft * hum);
+      if (!mute && s.l) { const i0 = at(on), i1 = at(s.te); for (let j = Math.max(0, i0); j < Math.min(n, i1); j++) av[j] *= .7 + .34 * Math.sin(Math.PI * Math.pow((j - i0) / (i1 - i0), .72)); }
+      if (s.vot) { fill(av, s.tr, on, 0); if (s.kind === 'asp') ramp(ah, s.tr, on + 12 * ms, .08 * loud, .024 * loud); else if (s.kind === 'stop') ramp(ah, s.tr, on + 6 * ms, .05 * loud, .025 * loud); }
+      if (s.kind === 'asp0') { fill(av, s.tc, s.tr, prev && prev.l ? .12 * loud : 0); ramp(ah, s.tc - 8 * ms, s.tr, .04 * loud, .08 * loud); ramp(ah, s.tr, s.tr + 30 * ms, .08 * loud, 0); }
+      if (s.kind === 'glot') fill(av, s.tc + 6 * ms, s.tr - 4 * ms, 0);
+      if (s.kind === 'voi' || s.kind === 'vaff' || s.kind === 'imp') fill(dark, s.tc, s.tr, 1);
+      if (s.kind === 'vfri') fill(dark, s.tc, s.tr, .45);
+      if (s.kind === 'nas') fill(dark, s.tc, s.tr, .55);
+      if (s.kind === 'lat') fill(dark, s.tc, s.tr, .22);
+      if (s.kind === 'app') fill(dark, s.tc, s.tr, .12);
+      if (s.kind === 'imp') for (let j = Math.max(0, at(s.tc)); j < Math.min(n, at(s.tr)); j++) av[j] *= .6 + 1.6 * (j - at(s.tc)) / Math.max(1, at(s.tr) - at(s.tc));
+      if (s.kind === 'tap' || s.kind === 'tril') {
+        const count = s.kind === 'tap' ? 1 : Math.max(2, Math.round((s.tr - s.tc) * 27 * Math.min(1.6, speed)));
+        for (let q = 0; q < count; q++) {
+          const mid = s.tc + (s.tr - s.tc) * (q + .5) / count, half = Math.min(.012, (s.tr - s.tc) / count * .55);
+          for (let j = Math.max(0, at(mid - half)); j < Math.min(n, at(mid + half)); j++) { const d = Math.abs(t0 + j / HOPS - mid) / half; gate[j] = Math.min(gate[j], 1 - .9 * (1 - ease(d))); }
+        }
+      }
+      // Effort: louder is brighter; edges next to voiceless sounds and phrase ends are breathier.
+      for (let j = Math.max(0, at(s.tc)); j < Math.min(n, at(s.te) + 1); j++) rd[j] = clamp(g[1] - s.force * .13 + (s.last && j > at(s.tr) ? .4 * (j - at(s.tr)) / Math.max(1, at(s.te) - at(s.tr)) : 0) + (lv && lv < .5 ? .5 : 0), .32, 2.68);
+      if (s.kind === 'eje' || s.kind === 'glot') for (let j = Math.max(0, at(s.tr)), e = Math.min(n, at(s.tr + 50 * ms)); j < e; j++) rd[j] = Math.max(.35, rd[j] - .4);
+      if (!lv) { if (prev) for (let j = Math.max(0, at(s.tc - 26 * ms)); j < at(s.tc); j++) rd[j] = Math.min(2.6, rd[j] + .7 * (1 - (at(s.tc) - j) / (26 * HOPS * ms)) + 0); for (let j = at(on); j < Math.min(n, at(on + 30 * ms)); j++) if (s.kind === 'asp' || s.kind === 'asp0' || s.kind === 'fri') rd[j] = Math.min(2.6, rd[j] + .8 * (1 - (j - at(on)) / (30 * HOPS * ms))); }
+      if (first && lv) { const e = at(s.tc + 30 * ms); for (let j = at(s.tc); j < e; j++) av[j] *= (j - at(s.tc)) / (e - at(s.tc)); }
+      if (!next) { const a = s.te - Math.min(.075, (s.te - s.tr) * .5) , i0 = at(a), i1 = at(s.te); for (let j = i0; j < Math.min(n, i1); j++) av[j] *= 1 - .85 * ease((j - i0) / Math.max(1, i1 - i0)); }
+    });
+    if (ph.breath) for (let i = at(ph.t0), e = at(ph.t1), i0 = i; i < e; i++) { const x = (i - i0) / (e - i0); ah[i] = .03 * Math.pow(Math.sin(Math.PI * Math.pow(x, ph.out ? .6 : 1.5)), 1.3); }
+    smoothTrack(av, 4.5 / Math.min(2, speed)); smoothTrack(ah, 4 / Math.min(2, speed)); smoothTrack(rd, 8); smoothTrack(dark, 4); smoothTrack(nz, 6);
+    smoothTrack(F1, 3); smoothTrack(F2, 4); smoothTrack(F3, 4);
+
+    // 5d. Melody.
+    let home = habit * Math.pow(2, (LIFT[lift] + g[3] + (tune > 0 ? 2 : 0)) / 12);
+    if (tune >= 0) home = 440 * Math.pow(2, Math.round(12 * Math.log2(home / 440)) / 12);
+    const pts = [];
+    segs.forEach((s, i) => {
+      const len = s.te - s.tr, spoken = s.tr - ph.t0;
+      if (tune >= 0) { const [p, bend] = note(s.tone, tune); pts.push({ a: s.tr + Math.min(.05, len * .3), b: s.te - Math.min(.02, len * .2), p, bend, s }); }
+      else {
+        const p = (s.tone - 12) / 12 * SPREAD[score.manner] - Math.min(3.2, 1.5 * spoken * speed) + s.force * .5 - (s.last ? 1.2 : 0);
+        pts.push({ a: s.tr + len * .45, b: s.tr + len * .6, p, bend: 0, s });
+      }
+    });
+    if (!pts.length) pts.push({ a: 0, b: 1e3, p: 0, bend: 0 });
+    const ph1 = (seed[1] >>> 0) / 4294967296 * 6.283, rate = 5.1 + (seed[2] >>> 24) / 255;
+    for (let i = 0, j = 0; i < n; i++) {
+      const t = t0 + i / HOPS;
+      while (j < pts.length - 1 && t >= pts[j + 1].a) j++;
+      const a = pts[j], b = pts[j + 1];
+      let p = a.p;
+      if (t < a.a) p = a.p + (tune < 0 ? .6 : a.bend * 1.2) * Math.min(1, (a.a - t) * 12);
+      else if (t > a.b && b) p = lerp(a.p, b.p + b.bend * 1.2, ease((t - a.b) / (b.a - a.b)));
+      else if (t > a.b && !b) p = a.p - (tune < 0 ? 1.6 * ease((t - a.b) / .16) : .25 * ease((t - a.b) / .2));
+      if (tune >= 0 && t >= a.a && t <= a.b) {
+        p += a.bend * 1.2 * (1 - ease((t - a.a) / .08));
+        const held = t - a.a;
+        if (a.b - a.a > .2) p += (tune ? .62 : .3) * ease((held - .12) / .22) * Math.sin(6.283 * rate * held + ph1);
+      }
+      const wob = .0045 * (Math.sin(6.283 * 12.7 * t + ph1) + Math.sin(6.283 * 7.1 * t + 2 * ph1) + Math.sin(6.283 * 4.7 * t + 3 * ph1));
+      f0[i] = clamp(home * Math.pow(2, p / 12) * (1 + wob), 45, 950);
+      // Keep a note of the melody, 100 times a second, for anyone who wants to draw it.
+      const mark = Math.round(t * 100);
+      if (pitch && !whisper && av[i] > .05 && mark >= 0 && mark < pitch.length) pitch[mark] = p;
+    }
+    segs.forEach(s => { const lv = LEVEL[s.kind]; if (lv && lv < .5) for (let j = Math.max(0, at(s.tc - .015)), e = Math.min(n, at(s.tr + .03)); j < e; j++) f0[j] *= 1 - .05 * Math.sin(Math.PI * (j - at(s.tc - .015)) / Math.max(1, e - at(s.tc - .015))); if (s.kind === 'glot') for (let j = Math.max(0, at(s.tc - .03)), e = Math.min(n, at(s.tr + .03)); j < e; j++) f0[j] *= 1 - .35 * Math.sin(Math.PI * (j - at(s.tc - .03)) / Math.max(1, e - at(s.tc - .03))); });
+
+    // 5e. Run the glottis through the tract.
+    const top = [];
+    for (let k = 5; ; k++) { const f = (1000 * k - 500) * scale; if (f > FS * .47) break; top.push(f); }
+    const M = 4 + top.length, A = new Float64Array(M), B = new Float64Array(M), D = new Float64Array(M), y1 = new Float64Array(M), y2 = new Float64Array(M);
+    const dA = new Float64Array(M), dB = new Float64Array(M), dD = new Float64Array(M);
+    // Set a resonator, or (after the first frame) glide to it over the next millisecond.
+    const res = (k, f, bw, glide) => {
+      const r = Math.exp(-Math.PI * bw / FS), d = -r * r, b = 2 * r * Math.cos(2 * Math.PI * f / FS), a = 1 - b - d;
+      if (glide) { dA[k] = (a - A[k]) / HOP; dB[k] = (b - B[k]) / HOP; dD[k] = (d - D[k]) / HOP; } else { A[k] = a; B[k] = b; D[k] = d; }
+    };
+    top.forEach((f, i) => res(4 + i, f, 220 + 70 * i + f * .012));
+    const lk = 1 - Math.exp(-2 * Math.PI * 1300 / FS); let low = 0;
+    let oA = 0, oB = 0, oD = 0;
+    let zA = 1, zB = 0, zC = 0, pA = 1, pB = 0, pC = 0, zx1 = 0, zx2 = 0, py1 = 0, py2 = 0, tl = 0;
+    let phase = .999, period = 0, jit = 1, shim = 1, L = LF[20], r = seed[0] | 1, avNow = 0, ahNow = 0, gNow = 1, opens = new Float32Array(n * HOP);
+    const TAU = 2 * Math.PI, base = Math.round((t0 - ph.shift) * FS), breath = g[2];
+    for (let i = 0; i < n; i++) {
+      const f1 = Math.max(F1[i], f0[i] * .9 / scale);
+      res(0, f1 * scale * (whisper ? 1.12 : 1), (B1[i] + 260 * Math.min(1, ah[i] * 14)) * (whisper ? 1.5 : 1), i); res(1, F2[i] * scale, B2[i] * (whisper ? 1.2 : 1), i); res(2, Math.min(F3[i], 3600) * scale, B3[i], i);
+      res(3, Math.max(F3[i] + (tune < 0 ? 550 : 420), (tune < 0 ? 3350 : 3050) + .12 * (F2[i] - 1000)) * scale, tune < 0 ? 190 : 130, i);
+      { const r = Math.exp(-Math.PI * (B1[i] + 130) / FS), d = -r * r, b = 2 * r * Math.cos(2 * Math.PI * f1 * scale * 1.07 / FS); oA = 1 - b - d - A[0]; oB = b - B[0]; oD = d - D[0]; }
+      const rp = Math.exp(-Math.PI * 100 / FS), fz = 270 + 180 * nz[i], rz = Math.exp(-Math.PI * 100 / FS);
+      pC = -rp * rp; pB = 2 * rp * Math.cos(TAU * 270 * scale / FS); pA = 1 - pB - pC;
+      const c0 = -rz * rz, b0 = 2 * rz * Math.cos(TAU * fz * scale / FS), a0 = 1 - b0 - c0; const qA = (1 / a0 - zA) / HOP, qB = (-b0 / a0 - zB) / HOP, qC = (-c0 / a0 - zC) / HOP; if (!i) { zA = 1 / a0; zB = -b0 / a0; zC = -c0 / a0; }
+      const cut = 15000 * Math.pow(.026, dark[i]), tk = 1 - Math.exp(-TAU * cut / FS);
+      const av1 = whisper ? 0 : av[i], ah1 = whisper ? av[i] * .2 + ah[i] * 1.2 : ah[i], dv = (av1 - avNow) / HOP, dh = (ah1 - ahNow) / HOP, dg = (gate[i] - gNow) / HOP, inc = f0[i] / FS;
+      for (let m = 0, o = base + i * HOP; m < HOP; m++, o++) {
+        phase += inc * jit;
+        if (phase >= 1) {
+          phase -= 1; period++;
+          r = Math.imul(r, 1664525) + 1013904223 | 0; const u1 = r / 2147483648;
+          r = Math.imul(r, 1664525) + 1013904223 | 0; const u2 = r / 2147483648;
+          jit = 1 + g[4] * (u1 + u2); shim = 1 + g[5] * (u1 - u2);
+          if (creak) { jit *= period & 1 ? .86 : 1.1; shim *= period & 1 ? .6 : 1; }
+          L = LF[clamp(Math.round((rd[i] - .3) / .05), 0, 48)];
+        }
+        avNow += dv; ahNow += dh; gNow += dg;
+        const e = phase < L.Te ? L.E0 * Math.exp(L.a * phase - L.aTe) * Math.sin(L.w * phase) : L.k * (Math.exp(-L.e * (phase - L.Te)) - L.tail);
+        const gape = phase < L.Oq ? Math.sin(Math.PI * phase / L.Oq) : 0;
+        r = Math.imul(r, 1664525) + 1013904223 | 0;
+        const noise = r / 2147483648;
+        opens[i * HOP + m] = gape;
+        tl += tk * (e * shim * avNow - tl);
+        low += lk * (tl - low);
+        let x = tl + .85 * (tl - low) + noise * (ahNow + breath * avNow * (.25 + .9 * gape) * (whisper ? 0 : 1));
+        if (i) { zA += qA; zB += qB; zC += qC; for (let k = 0; k < 4; k++) { A[k] += dA[k]; B[k] += dB[k]; D[k] += dD[k]; } }
+        const z = zA * x + zB * zx1 + zC * zx2; zx2 = zx1; zx1 = x;
+        x = pA * z + pB * py1 + pC * py2; py2 = py1; py1 = x;
+        { const q = whisper ? 0 : gape, y = (A[0] + q * oA) * x + (B[0] + q * oB) * y1[0] + (D[0] + q * oD) * y2[0]; y2[0] = y1[0]; y1[0] = y; x = y; }
+        for (let k = 1; k < M; k++) { const y = A[k] * x + B[k] * y1[k] + D[k] * y2[k]; y2[k] = y1[k]; y1[k] = y; x = y; }
+        if (o >= 0 && o < out.length) out[o] += x * gNow;
+      }
+    }
+
+    // 5f. Noise made at the constriction itself: hiss, bursts and clicks.
+    const hiss = (key, from, to, attack, decay, level, voiced, centre) => {
+      const spec = N[key], i0 = Math.round((from - ph.shift) * FS), len = Math.max(8, Math.round((to - from) * FS)), k = Math.min(1, .55 + .45 * scale) * (scale > 1 ? .5 + .5 * scale : 1);
+      const bands = spec.slice(1).map(b => [b[0], b[1], b[2]]);
+      if (key === 'k') bands.push([centre, 300 + centre * .1, 1], [centre + 2300, 1400, .22]);
+      const buf = new Float32Array(len), hp = [0, 0, 0, 0, 0, 0, 0, 0], w0 = TAU * Math.min(.45, spec[0] * k / FS), cs = Math.cos(w0), al = Math.sin(w0) / 1.414, h0 = (1 + cs) / 2 / (1 + al), h1 = -2 * cs / (1 + al), h2 = (1 - al) / (1 + al);
+      const filt = bands.map(b => { const f = Math.min(b[0] * k, FS * .45), q = TAU * f / FS, a = Math.sin(q) * Math.min(3, b[1] * k / f) / 2; return { b: a / (1 + a), c: -2 * Math.cos(q) / (1 + a), d: (1 - a) / (1 + a), g: b[2], x1: 0, x2: 0, y1: 0, y2: 0 }; });
+      let pow = 1e-9, cnt = 0;
+      for (let i = -400; i < len; i++) {
+        r = Math.imul(r, 1664525) + 1013904223 | 0;
+        let x = r / 2147483648;
+        for (let q = 0; q < 8; q += 4) { const y = h0 * (x - 2 * hp[q] + hp[q + 1]) - h1 * hp[q + 2] - h2 * hp[q + 3]; hp[q + 1] = hp[q]; hp[q] = x; hp[q + 3] = hp[q + 2]; hp[q + 2] = y; x = y; }
+        let y = 0;
+        for (const f of filt) { const v = f.b * (x - f.x2) - f.c * f.y1 - f.d * f.y2; f.x2 = f.x1; f.x1 = x; f.y2 = f.y1; f.y1 = v; y += v * f.g; }
+        if (i >= 0) { buf[i] = y; pow += y * y; cnt++; }
+      }
+      const amp = REF * Math.pow(10, level / 20) / Math.sqrt(pow / cnt), A = attack * FS, R = decay * FS;
+      for (let i = 0; i < len; i++) {
+        let e = i < A ? ease(i / A) : 1;
+        if (i > len - R) e *= ease((len - i) / R);
+        const o = i0 + i; if (o < 0 || o >= out.length) continue;
+        if (voiced) e *= .35 + .9 * opens[clamp(o - base, 0, opens.length - 1)];
+        out[o] += buf[i] * amp * e;
+      }
+    };
+    segs.forEach((s, i) => {
+      const [, kind, , , key, level] = s.con, lv = level + FORCE[s.force + 2] * .6;
+      const f2 = F2[clamp(at(s.tr), 0, n - 1)], first = i === 0;
+      if (kind === 'fri' || kind === 'vfri') hiss(key, s.tc - 12 * ms, s.tr + 14 * ms, 34 * ms, 26 * ms, lv, kind === 'vfri' && !whisper);
+      else if (kind === 'aff' || kind === 'vaff') { hiss(key, s.tf, s.tr + 10 * ms, 3 * ms, 30 * ms, lv, kind === 'vaff' && !whisper); }
+      else if (kind === 'stop' || kind === 'asp' || kind === 'voi' || kind === 'imp' || kind === 'eje') {
+        const d = ({ lab: 9, alv: 13, vel: 21, uvu: 20 })[s.place] * (kind === 'eje' ? 1.5 : 1) * .001;
+        hiss(key, s.tr - .001, s.tr + d, .0006, d * .85, lv, false, clamp(f2 * 1.02, 1150, 3000));
+      } else if (kind === 'clk') hiss(key, s.tr - .001, s.tr + (key === 'tsk' ? .034 : .016), .0004, key === 'tsk' ? .03 : .0145, lv, false);
+    });
+  }
+  const REF = .6;                                            // level of a plain vowel, for the noise sources
+
+  /* ------------------------------------------------------------------
+     6. A RECORDING
+     ------------------------------------------------------------------ */
+
+  // Loudness of the sounding half of a signal (20 ms blocks).
+  function loudness(x) {
+    const p = [];
+    for (let i = 0; i + 640 <= x.length; i += 640) { let e = 0; for (let j = i; j < i + 640; j++) e += x[j] * x[j]; p.push(e / 640); }
+    p.sort((a, b) => b - a);
+    const keep = Math.max(1, p.length >> 1);
+    let sum = 0;
+    for (let i = 0; i < keep; i++) sum += p[i] || 0;
+    return Math.sqrt(sum / keep) || 1;
+  }
+
+  function render(index, speed = 1) {
+    const score = open(index), pl = plan(score, speed), out = new Float32Array(Math.ceil(pl.length * FS)), pitch = new Float32Array(Math.ceil(pl.length * 100) + 1);
+    const s = soak(wrap(index, TOTAL), 77);                  // the grain of this one voice
+    pl.phrases.forEach(ph => {
+      stir(s);
+      const from = Math.max(0, Math.floor((ph.t0 - .08) * FS)), part = out.subarray(from, Math.min(out.length, Math.ceil((ph.t1 + .09) * FS))), dry = new Float32Array(part.length);
+      speak(dry, { ...ph, shift: from / FS }, score, pl, s.slice(), pitch);
+      const k = ph.breath ? .9 : Math.pow(.3 / loudness(dry), .8) * (GRAIN[score.who[ph.who][2]][0] === 'whispered' ? .6 : 1);
+      for (let i = 0; i < part.length; i++) part[i] += dry[i] * k;
+    });
+    // Remove rumble, then set loudness by the louder half of the clip.
+    let x1 = 0, y1 = 0;
+    for (let i = 0; i < out.length; i++) { const y = out[i] - x1 + .974 * y1; x1 = out[i]; y1 = y; out[i] = y; }
+    const k = .13 / loudness(out);
+    for (let i = 0; i < out.length; i++) { const x = out[i] * k; out[i] = Math.abs(x) < .6 ? x : Math.sign(x) * (.6 + .38 * Math.tanh((Math.abs(x) - .6) / .38)); }
+    return { audio: out, rate: FS, marks: pl.marks, pitch, length: pl.length };
+  }
+
+  /* ------------------------------------------------------------------
+     7. SPELLING
+     From a string of sounds to the one score that says it.
+     ------------------------------------------------------------------ */
+
+  const SOUND = { a: 'æ', A: 'ɑ', e: 'ɛ', i: 'i', I: 'ɪ', o: 'ɔ', O: 'oʊ', u: 'u', U: 'ʊ', V: 'ʌ', '@': 'ə', R: 'ɚ', E: 'eɪ', Y: 'aɪ', W: 'aʊ', J: 'ɔɪ',
+    b: 'b', d: 'd', f: 'f', g: 'ɡ', h: 'h', j: 'j', k: 'k', l: 'l', m: 'm', n: 'n', p: 'p', r: 'ɹ', s: 's', t: 't', v: 'v', w: 'w', z: 'z',
+    S: 'ʃ', Z: 'ʒ', T: 'θ', D: 'ð', N: 'ŋ', C: 'tʃ', G: 'dʒ' };
+  const cAt = new Map(C.map((c, i) => [c[0], i])), vAt = new Map(V.map((v, i) => [v[0], i]));
+
+  // words: arrays of [symbol, stressed?]. Returns a score, or just { beats } if it will not fit.
+  function compose(words, opt = {}) {
+    const list = [];
+    words.forEach((w, wi) => w.forEach((p, i) => list.push({ sym: p[0], hit: !!p[1], first: i === 0, last: i === w.length - 1, wi, stop: i === w.length - 1 && wi < words.length - 1 && w.stop, ask: w.stop === '?' })));
+    const isV = p => p && vAt.has(p.sym), morae = [];
+    const colour = i => { for (let d = 1; d < 4; d++) { if (isV(list[i - d])) return vAt.get(list[i - d].sym); if (isV(list[i + d])) return vAt.get(list[i + d].sym); } return vAt.get('ə'); };
+    // English "two", "you" and "new" have a fronted vowel.
+    const FRONT = ['t', 'd', 'n', 's', 'z', 'j', 'ʃ', 'θ', 'tʃ', 'dʒ'];
+    list.forEach((p, i) => { if (p.sym === 'u' && i && FRONT.includes(list[i - 1].sym)) p.sym = 'ʉ'; });
+    // A closing /l/ is dark and carries its own syllable: "people", "world".
+    for (let i = 0; i < list.length; i++) if (list[i].sym === 'l' && !(isV(list[i + 1]) && list[i + 1].wi === list[i].wi)) {
+      const p = list[i];
+      if (list[i - 1] && list[i - 1].sym === 'ə' && list[i - 1].wi === p.wi) { list.splice(i - 1, 1); i--; }
+      p.sym = 'l̩';
+    }
+    for (let i = 0; i < list.length; i++) {
+      const p = list[i];
+      let c = 0, v = p;
+      if (!isV(p)) {
+        let sym = p.sym; const next = list[i + 1], prev = list[i - 1];
+        // English habits: /p t k/ get a puff of air before a stressed or word-initial vowel, /t d/ between vowels are tapped.
+        if ('ptk'.includes(sym) && sym.length === 1 && (isV(next) || next && 'ɹlwj'.includes(next.sym)) && (p.first || next.hit) && !(prev && prev.sym === 's' && !p.first)) sym += 'ʰ';
+        else if ((sym === 't' || sym === 'd') && !p.first && isV(prev) && isV(next) && !next.hit) sym = 'ɾ';
+        c = cAt.get(sym);
+        if (c === undefined) continue;
+        v = isV(next) && next.wi === p.wi ? (i++, next) : null;
+      }
+      if (v) {
+        const later = list.slice(list.indexOf(v) + 1).some(q => isV(q) && q.sym !== 'l̩' && q.wi === v.wi), ends = v.wi === words.length - 1;
+        const l = v.sym === 'l̩' ? (v.last && ends ? 2 : 1) : v.hit ? (later ? 2 : ends ? 3 : 2) : v.last && ends ? 2 : 1;
+        morae.push([c, vAt.get(v.sym), l, v.ask && v.hit ? 20 : v.ask ? 23 : v.hit ? 17 : 12, v.stop ? 10 : v.hit ? 6 : 4]);
+      } else morae.push([c, colour(i), 0, 12, p.stop ? 10 : 4]);
+    }
+    if (!morae.length || morae.length > MORAE) return { beats: morae.length };
+    if (opt.tune) {                                         // sung: a small wandering tune that comes home
+      const scale = [-5, -3, 0, 2, 4, 7, 9, 12];
+      let at = 2 + Math.floor(opt.tune() * 3);
+      const voiced = morae.filter(m => m[2]);
+      voiced.forEach((m, i) => {
+        m[3] = 12 + scale[i === voiced.length - 1 ? 2 : at]; m[4] = 5; m[2] = i === voiced.length - 1 ? 3 : m[2] > 1 ? 2 : 1;
+        at = clamp(at + [-2, -1, -1, 1, 1, 2][Math.floor(opt.tune() * 6)], 0, 7);
+      });
+    }
+    while (morae.length < MORAE) morae.push([1, 9, 0, 12, 4]);
+    return { tempo: opt.tempo ?? 3, manner: opt.manner ?? 3, who: opt.who || [[2, 4, 0], [5, 4, 0]], morae };
+  }
+
+  /* ------------------------------------------------------------------
+     8. READING ENGLISH
+     Context rules after Elovitz et al., "Automatic Translation of English
+     Text to Phonetics by Means of Letter-to-Sound Rules" (US Naval Research
+     Laboratory, 1976). left[letters]right=sounds, where _ is a word edge,
+     # vowels, : any consonants, ^ one consonant, . a voiced one, + a front
+     vowel, & a sibilant, @ a tongue-tip consonant, % a suffix.
+
+     The irregular words in ODD are taken from the CMU Pronouncing Dictionary, in a
+     shorter notation. Its notice:
+
+     Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+     Redistribution and use in source and binary forms, with or without
+     modification, are permitted provided that the following conditions
+     are met:
+
+     1. Redistributions of source code must retain the above copyright
+        notice, this list of conditions and the following disclaimer.
+        The contents of this file are deemed to be source code.
+
+     2. Redistributions in binary form must reproduce the above copyright
+        notice, this list of conditions and the following disclaimer in
+        the documentation and/or other materials provided with the
+        distribution.
+
+     This work was supported in part by funding from the Defense Advanced
+     Research Projects Agency, the Office of Naval Research and the National
+     Science Foundation of the United States of America, and by member
+     companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+     the contributions of many volunteers to the expansion and improvement of
+     this dictionary.
+
+     THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+     ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+     THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+     PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+     NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+     SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+     LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+     DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+     THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+     (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+     OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+     ------------------------------------------------------------------ */
+
+  const RULES = `
+_[a]_=@ _[are]_=Ar _[ar]o=@r [ar]#=er ^[as]#=Es [a]wa=@ [aw]=o _:[any]=eni [a]^+#=E #:[ally]=@li _[al]#=@l [again]=@gen #:[age]_=IG #:[ages]_=IGIz [a]^+:#=a _:[a]^+_=E [a]^%=E _[arr]=@r [arr]=ar _:[ar]_=Ar [ar]_=R w[ar]=or [ar]=Ar [air]=er [ai]=E [ay]=E [augh]=o [au]=o #:[al]_=@l #:[als]_=@lz [alk]=ok [al]^=ol _:[able]=Eb@l [able]=@b@l [ang]+=EnG w[a]sh=A w[a]^=A [a]_=@ [a]=a
+_[be]^#=bI [being]=biIN _[both]_=bOT _[bus]#=bIz [buil]=bIl m[b]_= b[b]= [b]=b
+_[ch]^=k ^e[ch]=k [ch]=C _s[ci]#=sY [ci]a=S [ci]o=S [ci]en=S c[c]+=s [cc]=k [c]+=s [ck]=k [com]%=kVm [c]=k
+#:[ded]_=dId .e[d]_=d #^:e[d]_=t _[de]^#=dI _[do]_=du _[does]=dVz _[doing]=duIN _[dow]=dW [du]a=Gu d[d]= [dge]=G [d]=d
+#:[e]_= '^:[e]_= _:[e]_=i #[ed]_=d #:[e]d_= [ev]er=ev [e]^%=i [eri]#=iri [eri]=erI #:[er]#=R [er]#=er [er]=R _[even]=iv@n #:[e]w= @[ew]=u [ew]=ju [e]o=i #:&[es]_=Iz #:[e]s_= #:[ely]_=li #:[ement]=m@nt [eful]=f@l [ee]=i [earn]=Rn _[ear]^=R [ear]=ir [ead]=ed #:[ea]_=i@ [ea]su=e [ea]=i [eigh]=E [ei]=i _[eye]=Y [ey]=i [eu]=ju #^:[e]nt=@ #^:[e]n_=@ [e]=e
+[ful]=f@l f[f]= [f]=f
+[giv]=gIv _[g]i^=g [ge]t=ge su[gges]=gGes [gg]=g _b#[g]=g [g]n_= _[g]n= [g]+=G [great]=grEt _[gh]=g [gh]t= #[gh]= [gu]^#=gj@ [g]=g
+_[hav]=hav _[here]=hir _[hour]=WR [how]=hW w[h]= r[h]= [h]#=h [h]=
+_[in]=In _[i]_=Y [in]d_=Yn [ier]=iR #:r[ied]_=id [ied]_=Yd [ies]_=iz [ien]=i@n [ie]t=Y@ _:[i]%=Y [i]%=i [ie]=i [i]^+:#=I [ir]#=Yr [iz]%=Yz [is]%=Yz [i]d%=Y +^[i]^+=I [i]t%=Y #^:[i]^+=I [i]^+=Y [ir]=R [igh]=Y [ild]=Yld [ign]_=Yn [ign]^=Yn [ign]%=Yn [ique]=ik [i]_=i [i]=I
+[j]=G
+_[k]n= [k]=k
+[lo]c#=lO l[l]= #^:[l]e_=@l [lead]=lid [l]=l
+[mov]=muv m[m]= [mn]_=m [m]=m
+e[ng]+=nG [ng]r=Ng [ng]#=Ng [ngl]%=Ng@l [ng]=N [nk]=Nk [nc]t=Nk _[now]_=nW n[n]= [n]=n
+[of]_=@v [orough]=RO #:[or]_=R #:[ors]_=Rz w[or]^=R [or]=or _[one]=wVn [ow]^=W [ow]=O _[over]=OvR [ov]=Vv [o]^%=O [o]^en=O [o]^i#=O [ol]d=Ol [ought]=ot [ough]=Vf _[ou]=W h[ou]s#=W [ous]=@s [our]=or [ould]=Ud ^[ou]^l=V [oup]=up [ou]=W [oy]=J [oing]=OIN [oi]=J [oor]=or [ook]=Uk [ood]=Ud [oo]=u [o]e=O [o]_=O [oa]=O _[only]=Onli _[once]=wVns [on't]=Ont c[o]n=A [o]ng=o _^:[o]n=V i[on]=@n #:[on]_=@n #^[on]=@n [o]st_=O [of]^=of [other]=VDR [oss]_=os #^:[om]=@m [o]=A
+[ph]=f [peop]=pip [pow]=pW [put]_=pUt _[p]s= _[p]n= p[p]= [p]=p
+[quar]=kwor [que]_=k [qu]=kw [q]=k
+_[re]^#=ri r[r]= [r]=r
+[sh]=S #[sion]=Z@n [some]=sVm #[sur]#=ZR [sur]#=SR #[su]#=Zu #[ssu]#=Su #[sed]_=zd #[s]#=z [said]=sed ^[sion]=S@n [s]s= .[s]_=z #:.e[s]_=z #^:##[s]_=z #^:#[s]_=s u[s]_=s _:#[s]_=z _[sch]=sk [s]c+= #[sm]=zm #[sn]'=z@n [s]=s
+_[the]_=D@ [to]_=tu _[that]=Dat _[this]_=DIs _[they]=DE _[there]=Der [ther]=DR _[their]=Der _[than]_=Dan _[them]_=Dem _[these]_=Diz _[then]=Den [through]=Tru _[those]=DOz [though]=DO _[thus]=DVs [th]=T #:[ted]_=tId s[ti]#n=C [ti]o=S [ti]a=S [tien]=S@n [tur]#=CR [tu]a=Cu _[two]=tu [tch]=C t[t]= [stle]_=s@l [t]=t
+_[un]i=jun _[un]=Vn _[upon]=@pAn @[ur]#=Ur [ur]#=jUr [ur]=R [u]^_=V [u]^^=V [uy]=Y _g[u]#= g[u]%= g[u]#=w #n[u]=ju @[u]=u [u]=ju
+[view]=vju [v]=v
+_[were]=wR [wa]s=wA [wa]t=wA _[where]=wer _[what]=wAt [whol]=hOl [who]=hu [wh]=w [war]=wor [wor]^=wR [wr]=r [w]=w
+_[x]=z [x]=ks
+[young]=jVN _[you]=ju _[yes]=jes _[y]=j #^:[y]_=i #^:[y]i=i _:[y]_=Y _:[y]#=Y _:[y]^+:#=I _:[y]^#=Y [y]=I
+z[z]= [z]=z`;
+  const ODD = `
+'em @m aah A aaron er@n abraham Ebr@ham absolutely abs@l'utli accent @ks'ent accept aks'ept access akses accident aks@d@nt accurate akjR@t activities
+akt'Iv@tiz activity akt'Iv@ti actual akC@w@l adam ad@m address adres adjust @G'Vst administration admInIstr'ES@n advance @dv'ans advanced @dv'anst
+advantage adv'antIG advice adv'Ys afghan afgan afghanistan afg'an@stan afterwards aftRwRdz agencies EG@nsiz agency EG@nsi ah A ahead @h'ed alcohol
+alk@hAl alex al@ks alexander al@gz'andR alien Eli@n alive @l'Yv allow @l'W allowed @l'Wd alphabet alf@bet already olr'edi although olD'O amazon am@zAn
+amen Em'en among @m'VN andrew andru angeles anG@lIs anger aNgR animal an@m@l animals an@m@lz anniversary an@v'RsRi annual anju@l answer ansR anxiety
+aNz'Y@ti anymore enim'or anyone eniwVn anywhere eniwer apply @pl'Y appreciate @pr'iSiEt approach @pr'OC appropriate @pr'Opri@t approved @pr'uvd
+approximately @pr'Aks@m@tli arab ar@b archive ArkYv area eri@ areas eri@z aren't Ar@nt arena R'in@ argue Argju argued Argjud arguing ArgjuIN asia EZ@
+asian EZ@n attention @t'enS@n attorney @t'Rni attracted @tr'aktId attractive @tr'aktIv australian ostr'Elj@n automatically ot@m'atIkli ava Ev@
+available @v'El@b@l aware @w'er awareness @w'ern@s awesome As@m awhile @w'Yl awkward AkwRd b bi babel bEb@l banana b@n'an@ barbara bArbR@ baseball
+bEsb'ol basically bEsIkli basketball bask@tbol bear ber bears berz beautiful bjut@f@l been bIn behalf bIh'af behaviour bIh'EvjR beijing bEZ'IN benefit
+ben@fIt benefits ben@fIts benjamin benG@m@n besides bIs'Ydz between bItw'in beyond bI'And billion bIlj@n blood blVd board bord bonjour bonZ'ur borges
+borhEs boyfriend bJfrend break brEk brian brY@n britain brIt@n british brItIS broadcast brodkast budget bVGIt buried berid bush bUS business bIzn@s
+businesses bIzn@s@z c si california kal@f'ornj@ calories kalRiz campaign kamp'En cannot kanAt career kR'Ir carlos kArlOs casual kaZ@w@l catholic
+kaTlIk censorship sensRSIp certain sRt@n certainly sRt@nli challenge Cal@nG character kerIktR characters kar@ktRz chicago S@k'AgO children CIldr@n
+china CYn@ chinese CYn'iz chloe klOi chocolate Cokl@t christmas krIsm@s ciao CW cigarette sIgR'et cigarettes sIgR'ets city sIti city's sItiz climate
+klYm@t closest klOs@st clothes klODz clothing klODIN collapse k@l'aps collect k@l'ekt college kAlIG colorado kAlR'AdO combined k@mb'Ynd comfort kVmfRt
+comfortable kVmfRt@b@l comment kAment comments kAments companies kVmp@niz company kVmp@ni competition kAmp@t'IS@n conference kAnfR@ns congratulations
+k@ngraC@l'ES@nz congress kANgr@s consequences kAns@kwens@z consider k@ns'IdR constant kAnst@nt constantly kAnst@ntli contact kAntakt content kAntent
+control k@ntr'Ol controversial kAntr@v'RS@l conversation kAnvRs'ES@n corporate korpR@t corporations korpR'ES@nz correct kR'ekt correctly kR'ektli
+corruption kR'VpS@n cost kAst couldn't kUd@nt countries kVntriz country kVntri country's kVntriz create kri'Et created kri'Et@d crisis krYs@s
+customers kVst@mRz d di da dA daniel danj@l david dEvId death deT deborah debR@ debt det decade dek'Ed decades dek'Edz decent dis@nt definitely
+def@n@tli democrats dem@krats dennis denIs desperate desprIt destiny dest@ni developed dIv'el@pt developers dIv'el@pRz developing dIv'el@pIN
+development dIv'el@pm@nt diabetes dY@b'itiz diagnosed dY@gn'Ost dialogue dY@log diego di'EgO direct dR'ekt directly dR'ektli director dR'ektR disabled
+dIs'Eb@ld disappeared dIs@p'Ird disappointed dIs@p'JntId doesn't dVz@nt don't dOnt done dVn dont dOnt doubt dWt dr drYv echo ekO economic ek@n'AmIk
+economics ek@n'AmIks educated eG@kEtId education eG@k'ES@n educational eG@k'ES@n@l edward edwRd effect If'ekt effective If'ektIv effectively
+If'ektIvli effects If'ekts effort efRt efforts efRts elected Il'ekt@d elementary el@m'entri elena el@nA eleven Il'ev@n eleventh Il'ev@nT elite Il'it
+elizabeth Il'Iz@b@T elsewhere elswer email im'El empire empYR encourage enk'RIG encouraged enk'RIGd engage eng'EG england INgl@nd english INglIS
+enough In'Vf entire Int'YR entirely Int'YRli entitled ent'Yt@ld episode ep@sOd er R error erR especially @sp'eSli essential es'enS@l established
+Ist'ablISt etc ets'etR@ ethan iT@n europe jUr@p european jUr@p'i@n euros jurOz evening ivnIN event Iv'ent events Iv'ents eventually Iv'enC@w@li
+everybody evribAdi everybody's evribAdiz everyday evrid'E everyone evriwVn everyone's evriwVnz everything evriTIN everything's evriTINz everywhere
+evriwer exact Igz'akt exactly Igz'aktli example Igz'amp@l examples Igz'amp@lz excellent eks@l@nt executive Igz'ekj@tIv exist Igz'Ist existed Igz'Ist@d
+existence egz'Ist@ns existing Igz'IstIN exists Igz'Ists expectations ekspekt'ES@nz extent Ikst'ent extremely ekstr'imli f ef facebook fEsbUk factory
+faktRi familiar f@m'IljR family's fam@liz fantastic fant'astIk father fADR favorite fEvRIt favourite fEvRIt female fimEl fewer fjuR figure fIgjR
+figured fIgjRd final fYn@l finally fYn@li finding fYndIN finish fInIS focus fOk@s focused fOk@st focusing fOk@sIN folks fOks food fud foot fUt
+football fUtbol foreign for@n forever fR'evR fortunate forC@n@t forward forwRd friday frYdi friend frend friend's frendz friendly frendli friends
+frendz friendship frendSIp from frVm full fUl fully fUli g Gi garage gR'AZ gas gas generation GenR'ES@n genius Ginj@s george GorG georgia GorG@
+gibberish GIbRIS girlfriend gRlfrend global glOb@l gone gon gonna gAn@ goodbye gUdb'Y gregory gregRi grown grOn growth grOT guitar gIt'Ar h EC ha hA
+hadn't had@nt half haf hallelujah hal@l'uj@ hanging haNIN hannah han@ happened hap@nd happening hap@nIN hasn't haz@nt he'd hid he'll hil he's hiz
+headed hed@d health helT healthy helTi heart hArt hearts hArts heavy hevi hello h@l'O hero hIrO heroes hIrOz hexagon heks@gAn hey hE hi hY hillary
+hIlRi history hIstRi hiv EC'Yv'i hm hm hmm hVm hola OlA holy hOli homeless hOml@s honest An@st honestly An@stli honesty An@sti honor AnR hopefully
+hOpf@li hotel hOt'el house hWs household hWshOld houston hjust@n however hW'evR hundred hVndr@d husband hVzb@nd i'd Yd i'll Yl i'm Ym idea Yd'i@ ideas
+Yd'i@z identified Yd'ent@fYd identify Yd'ent@fY identity Yd'entIti ignorant IgnR@nt illegal Il'ig@l im Ym imagine Im'aG@n immediate Im'idi@t
+immediately Im'idi@tli improve Impr'uv income InkVm increase Inkr'is increased Inkr'ist indeed Ind'id india Indi@ indiana Indi'an@ individual
+Ind@v'IG@w@l individuals Ind@v'IG@w@lz infinite Inf@n@t information InfRm'ES@n intention Int'enC@n international IntRn'aS@n@l internet IntRnet
+invasion Inv'EZ@n iran Ir'An iraq Ir'Ak ireland YRl@nd iron YRn isaac Yz@k isabella Iz@b'el@ islamic Izl'AmIk island Yl@nd isn't Iz@nt israel Izri@l
+israeli Izr'Eli it'd It@d italian It'alj@n jacob GEk@b japan G@p'an jerry Geri jersey GRzi jesus Giz@s jonathan GAn@T@n jorge horhE jose hOz'E joseph
+GOs@f journal GRn@l journalists GRn@l@sts journey GRni juan wAn judgment GVGm@nt julia Gulj@ kinds kYndz knowledge nAl@G known nOn knows nOz korea
+kor'i@ l el la lA labour lEbR larry leri las lAs laugh laf laughed laft laughing lafIN leah li@ legal lig@l legitimate l@G'It@m@t library lYbreri
+lifestyle lYfstYl lifetime lYftYm likely lYkli lily lIli lisa lis@ listen lIs@n listened lIs@nd listening lIs@nIN living lIvIN logan lOg@n los lOs
+lose luz losing luzIN lost lost louis luIs luis lu'is luxury lVgZRi m em machine m@S'in machines m@S'inz major mEGR mama mAm@ managed man@Gd manager
+man@GR manufacturing manj@f'akCRIN margaret mArgRIt maria mR'i@ marine mR'in marriage merIG married merid matthew maTju maybe mEbi meant ment media
+midi@ medium midi@m memories memRiz memory memRi mentioned menS@nd mia mi@ miami mY'ami michael mYk@l michelle mIS'el microsoft mYkrOs'oft million
+mIlj@n millions mIlj@nz minnesota mInIs'Ot@ minute mIn@t minutes mIn@ts missing mIsIN mobile mOb@l moses mOz@s mostly mOstli mr mIstR mrs mIsIz ms mIz
+museum mjuz'i@m myself mYs'elf n en na nA naked nEk@d nathan nET@n national naS@n@l nature nECR necessarily nes@s'er@li neighborhood nEbRhUd nevermore
+nevRm'or newspaper nuzpEpR nfl enef'el nicholas nIk@l@s nineteen nYnt'in ninety nYnti noah nO@ nobody nObAdi non nAn none nVn nonsense nAnsens nothing
+nVTIN notice nOt@s noticed nOt@st november nOv'embR nowhere nOwer nuclear nukliR o'clock @kl'Ak obama Ob'Am@ obama's Ob'Am@z obvious Abvi@s obviously
+Abvi@sli occasion @k'EZ@n occasionally @k'EZ@n@li ocean OS@n octopus Akt@pUs offended @f'end@d offense @f'ens officials @f'IS@lz oh O ok Ok'E okay
+Ok'E oklahoma Okl@h'Om@ olivia Ol'Ivi@ on on online onlYn opened Op@nd opening Op@nIN opinion @p'Inj@n opinions @p'Inj@nz opportunities ApRt'un@tiz
+opportunity ApRt'un@ti opposite Ap@z@t original R'IG@n@l originally R'IG@n@li ourselves WRs'elvz outside Wts'Yd overall OvRol own On p pi papa pAp@
+particular pRt'Ikj@lR particularly pArt'Ikj@lRli pc pis'i pedro pEdrO people's pip@lz percent pRs'ent performance pRf'orm@ns perhaps pRh'aps
+philadelphia fIl@d'elfi@ philosophy f@l'As@fi photo fOtO photos fOtOz pizza pits@ pm pi'em pokemon pOkEm@n police p@l'is politics pAl@tIks poor pur
+popular pApj@lR population pApj@l'ES@n posted pOstId potato p@t'EtO potential p@t'enS@l potentially p@t'enS@li precisely prIs'Ysli pregnancy pregn@nsi
+pregnant pregn@nt prepared prip'erd presented priz'entId presidential prez@d'enS@l pretty prIti prevent prIv'ent previous privi@s previously privi@sli
+private prYv@t procedure pr@s'iGR process prAses product prAd@kt products prAd@kts professional pr@f'eS@n@l professor pr@f'esR profile prOfYl program
+prOgram programme prOgram programming prOgramIN programs prOgramz progress prAgres project prAGekt promise prAm@s promised prAm@st proposal pr@p'Oz@l
+prove pruv pull pUl pulled pUld punishment pVnISm@nt purpose pRp@s purposes pRp@s@z push pUS q kju quality kwAl@ti que kju r Ar rachel rEC@l radio
+rEdiO realised ri@lYzd reality ri'al@ti realize ri@lYz realized ri@lYzd rebecca r@b'ek@ recognize rek@gnYz recognized rek@gnYzd recommend rek@m'end
+recommended rek@m'endId record r@k'ord recording r@k'ordIN reddit redIt regard rIg'Ard regarding rIg'ArdIN regardless r@g'Ardl@s regime r@Z'im region
+riG@n regret r@gr'et regular regj@lR relative rel@tIv relatively rel@tIvli relatives rel@tIvz release ril'is released ril'ist relevant rel@v@nt
+religion rIl'IG@n religious rIl'IG@s represent reprIz'ent represents reprIz'ents reputation repj@t'ES@n research ris'RC resources risorsIz respect
+rIsp'ekt respond rIsp'And responded rIsp'AndId response rIsp'Ans responsibility rispAns@b'Il@ti responsible risp'Ans@b@l restaurant restRAnt
+restaurants restRAnts result rIz'Vlt results rIz'Vlts revenue rev@nu ridiculous rId'Ikj@l@s robot rObAt ronald rAn@ld routine rut'in russia rVS@
+russian rVS@n ruth ruT s es safety sEfti salaries salRiz salary salRi samuel samjul sarah ser@ saturday satRdi says sez scenario sIn'eriO screwed
+skrud secret sikr@t select s@l'ekt separate sepREt september sept'embR seventeen sev@nt'in sexual sekSu@l shakespeare SEkspir she's Siz shoulder SOldR
+shouldn't SUd@nt shown SOn shows SOz significant s@gn'IfIk@nt silence sYl@ns society s@s'Y@ti sofia sOf'i@ soldier sOlGR soldiers sOlGRz somebody's
+sVmbAdiz someone sVmwVn someone's sVmwVnz sometimes s@mt'Ymz somewhere sVmwer sophia sOf'i@ sorry sAri soviet sOvi@t species spiSiz spirit spIr@t
+spokesman spOksm@n st strit statement stEtm@nt stephen stiv@n steven stiv@n stomach stVm@k studied stVdid studies stVdiz study stVdi success s@ks'es
+successful s@ks'esf@l sugar SUgR suggest s@G'est suggested s@G'estId suggesting s@G'estIN suggests s@G'ests super supR surprised sRpr'Yzd survey sRv'E
+susan suz@n swear swer sweetheart swithArt sword sord t ti taken tEk@n taste tEst taxes taks@z technology tekn'Al@Gi television tel@vIZ@n temporary
+tempReri terrible ter@b@l territory terItori terror terR terrorism terRIz@m terrorist terRIst terrorists terR@sts theatre Ti@tR themselves Dems'elvz
+theory TIri therapy Ter@pi they're Der thirteen TRt'in thomas tAm@s thought Tot thoughts Tots threat Tret threatened Tret@nd threatening Tret@nIN
+throughout Tru'Wt tired tYRd title tYt@l titles tYt@lz tomorrow t@m'ArO total tOt@l totally tOt@li touch tVC tour tUr tournament tUrn@m@nt towards
+t@w'ordz tower tWR transition tranz'IS@n transportation transpRt'ES@n trial trY@l truth truT tuesday tuzdi tv tiv'i typewriter tYprYtR uncomfortable
+@nk'VmfRt@b@l under VndR understand VndRst'and understanding VndRst'andIN unfortunate @nf'orC@n@t unfortunately @nf'orC@n@tli union junj@n universe
+jun@vRs unknown @nn'On upon @p'An upset @ps'et usa jues'E useful jusf@l useless jusl@s usually juZ@w@li v vi vaccine vaks'in value valju variety
+vR'Y@ti vegetables veGt@b@lz vehicles vihIk@lz version vRZ@n vietnam vietn'Am violence vY@l@ns violent vY@l@nt visit vIzIt visual vIZ@w@l vs vi'es w
+dVb@lju was wVz wasn't wAz@nt waste wEst we'd wid we'll wil weapons wep@nz wear wer wearing werIN weather weDR wednesday wenzdi what wVt what's wVts
+whatever wVt'evR whenever wen'evR whoa wO william wIlj@m windows wIndOz wisdom wIzd@m with wID within wID'In without wIT'Wt woman wUm@n women wIm@n
+won't wOnt wont wOnt wouldn't wUd@nt wow wW x eks xbox eksbAks y wY ya jA yea jE yeah ja younger jVNgR your jor zachary zakRi zero zIrO zoe zOi`;
+  const MARK = { _: '_', '#': '[aeiouy]+', ':': '[^aeiouy_]*', '^': '[^aeiouy_]', '.': '[bdgjlmnrvwz]', '+': '[eiy]', '&': '(?:[cgjsxz]|ch|sh)', '@': '(?:[tsrdlznj]|th|ch|sh)', '%': '(?:e(?:r|rs|s|d|ly)?_|ings?_)' };
+  const VOWELS = 'aAeiIoOuUV@REYWJ';
+  let book = null, table = null;
+  function load() {
+    const list = ODD.trim().split(/\s+/), ctx = s => [...s].map(c => MARK[c] || c).join('');
+    book = new Map(); table = {};
+    for (let i = 0; i < list.length; i += 2) book.set(list[i], list[i + 1]);
+    for (const r of RULES.trim().split(/\s+/)) {
+      const m = /^(.*?)\[(.+?)\](.*?)=(.*)$/.exec(r);
+      (table[m[2][0]] = table[m[2][0]] || []).push([new RegExp('(?:' + ctx(m[1]) + ')$'), m[2], new RegExp('^(?:' + ctx(m[3]) + ')'), m[4]]);
+    }
+  }
+
+  // Which vowel carries the stress, judged from prefixes and suffixes.
+  function stressed(word, s) {
+    const at = [...s].flatMap((c, i) => VOWELS.includes(c) ? [i] : []), n = at.length;
+    if (n < 2) return n ? at[0] : -1;
+    if (/(?:[cst]ion|[cst]ions|cian|cial|tial|cious|tious|ic|ics|ish|ssion|sure|sive)$/.test(word) && !/(?:public|english|arctic|finish|british|polish|music)/.test(word)) return at[n - 2];
+    if (/(?:ity|ities|ical|ically|ify|ified|ogy|aphy|omy|ety|ian|ial|ious|ience|ient|ular)$/.test(word) && n > 2) return at[/ically$/.test(word) ? Math.max(0, n - 4) : n - 3];
+    if (/(?:ee|eer|ese|ette|oon|ique|self|selves|teen)$/.test(word) && !/coffee|committee/.test(word)) return at[n - 1];
+    if (/^(?:a(?:b|c|d|g|l|m|n|p|r|s|t|w|cc|ff|ll|nn|pp|rr|ss|tt)[aeiou]|a(?:bout|bove|broad|ccept|ccount|cross|dvice|dmit|fraid|gree|head|live|lone|long|lready|mount|ppear|round|rrest|rrive|ttack|ttend|void|ward|ware|way)|be[^aeiouty]|de[^aeiouv]|re[^aeiouygs]|pre[^s]|com[mp][aeiloru]|con[^aeiou]|ex[^aeiou]|en[^aeioudgt]|em[bp]|in[^aeiougktd]|im[pm]|dis|mis|un|per[^aeiosf]|pro[dmtv]|sur[pr]|to[dgmnw]|for[gbe]|o[bcfp][^aeiouf]|sup|sus|tra?ns|main|mys)/.test(word) && s[at[1]] !== '@') return at[1];
+    return at[0];
+  }
+
+  // One word to sounds, as [symbol, stressed?] pairs.
+  function pronounce(word) {
+    if (!book) load();
+    let s = book.get(word) || book.get(word.replace(/'/g, ''));
+    const known = !!s;
+    if (!known) {
+      const w = '_' + word.replace(/'/g, '') + '_';
+      s = '';
+      for (let i = 1; i < w.length - 1;) {
+        const hit = (table[w[i]] || []).find(([L, x, R]) => w.startsWith(x, i) && L.test(w.slice(0, i)) && R.test(w.slice(i + x.length)));
+        if (hit) { s += hit[3]; i += hit[1].length; } else i++;
+      }
+    }
+    let k = s.indexOf("'");
+    if (k >= 0) s = s.replace("'", ''); else k = known ? [...s].findIndex(c => VOWELS.includes(c)) : stressed(word, s);
+    const out = [];
+    for (let i = 0; i < s.length; i++) {
+      let c = s[i];
+      // Unstressed vowels wear down to a murmur.
+      if (!known && i !== k && i < s.length - 1 && 'aAVeo'.includes(c) && !('oe'.includes(c) && s[i + 1] === 'r')) c = i === 0 && c === 'e' ? 'I' : '@';
+      if (!known && i && c === s[i - 1] && !VOWELS.includes(c)) continue;
+      if (SOUND[c]) out.push([SOUND[c], i === k]);
+    }
+    return out;
+  }
+
+  // Phonetic spelling between slashes is taken literally, with near misses for rarer symbols.
+  const NEAR = { g: 'ɡ', 'ʤ': 'dʒ', 'ʧ': 'tʃ', 'ʦ': 'ts', 'ɐ': 'a', 'ɘ': 'ə', 'ɵ': 'ə', 'ɜ': 'ɚ', 'ɝ': 'ɚ', 'ɞ': 'œ', 'ʏ': 'y', 'ɤ': 'ʌ', 'ɶ': 'œ', 'ɫ': 'l', 'ç': 'x', 'ɣ': 'ʁ', 'χ': 'x', 'ʀ': 'ʁ', 'ħ': 'h', 'ɦ': 'h', 'ʕ': 'ʔ', 'ɸ': 'f', 'β': 'v', 'ʋ': 'v', 'ɥ': 'j', 'ʎ': 'j', 'ɕ': 'ʃ', 'ʑ': 'ʒ', 'ʂ': 'ʃ', 'ʐ': 'ʒ', 'ʈ': 't', 'ɖ': 'd', 'ɳ': 'n', 'ɽ': 'ɾ', 'ɭ': 'l', c: 'k', 'ɟ': 'ɡ', 'ɢ': 'ɡ', 'ɴ': 'ŋ', 'ʍ': 'w', 'ʘ': 'ǃ', 'ǂ': 'ǃ', 'ǁ': 'ǀ', 'ɗ': 'd', 'ɠ': 'ɡ', 'ã': 'ɑ̃', 'ẽ': 'ɛ̃', 'õ': 'ɔ̃' };
+  function readIPA(text) {
+    const keys = [...cAt.keys(), ...vAt.keys(), ...Object.keys(NEAR)].filter(k => k && k !== '·').sort((a, b) => b.length - a.length), words = [];
+    for (const w of text.normalize('NFC').split(/\s+/).filter(Boolean)) {
+      const out = [];
+      let hit = false;
+      for (let i = 0; i < w.length;) {
+        if (w[i] === 'ˈ') hit = true;
+        const k = keys.find(k => w.startsWith(k, i));
+        if (!k) { i++; continue; }
+        const sym = NEAR[k] || k, v = vAt.has(sym);
+        out.push([sym, v && hit]);
+        if (v) hit = false;
+        i += k.length;
+      }
+      if (!out.length) continue;
+      const first = out.find(p => vAt.has(p[0]));
+      if (first && !out.some(p => p[1])) first[1] = true;
+      words.push(out);
+    }
+    return words;
+  }
+
+  const DIGIT = 'zero one two three four five six seven eight nine'.split(' ');
+  const LIGHT = new Set('a an the of to and or in on at is are was for as it that i you he she we be do my your his her our their with from by am if but so than then can will would could should have has had me him them us'.split(' '));
+  function read(text) {
+    const t = String(text).trim();
+    if (/^\/.*\/?$/.test(t) || /[\u0250-\u02c1\u03b2\u03b8\u03c7]/.test(t)) return readIPA(t.replace(/^\/|\/$/g, '').toLowerCase());
+    const words = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/\d/g, d => ' ' + DIGIT[d] + ' ').replace(/&/g, ' and ').match(/[a-z']+|[,.;:!?\u2026\u2014-]+/g) || [], out = [];
+    words.forEach((w, i) => {
+      if (!/[a-z]/.test(w)) { if (out.length && !/^-$/.test(w)) out[out.length - 1].stop = w.includes('?') ? '?' : ','; return; }
+      let p = pronounce(w.replace(/^'+|'+$/g, ''));
+      if (LIGHT.has(w) && /[a-z]/.test(words[i + 1] || '')) p = p.map(x => [x[0], false]);
+      if (p.length) out.push(p);
+    });
+    return out;
+  }
+
+  return { compose, read, pronounce, SOUND, render, plan, speak, FS, V, C, P, N, SIZE, LIFT, GRAIN, TEMPO, SPREAD, HOLD, FORCE, MORAE, RAD, TOTAL, HEXES, ROOM, place, format, parse, open, find, digitsOf, shuffle, unshuffle, toDigits, fromDigits, soak, stir, LF, solveLF };
+}
+</script>
+<script>
+{
+const E = VoiceOfBabel(), $ = id => document.getElementById(id);
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const STOPS = [.5, .6, .7, .8, .9, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.5, 3, 3.5, 4];
+const LOG = 'voice-of-babel.log.v1', LAST = 'voice-of-babel.last.v1';
+const DOOR = 'babel-1-1-1-1';                            // where a first visit begins
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------------------------------------------------------------- saving */
+let saves = true;
+const load = (key, other) => { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? other; } catch { saves = false; return other; } };
+const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); saves = true; } catch { saves = false; } };
+
+/* ---------------------------------------------------------------- state */
+const last = load(LAST, {}) || {};
+let speed = STOPS.includes(last.speed) ? last.speed : 1, heard = Number(last.heard) || 0;
+let tape = [], at = -1;                                  // clips in the order they were opened: {n, a, score, peaks}
+let clip = null, pos = 0;                                // the rendered clip and where we are in it, in seconds
+let playing = false, scanning = false, voice = null, turn = 0;
+const here = () => tape[at];
+
+/* ---------------------------------------------------------------- rendering, off the main thread if possible */
+const queue = [], shelf = new Map();                     // requests, and the last few results by address and speed
+let worker = null, job = null;
+const hired = () => {
+  const E = VoiceOfBabel();
+  onmessage = ({ data: [n, speed] }) => { const r = E.render(BigInt(n), speed); postMessage(r, [r.audio.buffer, r.pitch.buffer]); };
+};
+const alone = () => setTimeout(() => finish(E.render(job.n, job.speed)));
+try {
+  worker = new Worker(URL.createObjectURL(new Blob([VoiceOfBabel + ';(' + hired + ')()'], { type: 'text/javascript' })));
+  worker.onmessage = e => finish(e.data);
+  worker.onerror = e => { e.preventDefault(); worker = null; if (job) alone(); };   // no worker here: do its job ourselves
+} catch { worker = null; }
+function pump() {
+  if (job || !queue.length) return;
+  job = queue.pop();                                     // whatever was asked for last matters most
+  for (const old of queue.splice(0, Math.max(0, queue.length - 3))) { shelf.delete(old.key); old.done(null); }
+  worker ? worker.postMessage([String(job.n), job.speed]) : alone();
+}
+function finish(r) { const j = job; job = null; j.done(r); pump(); }
+function rendering(n, speed) {
+  const key = n + '@' + speed;
+  let p = shelf.get(key);
+  if (p) {
+    shelf.delete(key); shelf.set(key, p);
+    const i = queue.findIndex(q => q.key === key); if (i >= 0) queue.push(...queue.splice(i, 1));   // still waiting: move it to the front
+    return p;
+  }
+  p = new Promise(done => { queue.push({ key, n, speed, done }); pump(); }).then(r => r && { ...r, n, speed, buffer: null, moves: choreograph(E, E.open(n), r) });
+  shelf.set(key, p);
+  if (shelf.size > 10) shelf.delete(shelf.keys().next().value);
+  return p;
+}
+function peaks(audio, count) {
+  const out = [], size = audio.length / count;
+  for (let i = 0; i < count; i++) { let m = 0; for (let j = Math.floor(i * size), e = Math.floor((i + 1) * size); j < e; j += 3) m = Math.max(m, Math.abs(audio[j])); out.push(m); }
+  return out;
+}
+
+/* ---------------------------------------------------------------- sound */
+let ctx = null, desk, meter, room;
+function wake() {
+  if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    desk = ctx.createGain(); desk.gain.value = .9;
+    meter = ctx.createAnalyser(); meter.fftSize = 2048; meter.smoothingTimeConstant = .8; meter.minDecibels = -78; meter.maxDecibels = -26;
+    desk.connect(meter); desk.connect(ctx.destination);
+    // A little stone-gallery echo, made from decaying noise.
+    const hall = ctx.createConvolver(), len = Math.round(ctx.sampleRate * .8), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let r = 1941 + ch, low = 0; for (let i = 0; i < len; i++) { r = Math.imul(r, 1664525) + 1013904223 | 0; const t = i / ctx.sampleRate; low += (.5 - .42 * i / len) * (r / 2147483648 - low); d[i] = t < .011 ? 0 : low * Math.exp(-t * 8.5); } }
+    hall.normalize = true; hall.buffer = ir;
+    room = ctx.createGain(); desk.connect(hall); hall.connect(room); room.connect(ctx.destination);
+  }
+  room.gain.value = .3 / Math.sqrt(Math.max(1, speed));
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
+}
+function hush() {
+  if (!voice) return;
+  const { node, gain } = voice, t = ctx.currentTime; voice = null;
+  gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(0, t + .015);
+  node.onended = null; try { node.stop(t + .03); } catch {}
+}
+function sound(from, wait = 0) {
+  hush();
+  if (!clip.buffer) { clip.buffer = ctx.createBuffer(1, clip.audio.length, clip.rate); clip.buffer.getChannelData(0).set(clip.audio); }
+  const node = ctx.createBufferSource(), gain = ctx.createGain(), t = ctx.currentTime + .01 + wait;
+  node.buffer = clip.buffer; node.connect(gain); gain.connect(desk);
+  gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(1, t + (from ? .012 : .002));
+  node.start(t, from);
+  const me = voice = { node, gain, zero: t - from };
+  node.onended = () => { if (voice === me) { voice = null; ended(); } };
+}
+const now = () => playing && voice ? clamp(ctx.currentTime - voice.zero, 0, clip.length) : pos;
+
+/* ---------------------------------------------------------------- moving about */
+const card = n => ({ n, a: E.format(n), score: E.open(n), peaks: null });
+const wrap = n => ((n % E.TOTAL) + E.TOTAL) % E.TOTAL;
+
+async function visit(i, { play = true, from = 0, wait = 0 } = {}) {
+  const mine = ++turn;
+  hush(); at = i; pos = 0; clip = null;
+  const c = here();
+  if (play) wake();
+  setPlaying(play);
+  showClip();
+  const r = await rendering(c.n, speed);
+  if (mine !== turn) return;
+  clip = r; pos = Math.min(from, r.length);
+  if (!c.peaks) { const p = peaks(r.audio, 32), top = Math.max(.05, ...p); c.peaks = p.map(x => Math.round(x / top * 15).toString(16)).join(''); showHeard(); }
+  drawBars();
+  if (play && playing) { sound(pos, wait); tally(); }
+  if (play) rendering(peek().n, speed);                  // have the next one ready
+  animate();
+}
+const peek = () => tape[at + 1] || { n: wrap(here().n + 1n) };
+function goTo(n, opt) {
+  if (tape.length > 400) tape.splice(0, 100);
+  tape.push(card(wrap(n)));
+  return visit(tape.length - 1, opt);
+}
+function next(opt) { return at < tape.length - 1 ? visit(at + 1, opt) : goTo(here().n + 1n, opt); }
+function back() {
+  setScanning(false);
+  if (at > 0) return visit(at - 1);
+  tape.unshift(card(wrap(here().n - 1n)));
+  return visit(0);
+}
+function play() {
+  if (!clip) { wake(); setPlaying(true); return visit(at, { from: pos }); }
+  wake(); if (pos > clip.length - .05) pos = 0;
+  setPlaying(true); sound(pos); if (!pos) tally();
+  rendering(peek().n, speed); animate();
+}
+function pause() { pos = now(); hush(); setPlaying(false); setScanning(false); }
+function rewind() { setScanning(false); pos = 0; if (playing && clip) { sound(0); } else { drawBars(); } animate(); }
+function ended() {
+  if (scanning) return next({ wait: .3 / speed });
+  pos = clip ? clip.length : 0; setPlaying(false);
+}
+function scan() {
+  if (scanning) return setScanning(false);               // let this clip finish, then stop
+  setScanning(true);
+  if (playing) return;
+  if (clip && pos > clip.length - .05) next(); else play();
+}
+function random() {
+  let n = 0n;
+  const bits = crypto.getRandomValues(new Uint32Array(14));
+  for (const b of bits) n = n << 32n | BigInt(b);
+  setScanning(false); return goTo(n % E.TOTAL);
+}
+function seek(x) { if (!clip) return; pos = x * clip.length; if (playing) sound(pos); animate(); }
+let soon = 0;
+function setSpeed(v) {
+  speed = v; showSpeed(); remember();
+  clearTimeout(soon); soon = setTimeout(async () => {
+    if (!here()) return;
+    const mine = ++turn, r = await rendering(here().n, speed);
+    if (mine !== turn) return;
+    if (room) room.gain.value = .3 / Math.sqrt(Math.max(1, speed));
+    const t = now(), was = clip; clip = r; pos = was ? carry(was, r, t) : 0;
+    drawBars(); if (playing) { sound(pos); rendering(peek().n, speed); } animate();
+  }, 70);
+}
+// The same moment in two renderings of one clip.
+function carry(a, b, t) {
+  const i = a.marks.findIndex(m => t < m.b);
+  if (i < 0) return t / a.length * b.length;
+  const m = a.marks[i], n = b.marks[i];
+  return n.a + clamp((t - m.a) / (m.b - m.a), 0, 1) * (n.b - n.a);
+}
+
+/* ---------------------------------------------------------------- writing a clip down */
+function transcribe(score) {
+  const list = [], sung = score.manner > 7, sway = sung ? 9 : 2 + 7 * Math.min(1, E.SPREAD[score.manner] / 8);
+  let who = 0;
+  score.morae.forEach(([c, v, l, tone, touch], k) => {
+    const con = E.C[c], rest = con[1] === 'rest', bare = !l && con[1] !== 'nul', force = touch > 9 ? 0 : (touch >> 1) - 2;
+    const text = rest ? l ? tone > 12 ? 'hh' : '.hh' : '' : (force > 0 && !bare ? 'ˈ' : '') + con[0] + (bare ? '' : E.V[v][0]) + (l === 3 ? 'ː' : '');
+    list.push({ k, who, text, rest, faint: rest || !l && !bare, lift: rest ? 0 : (tone - 12) / 12 * sway, stop: touch > 9 ? '|‖'[touch - 10] : rest && !l ? '|' : '' });
+    if (touch === 11) who = 1 - who;
+  });
+  while (list.length && !list[list.length - 1].text) list.pop();
+  return list;
+}
+const plain = score => transcribe(score).map((s, i, all) => s.text + (s.stop && i < all.length - 1 ? ' ' + s.stop + ' ' : '')).join('').replace(/\s+/g, ' ');
+
+const HEIGHT = [[82, 'rumbling'], [108, 'deep'], [142, 'low'], [188, ''], [250, 'high'], [330, 'very high'], [1e4, 'piping']];
+const DOES = ['speaks in a flat tone', 'speaks evenly', 'speaks calmly', 'speaks plainly', 'speaks with feeling', 'speaks excitedly', 'holds forth', 'speaks wildly', 'chants', 'sings', 'sings in a minor key', 'sings in no key at all'];
+const PACE = ['very slowly', 'slowly', '', '', '', 'quickly', 'fast', 'very fast'];
+function describe(score) {
+  const cast = [...new Set(transcribe(score).filter(s => s.text && !s.rest).map(s => s.who))];
+  const looks = cast.map(w => {
+    const [size, lift, grain] = score.who[w], hz = E.SIZE[size][1] * 2 ** ((E.LIFT[lift] + E.GRAIN[grain][3]) / 12);
+    return grain === 7 ? 'whispering' : [HEIGHT.find(h => hz < h[0])[1], E.GRAIN[grain][0]].filter(Boolean).join(', ');
+  });
+  if (!cast.length) return [{ text: 'Nobody speaks.', who: 0 }];
+  const pace = PACE[score.tempo];
+  const a = x => (/^[aeiou]/.test(x) ? 'An ' : 'A ') + x;
+  return [`${a(looks[0])} voice ${DOES[score.manner]}${pace && ', ' + pace}.`, ...looks.slice(1).map(x => `${x === looks[0] ? 'Another' : a(x)} one answers.`)].map((text, i) => ({ text, who: cast[i] }));
+}
+
+/* ---------------------------------------------------------------- showing it */
+let spans = [], lit = -1;
+function showClip() {
+  const c = here(), p = E.place(c.n), box = $('syllables');
+  $('where').textContent = `Page ${p.page}, volume ${p.volume}, shelf ${p.shelf}, wall ${p.wall}, hexagon ${p.hex}`;
+  $('hex').textContent = 'Hexagon ' + p.hex;
+  $('spot').textContent = `Wall ${p.wall}, shelf ${p.shelf}, volume ${p.volume}, page ${p.page}`;
+  box.textContent = ''; spans = []; lit = -1;
+  const list = transcribe(c.score);
+  list.forEach((s, i) => {
+    if (s.text) {
+      const el = document.createElement('span');
+      el.textContent = s.text; el.className = (s.who ? 'b ' : 'a ') + (s.faint ? 'faint' : ''); el.style.top = -s.lift.toFixed(1) + 'px'; el.dataset.k = s.k;
+      box.append(el, document.createElement('wbr')); spans[s.k] = el;
+    }
+    if (s.stop && i < list.length - 1 && box.lastElementChild?.tagName !== 'I') { const bar = document.createElement('i'); bar.textContent = s.stop; box.append(bar, ' '); }
+  });
+  squeeze();
+  $('who').textContent = '';
+  describe(c.score).forEach(d => { const el = document.createElement('span'); el.textContent = d.text + ' '; if (d.who) el.className = 'b'; $('who').append(el); });
+  drawBars(); showPin(); showHeard(); showLogState(); hash();
+}
+function squeeze() {                                     // long clips are set a little smaller, so nothing below them moves
+  const box = $('syllables'), room = $('said').clientHeight; box.style.fontSize = '';
+  for (let size = parseFloat(getComputedStyle(box).fontSize); box.scrollHeight > room && size > 15; ) box.style.fontSize = --size + 'px';
+}
+function setPlaying(on) {
+  playing = on; document.body.classList.toggle('playing', on); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); showLogState();
+  if (!on) animate();
+}
+function setScanning(on) { scanning = on; $('scan').setAttribute('aria-pressed', on); $('scan').lastElementChild.textContent = on ? 'Scanning' : 'Scan'; }
+function showSpeed() { const s = $('speed'); s.value = STOPS.indexOf(speed); s.setAttribute('aria-valuetext', speed + ' times'); $('rate').textContent = speed + '×'; }
+const TENS = E.TOTAL.toString().length - 1, TOTAL = [(Number(E.TOTAL.toString().slice(0, 4)) / 1000).toFixed(1), TENS];
+function tally() { heard++; here().played = true; remember(); showCount(); showHeard(); }
+function showCount() {
+  const el = $('count'); el.textContent = heard ? `${heard.toLocaleString()} ${heard === 1 ? 'clip' : 'clips'} so far, ${TOTAL[0]} × 10` : `${TOTAL[0]} × 10`;
+  const sup = document.createElement('sup'); sup.textContent = TOTAL[1]; el.append(sup, heard ? ' to go.' : ' clips to go.');
+}
+const remember = () => save(LAST, { a: here()?.a, speed, heard });
+
+const wavePath = p => { let d = ''; for (let i = 0; i < p.length; i++) { const h = .4 + parseInt(p[i], 16) / 15 * 9; d += `M${i * 2 + 1} ${(10 - h).toFixed(1)}v${(2 * h).toFixed(1)}`; } return d; };
+function waveSvg(p) {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+  svg.setAttribute('viewBox', '0 0 64 20'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'wv');
+  path.setAttribute('d', wavePath(p || '0'.repeat(32))); svg.append(path); return svg;
+}
+function showHeard() {
+  const list = $('heard'), from = Math.max(0, Math.min(at - 1, tape.length - 8));
+  list.textContent = ''; $('fresh').hidden = tape.some(c => c.played);
+  for (let i = Math.min(tape.length, from + 8) - 1; i >= from; i--) {
+    if (!tape[i].played) continue;
+    const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), words = plain(tape[i].score);
+    b.type = 'button'; t.textContent = words || 'silence'; b.append(waveSvg(tape[i].peaks), t); b.dataset.i = i;
+    b.setAttribute('aria-label', 'Play ' + (words || 'silence') + ', page ' + E.place(tape[i].n).page); if (i === at) { li.className = 'now'; b.setAttribute('aria-current', 'true'); }
+    li.append(b); list.append(li);
+  }
+}
+
+/* ---------------------------------------------------------------- waveform */
+let inks = null;
+function colours() {
+  const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim(), night = v('--flesh').toUpperCase() === '#22060E';
+  const mix = (a, b, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = h(a), B = h(b); return `rgb(${A.map((x, i) => Math.round(x + (B[i] - x) * t))})`; };
+  const ring = night ? ['#22060E', '#300A15', '#430F1C', '#5B1723', '#77212B', '#962F35', '#B74441', '#D46054', '#EA8271', '#F8A995'] : ['#F6ABA0', '#F19B8E', '#E98376', '#DC695F', '#C94F49', '#AF3738', '#8F232B', '#6E1520', '#4D0A17', '#2E0510'];
+  inks = { a: v('--ink'), b: v('--vein'), ring, dusk: ring.map(c => night ? mix(c, '#16030A', .28) : mix(c, '#3E0412', .2)), edge: ring.map(c => mix(c, '#FFF3EE', night ? .16 : .28)), cast: night ? 'rgba(22,3,10,.28)' : 'rgba(62,4,18,.2)',
+    tooth: night ? '#F2C4B8' : '#FFF6F0', tip: night ? ['#7E2530', '#B04B4B'] : ['#F0938A', '#FFC2B6'], back: night ? ['#B04541', '#DA6F62'] : ['#C4504F', '#DC7068'], rim: night ? '#FFDCD3' : '#FFF8F3', halo: night ? '#4A1320' : '#F9BBB0' };
+}
+function fit(canvas) {                                   // match the backing store to the element, in device pixels
+  const r = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+  const g = canvas.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); return [g, w, h];
+}
+let bars = null;
+function drawBars() {
+  const [g, w, h] = fit($('bars')); if (!w) return;
+  g.clearRect(0, 0, w, h);
+  const count = Math.floor(w / 4), t = now();
+  if (!clip) { g.globalAlpha = .35; g.fillStyle = inks.a; for (let i = 0; i < count; i++) g.fillRect(i * 4, h / 2 - 1, 2.5, 2); g.globalAlpha = 1; bars = null; return; }
+  if (!bars || bars.of !== clip || bars.p.length !== count) {
+    const p = peaks(clip.audio, count), top = Math.max(.05, ...p);
+    bars = { of: clip, p: p.map(x => (x / top) ** .8), who: p.map((_, i) => { const s = (i + .5) / count * clip.length; let who = 0; for (const m of clip.marks) { if (m.a > s) break; who = m.who; } return who; }) };
+  }
+  const done = t / clip.length * count;
+  bars.p.forEach((x, i) => { const y = Math.max(1, x * (h / 2 - 2)); g.fillStyle = bars.who[i] ? inks.b : inks.a; g.globalAlpha = i < done ? 1 : .42; g.fillRect(i * 4, h / 2 - y, 2.5, y * 2); });
+  g.globalAlpha = 1;
+  $('seek').value = t / clip.length; $('seek').setAttribute('aria-valuetext', `${t.toFixed(1)} of ${clip.length.toFixed(1)} seconds`);
+}
+
+/* ---------------------------------------------------------------- the mouth
+   Nine hexagonal openings cut like paper, from the lips at the rim to the dark at the back.
+   Lips, tongue and soft palate follow the sounds; pitch twists the throat; loudness runs outward.
+   The pale shape behind the lips is the spectrum of the sound, from low below to hiss above. */
+const RING = [1, .87, .745, .635, .535, .445, .36, .285, .215], TALL = Math.sqrt(3) / 2;
+const PLACE = { lab: ['lips', 1], den: ['tip', .8], alv: ['tip', 1], pal: ['tip', .95], jod: ['tip', .95], vel: ['back', 1], uvu: ['back', .9] };
+const GRIP = { stop: 1, asp: 1, voi: 1, nas: 1, imp: 1, eje: 1, clk: 1, aff: 1, vaff: 1, tril: .9, tap: .9, lat: .9, fri: .85, vfri: .8, app: 1 };
+function vowelPose(E, v, late) {
+  const [sym, one, two, flag] = E.V[v], f = late && two ? two : one, open = clamp((f[0] - 280) / 480, 0, 1), front = clamp((f[1] - 800) / 1400, 0, 1);
+  const round = /[yuøʉoœɔɒʊ]/.test(two && late ? sym.slice(-1) : sym[0]) ? 1 : 0;
+  return { jaw: open, round, lips: flag === 'm' ? 1 : .25 * (1 - open) * (1 - round), tip: flag === 'l' ? .95 : (1 - open) * front * .85, back: (1 - open) * (1 - front) * .85 + .15 * open, velum: flag === 'n' || flag === 'm' ? 1 : 0 };
+}
+function pose(E, beat, part) {                           // part: 0 consonant, 1 vowel, 2 second half of the vowel
+  const out = vowelPose(E, beat[1], part === 2), con = E.C[beat[0]], kind = con[1];
+  if (part) return out;
+  const [what, much] = typeof con[2] === 'string' ? PLACE[con[2]] || [] : con[0] === 'w' ? ['round', 1] : ['tip', .7];
+  if (what && GRIP[kind]) { out[what] = Math.max(out[what], much * GRIP[kind]); out.jaw *= .55; }
+  if (kind === 'nas') out.velum = 1;
+  return out;
+}
+const REST = { jaw: .35, round: 0, lips: 0, tip: .12, back: .12, velum: 0 }, PARTS = Object.keys(REST);
+// Every position of the mouth over a clip, 100 a second. They are known in advance, so they can be
+// smoothed without lagging, and the smoothing keeps large shapes from flickering at high speed.
+function choreograph(E, score, { marks, length }) {
+  const n = Math.ceil(length * 100) + 1, W = 17, bell = Array.from({ length: 2 * W + 1 }, (_, i) => Math.exp(-(((i - W) / 5.8) ** 2) / 2)), sum = bell.reduce((a, b) => a + b);
+  const raw = [];
+  for (let i = 0, j = 0; i < n; i++) {
+    const t = i / 100; while (j < marks.length - 1 && t >= marks[j].b) j++;
+    const m = marks[j];
+    raw.push(t < m.a || t > m.b ? REST : m.rest ? { ...REST, jaw: .5 } : pose(E, score.morae[m.k], t < m.r ? 0 : (t - m.r) / (m.b - m.r) > .5 ? 2 : 1));
+  }
+  return raw.map((_, i) => { const out = {}; for (const p of PARTS) { let x = 0; for (let d = -W; d <= W; d++) x += bell[d + W] * (raw[i + d] || REST)[p]; out[p] = x / sum; } return out; });
+}
+function drawMouth(g, W, H, s, ink) {
+  const R0 = Math.min(W * .53, H * .7, 470) * s.size, cx = W / 2, cy = Math.max(H / 2, R0 * .8 + 4), hex = [];
+  for (let k = 0; k < 9; k++) {
+    // The rim stands still. Inside it nothing moves further than the gap to the next ring,
+    // so only neighbouring shades ever trade places and the picture cannot flash.
+    const R = R0 * RING[k] * (1 + (k && .035) * s.level[k]), step = R0 * (RING[k] - (RING[k + 1] || .15)), near = k ? Math.max(0, 1 - (k - 1) / 3) : 0;
+    const lift = near * (s.lips * .92 - s.jaw * .42), pinch = near * (s.round * .8 - s.jaw * .1 - .25 * (1 - s.round) * s.tip), a = s.twist * k / 8, c = Math.cos(a), n = Math.sin(a);
+    hex.push({ R, at: (x, y) => [cx + x * c - y * n, cy + x * n + y * c], top: -R * TALL + step * TALL * .45 * s.lips * near, low: R * TALL - step * TALL * lift, side: R - step * pinch, half: R / 2 - step * .5 * pinch });
+  }
+  const corners = (h, dy) => { const mid = (h.top + h.low) / 2 + dy * .6, into = dy * .3; return [[-h.half + into, h.top + dy], [h.half - into, h.top + dy], [h.side - into, mid], [h.half, h.low], [-h.half, h.low], [-h.side + into, mid]]; };
+  const trace = (k, dy = 0) => {
+    const h = hex[k], r = h.R * .15, pts = corners(h, dy);
+    const go = (i, j) => { const [x, y] = pts[i], [u, v] = pts[j], l = Math.hypot(u - x, v - y); return h.at(x + (u - x) * r / l, y + (v - y) * r / l); };
+    g.moveTo(...go(0, 1));
+    for (let i = 1; i < 7; i++) { const q = i % 6; g.lineTo(...go(q, (q + 5) % 6)); g.quadraticCurveTo(...h.at(...pts[q]), ...go(q, (q + 1) % 6)); }
+    g.closePath();
+  };
+  const mound = (k, wide, rise, [fill, lit]) => {        // tongue on the floor of opening k
+    const h = hex[k], w = h.R * wide, y = h.low - (h.low - h.top) * rise, b = h.low + h.R * .12;
+    for (const [d, c] of [[0, lit], [R0 * .016, fill]]) {
+      g.beginPath(); g.moveTo(...h.at(-w, b)); g.bezierCurveTo(...h.at(-w * 1.02, y + (b - y) * .35 + d), ...h.at(-w * .62, y + d), ...h.at(0, y + d));
+      g.bezierCurveTo(...h.at(w * .62, y + d), ...h.at(w * 1.02, y + (b - y) * .35 + d), ...h.at(w, b)); g.closePath(); g.fillStyle = c; g.fill();
+    }
+  };
+  g.fillStyle = ink.ring[0]; g.fillRect(0, 0, W, H);
+  if (s.halo) {
+    const pts = corners(hex[0], 0), M = s.halo.length, out = [];
+    const reach = (c, n) => { for (let i = 0; i < 6; i++) { const [x, y] = pts[i], [u, v] = pts[(i + 1) % 6], d = c * (v - y) - n * (u - x), t = (x * (v - y) - y * (u - x)) / d, q = (n * x - c * y) / d; if (t > 0 && q >= 0 && q <= 1) return t; } return R0; };
+    for (let i = 0; i < 2 * M; i++) { const q = i < M ? i : 2 * M - 1 - i, th = .9 - 2 * q / M, c = Math.cos(th), n = Math.sin(th), r = reach(c, n) + R0 * (s.halo[q] * .42 - .035); out.push([cx + (i < M ? c : -c) * r, cy + n * r]); }
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    g.beginPath(); g.moveTo(...mid(out[2 * M - 1], out[0])); out.forEach((p, i) => g.quadraticCurveTo(...p, ...mid(p, out[(i + 1) % (2 * M)]))); g.fillStyle = ink.halo; g.fill();
+  }
+  const inside = (k, draw) => { g.save(); g.beginPath(); trace(k); g.clip(); draw(); g.restore(); };
+  const teeth = () => {
+    const fall = R0 * .036;
+    const h = hex[1], n = [.72, .86, .98, 1.1, 1.1, .98, .86, .72], all = n.reduce((a, b) => a + b), wide = h.half * 2.34, gap = h.R * .007;
+    let x = -wide / 2; g.fillStyle = ink.tooth;
+    for (const w of n) {
+      const wd = wide * w / all, y = h.top + Math.max(0, Math.abs(x + wd / 2) - h.half) * 1.2, t = h.R * .17 * (.82 + .22 * w), r = wd * .3, l = x + gap, m = x + wd - gap;
+      g.beginPath(); g.moveTo(...h.at(l, y - t)); g.lineTo(...h.at(l, y + t - r)); g.quadraticCurveTo(...h.at(l, y + t), ...h.at(l + r, y + t)); g.lineTo(...h.at(m - r, y + t)); g.quadraticCurveTo(...h.at(m, y + t), ...h.at(m, y + t - r)); g.lineTo(...h.at(m, y - t)); g.closePath(); g.fill();
+      x += wd;
+    }
+    g.beginPath(); g.moveTo(...h.at(-wide, h.top - fall)); g.lineTo(...h.at(wide, h.top - fall)); g.lineTo(...h.at(wide, h.top + fall)); g.lineTo(...h.at(-wide, h.top + fall)); g.fillStyle = ink.cast; g.fill();
+  };
+  for (let k = 0; k < 9; k++) {
+    // Each layer: the shadow cast by the one in front, its own colour a little lower down, a lit edge.
+    g.beginPath(); trace(k); g.fillStyle = ink.dusk[k + 1]; g.fill();
+    g.beginPath(); trace(k, R0 * .036 * RING[k] ** .5); g.fillStyle = ink.ring[k + 1]; g.fill();
+    if (k === 1) inside(1, teeth);
+    g.beginPath(); trace(k); g.strokeStyle = ink.edge[k]; g.lineWidth = Math.max(1, R0 * .0055); g.stroke();
+  }
+  {                                                      // the uvula, hanging from the sixth opening
+    const h = hex[5], w = h.R * .12, drop = h.R * (.5 + .2 * s.velum), L = (x, y) => h.at(x, h.top + y), lw = Math.max(1, R0 * .0055);
+    g.beginPath(); g.moveTo(...L(-w * 2.6, 0)); g.bezierCurveTo(...L(-w * 1.1, 0), ...L(-w * .6, drop * .25), ...L(-w * .8, drop * .6));
+    g.bezierCurveTo(...L(-w * 1.4, drop * .95), ...L(-w * .6, drop * 1.1), ...L(0, drop * 1.1)); g.bezierCurveTo(...L(w * .6, drop * 1.1), ...L(w * 1.4, drop * .95), ...L(w * .8, drop * .6));
+    g.bezierCurveTo(...L(w * .6, drop * .25), ...L(w * 1.1, 0), ...L(w * 2.6, 0)); g.strokeStyle = ink.edge[5]; g.lineWidth = lw * 2; g.stroke(); g.lineTo(...L(w * 2.6, -lw)); g.lineTo(...L(-w * 2.6, -lw)); g.closePath(); g.fillStyle = ink.ring[5]; g.fill();
+  }
+  inside(4, () => mound(4, .62, .16 + .36 * s.back, ink.back));
+  inside(1, () => mound(1, .5, .2 + .22 * s.tip, ink.tip));
+  g.beginPath(); trace(0); g.strokeStyle = ink.rim; g.lineWidth = Math.max(1.6, R0 * .009); g.stroke();
+}
+
+/* ---------------------------------------------------------------- one picture of the moment */
+const body = { ...REST, twist: 0, size: 1, level: Array(9).fill(0), halo: new Float32Array(40), loud: 0 };
+const trail = Array(20).fill(0), sample = new Float32Array(2048), bins = new Uint8Array(1024);
+let frame = 0, before = 0;
+function animate() { if (!frame) { before = performance.now(); frame = requestAnimationFrame(tick); } }
+function tick(time) {
+  frame = 0;
+  const dt = Math.min(.05, Math.max(.001, (time - before) / 1000)); before = time;
+  const busy = playing && voice && clip, lag = ctx ? ctx.outputLatency || ctx.baseLatency || 0 : 0, t = busy ? Math.max(0, ctx.currentTime - voice.zero - Math.min(.3, lag)) : now();
+  // Which beat is sounding, and what the mouth does for it.
+  let want = REST, mark = null, tone = 0;
+  if (clip) {
+    const score = here().score;
+    mark = clip.marks.find(m => t < m.b && t >= m.a - .01) || null;
+    if (busy) {
+      want = clip.moves[Math.min(clip.moves.length - 1, Math.round((t + .025) * 100))]; tone = clip.pitch[Math.round(t * 100)] || body.tone || 0;
+      if (mark) body.size += (1.03 - .018 * score.who[mark.who][0] - body.size) * (1 - Math.exp(-dt / .25));
+    }
+  }
+  const k = mark ? mark.k : -1;
+  if (k !== lit) { spans[lit]?.classList.remove('on'); spans[k]?.classList.toggle('on', busy || pos > 0); lit = k; }
+  if (!busy && pos === 0 && spans[k]) { spans[k].classList.remove('on'); lit = -1; }
+  drawBars();
+  // Loudness and spectrum come from the signal on its way to the speakers.
+  let loud = 0;
+  if (meter && (busy || body.loud > .01)) { meter.getFloatTimeDomainData(sample); let e = 0; for (let i = 0; i < 1024; i++) e += sample[i] ** 2; loud = Math.min(1, Math.sqrt(e / 1024) / .2); }
+  const ease = tau => 1 - Math.exp(-dt / tau);
+  body.loud += (loud - body.loud) * ease(loud > body.loud ? .02 : .09);
+  trail.unshift(body.loud); trail.pop();
+  for (let i = 0; i < 9; i++) body.level[i] = trail[(8 - i) * 2];
+  body.tone = tone;
+  let moving = body.loud > .01 || trail.some(x => x > .01);
+  for (const key in REST) { const d = want[key] - body[key]; body[key] += d * ease(busy ? .025 : .12); if (Math.abs(d) > .01) moving = true; }
+  const d = (busy ? tone / 12 * .34 : 0) - body.twist; body.twist += d * ease(busy ? .07 : .2); if (Math.abs(d) > .002) moving = true;
+  if (meter && moving) meter.getByteFrequencyData(bins);
+  const hz = ctx ? ctx.sampleRate / 2048 : 1, bands = Array.from(body.halo, (_, i) => {   // 40 bands from 110 Hz to 9 kHz
+    let sum = 0, c = 0; const lo = 110 * 82 ** (i / 40), hi = 110 * 82 ** ((i + 1) / 40);
+    if (busy) for (let b = Math.floor(lo / hz); b <= hi / hz && b < 1024; b++) { sum += bins[b]; c++; }
+    return c ? clamp((sum / c / 255 + .09 * Math.max(0, Math.log2(lo / 500))) * 1.3 - .3, 0, 1) : 0;
+  });
+  body.halo.forEach((x, i) => {                          // rounded off, so it shows the vowel rather than each overtone
+    let sum = 0, c = 0; for (let d = -4; d <= 4; d++) if (i + d >= 0 && i + d < 40) { const w = 5 - Math.abs(d); sum += bands[i + d] * w; c += w; }
+    const aim = (sum / c) ** 1.3; body.halo[i] += (aim - x) * ease(aim > x ? .05 : .12); if (body.halo[i] > .01) moving = true;
+  });
+  if (!still.matches) paint();
+  if (busy || moving && !still.matches) frame = requestAnimationFrame(tick);
+}
+function paint() { const [g, w, h] = fit($('mouth')); if (w && h) drawMouth(g, w, h, body, inks); }
+
+/* ---------------------------------------------------------------- address bar */
+// Capitals don't matter in an address, and claude.ai keeps #comment-… for its own links.
+let posting = 0;
+function hash() { clearTimeout(posting); posting = setTimeout(() => { const h = '#' + here().a.replace(/^comment-/, 'COMMENT-'); if (location.hash !== h) try { location.replace(h); } catch {} remember(); }, scanning ? 700 : 120); }
+addEventListener('hashchange', () => { const n = E.parse(location.hash.slice(1)); if (n !== null && n !== here().n) { setScanning(false); goTo(n, { play: playing }); } });
+
+/* ---------------------------------------------------------------- small messages */
+let fading = 0;
+function say(text, label, act) {
+  const el = $('toast'); clearTimeout(fading); el.textContent = text; el.hidden = false;
+  if (label) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => { el.hidden = true; act(); }; el.append(b); }
+  fading = setTimeout(() => { el.hidden = true; }, label ? 7000 : 2600);
+}
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); say(done); }
+  catch {
+    const area = document.createElement('textarea'); area.value = text; area.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(area); area.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {} area.remove(); say(ok ? done : 'This browser blocked copying. Select the address and copy it by hand.');
+  }
+}
+
+/* ---------------------------------------------------------------- discovery log */
+const tidy = list => Array.isArray(list) ? list.filter(e => e && typeof e.a === 'string' && E.parse(e.a) !== null).map(e => ({ a: e.a, note: String(e.note || ''), t: Number(e.t) || 0, p: /^[0-9a-f]{32}$/.test(e.p) ? e.p : '' })) : [];
+let log = tidy(load(LOG, []));
+const keep = () => { save(LOG, log); $('unsaved').hidden = saves; };
+function pin() {
+  const c = here(), i = log.findIndex(e => e.a === c.a);
+  if (i >= 0) return unpin(i);
+  setScanning(false);
+  log.unshift({ a: c.a, note: '', t: Date.now(), p: c.peaks || '' }); keep(); showLog(); showPin();
+  say('Pinned to your log.', 'Add a note', () => { const f = $('log').querySelector('input'); f.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); f.focus({ preventScroll: true }); });
+}
+function unpin(i) {
+  const [gone] = log.splice(i, 1); keep(); showLog(); showPin();
+  say('Removed from your log.', 'Undo', () => { log.splice(Math.min(i, log.length), 0, gone); keep(); showLog(); showPin(); });
+}
+function showPin() { const on = log.some(e => e.a === here()?.a); $('pin').setAttribute('aria-pressed', on); $('pin').lastElementChild.textContent = on ? 'Pinned' : 'Pin'; }
+const ICONS = '<svg viewBox="0 0 100 87" aria-hidden="true"><path class="hex" d="M28 7h44l21 36.5L72 80H28L7 43.5z"/><path class="tri" d="M39 24v39l32-19.500z"/><path class="two" d="M36 25h10v37H36zM54 25h10v37H54z"/></svg>';
+function showLog() {
+  const list = $('log'); list.textContent = '';
+  log.forEach((e, i) => {
+    const li = document.createElement('li'), go = document.createElement('button'), note = document.createElement('input'), more = document.createElement('div'), n = E.parse(e.a), p = E.place(n);
+    go.type = 'button'; go.className = 'go'; go.innerHTML = ICONS; go.dataset.a = e.a;
+    go.onclick = () => { if (here().a === e.a && playing) pause(); else { setScanning(false); if (here().a === e.a) play(); else goTo(n); } };
+    note.className = 'text'; note.value = e.note; note.placeholder = 'What did you hear?'; note.maxLength = 200; note.setAttribute('aria-label', 'What did you hear?'); note.id = 'note-' + e.t + '-' + i;
+    note.oninput = () => { e.note = note.value; keep(); };
+    more.className = 'more';
+    const ipa = document.createElement('p'), spot = document.createElement('p'), act = document.createElement('div'), cp = document.createElement('button'), rm = document.createElement('button');
+    ipa.className = 'ipa'; ipa.textContent = plain(E.open(n)); spot.className = 'spot';
+    const when = e.t ? new Date(e.t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    spot.textContent = `Page ${p.page}, volume ${p.volume}, shelf ${p.shelf}, wall ${p.wall}, hexagon ${p.hex.length > 18 ? p.hex.slice(0, 16) + '…' : p.hex}${when && '. ' + when}`;
+    act.className = 'do'; cp.type = rm.type = 'button'; cp.textContent = 'Copy address'; rm.textContent = 'Remove';
+    cp.onclick = () => copy(e.a, 'Address copied.'); rm.onclick = () => unpin(log.indexOf(e));
+    act.append(cp, rm); if (e.p) more.append(waveSvg(e.p)); more.append(ipa, spot, act); li.append(go, note, more); list.append(li);
+  });
+  $('empty').hidden = log.length > 0; $('copy-log').hidden = !log.length; showLogState();
+}
+function showLogState() { for (const b of document.querySelectorAll('#log .go')) { const on = playing && here()?.a === b.dataset.a; b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Pause' : 'Play this clip'); } }
+
+/* ---------------------------------------------------------------- finding a phrase */
+const TRIES = [['hello world', 'spoken'], ['hallelujah', 'sung'], ['who goes there?', 'whispered'], ['the library is unlimited', 'spoken'], ['row row row your boat', 'sung'], ['/ʃalom ʃalom/', 'spoken']];
+const any = a => a[Math.floor(Math.random() * a.length)];
+const way = () => document.querySelector('[name=way]:checked').value;
+function measure(text) { const words = E.read(text), s = E.compose(words); return { words, s, beats: s.morae ? s.morae.findIndex((_, i) => s.morae.slice(i).every(m => m[0] === 1)) : s.beats }; }
+function preview() {
+  const text = $('phrase').value.trim(), el = $('beats');
+  if (!text) { el.textContent = 'Phonetic spelling works too, between slashes.'; return null; }
+  const m = measure(text), n = m.beats < 0 ? 16 : m.beats;
+  el.textContent = !n ? 'There is nothing to pronounce in that. Try letters.' : m.s.morae ? `${plain(m.s)}. ${n} of 16 beats.` : `That takes ${n} beats and a clip holds 16. Try fewer words.`;
+  return m.s.morae && n ? m : null;
+}
+function findPhrase() {
+  const m = preview(); if (!m) { $('phrase').focus(); return; }
+  const how = way(), who = () => [Math.floor(Math.random() * 8), 1 + Math.floor(Math.random() * 6), how === 'whispered' ? 7 : any([0, 0, 1, 1, 2, 3, 4, 5, 6])];
+  const s = E.compose(m.words, how === 'sung' ? { tempo: any([1, 2, 3]), manner: any([9, 9, 10]), who: [who(), who()], tune: Math.random } : { tempo: any([2, 3, 3, 4]), manner: any([2, 3, 4, 5]), who: [who(), who()] });
+  const n = E.find(s), p = E.place(n);
+  setScanning(false); goTo(n);
+  $('beats').textContent = `Found on page ${p.page} of volume ${p.volume}, shelf ${p.shelf}, wall ${p.wall}, hexagon ${p.hex.slice(0, 12)}…`;
+}
+
+/* ---------------------------------------------------------------- controls */
+$('play').onclick = () => playing ? pause() : play();
+$('mouth').onclick = () => playing ? pause() : play();
+$('next').onclick = () => next();
+$('back').onclick = back;
+$('rewind').onclick = rewind;
+$('scan').onclick = scan;
+$('pin').onclick = pin;
+$('random').onclick = random;
+$('speed').oninput = e => setSpeed(STOPS[+e.target.value]);
+$('seek').oninput = e => seek(+e.target.value);
+$('syllables').onclick = e => { const k = e.target.dataset?.k; if (k === undefined || !clip) return; setScanning(false); pos = clip.marks.find(m => m.k === +k).a; wake(); setPlaying(true); sound(pos); animate(); };
+$('heard').onclick = e => { const b = e.target.closest('button'); if (b) { setScanning(false); visit(+b.dataset.i); } };
+$('copy').onclick = () => copy(here().a, 'Address copied.');
+$('link').onclick = () => copy(location.href.replace(/#.*/, '') + '#' + here().a, 'Link copied.');
+$('copy-log').onclick = () => copy(log.map(e => (e.note || plain(E.open(E.parse(e.a)))) + '\n' + e.a).join('\n\n'), 'Log copied.');
+$('visit').onsubmit = e => {
+  e.preventDefault();
+  const text = $('to').value.trim(), bare = text.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''), n = E.parse(text) ?? (/\d\s*-\s*\d/.test(text) || !bare ? null : E.parse(bare.slice(0, 80) + '-1-1-1-1'));
+  $('astray').hidden = n !== null;
+  if (n === null) { $('astray').textContent = text ? 'There is no such page. After the hexagon come wall 1 to 4, shelf 1 to 5, volume 1 to 32 and page 1 to 410.' : 'Type an address or a name first.'; $('to').focus(); return; }
+  setScanning(false); goTo(n);
+};
+$('find').onsubmit = e => { e.preventDefault(); findPhrase(); };
+$('phrase').oninput = preview;
+TRIES.forEach(([text, how]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (how !== 'spoken') { const s = document.createElement('small'); s.textContent = how; b.append(s); } b.onclick = () => { $('phrase').value = text; $('way-' + how).checked = true; findPhrase(); }; $('tries').append(b); });
+// A mouse click should not leave the button holding the space bar.
+document.addEventListener('click', e => { if (e.detail) e.target.closest?.('button')?.blur(); });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const el = document.activeElement, tag = el?.tagName, typing = tag === 'INPUT' && !/range|radio/.test(el.type) || tag === 'TEXTAREA';
+  if (typing) return;
+  const slide = tag === 'INPUT', k = e.key.toLowerCase();
+  if (k === ' ' && (tag === 'BUTTON' || tag === 'A' || el?.type === 'radio')) return;
+  if (slide && k.startsWith('arrow')) return;
+  const nudge = d => setSpeed(STOPS[clamp(STOPS.indexOf(speed) + d, 0, STOPS.length - 1)]);
+  const act = { ' ': () => playing ? pause() : play(), arrowleft: back, arrowright: () => next(), arrowup: () => nudge(1), arrowdown: () => nudge(-1), s: scan, p: pin, r: random }[k];
+  if (!act || e.repeat && !k.startsWith('arrow')) return;
+  e.preventDefault(); act();
+});
+addEventListener('storage', e => { if (e.key === LOG) { log = tidy(load(LOG, [])); showLog(); showPin(); } });
+const redress = () => { colours(); drawBars(); paint(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redress);
+const dressed = new MutationObserver(redress); dressed.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const sized = new ResizeObserver(() => { squeeze(); drawBars(); paint(); }); for (const id of ['mouth', 'strip', 'said']) sized.observe($(id));
+let framed = true; try { framed = window.top !== window; } catch {}
+$('link').hidden = framed || !/^http/.test(location.protocol);
+
+/* ---------------------------------------------------------------- begin */
+function begin(kept) {
+  kept = kept || {};
+  if (STOPS.includes(kept.speed)) speed = kept.speed;
+  if (typeof kept.phrase === 'string') $('phrase').value = kept.phrase;
+  if (typeof kept.to === 'string') $('to').value = kept.to;
+  if (['spoken', 'sung', 'whispered'].includes(kept.way)) $('way-' + kept.way).checked = true;
+  const first = [kept.a, location.hash.slice(1), last.a, DOOR].map(a => a ? E.parse(a) : null).find(n => n !== null);
+  colours(); showSpeed(); showCount(); showLog(); keep(); preview();
+  goTo(first, { play: false });
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ a: here()?.a, speed, phrase: $('phrase').value, to: $('to').value, way: way() }));
+if (hot?.ready) hot.ready(begin); else begin(hot?.data);
+}
+</script>
+</body>
+</html>
