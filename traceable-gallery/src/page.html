@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Traceable Gallery of Babel</title>
+<meta name="claude:search" content="An explorable archive of every possible small image, in the spirit of the Library of Babel and the Gallery of Babel. Each image from 16 to 128 pixels wide has one exact address. Turn the dials to walk from calm compositions to pure static, look up the address of an uploaded picture, a sketch or a word, let a background hunter search for interesting images, and save finds to an atlas. Dark observatory look around a large pixel canvas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<!-- build:head -->
+</head>
+<body>
+
+<svg hidden aria-hidden="true">
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M6 3 3 6l3 3M3.5 6H9a3.5 3.5 0 0 1 0 7H7"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 16 16"><path d="m10 3 3 3-3 3M12.5 6H7a3.5 3.5 0 0 0 0 7h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><path d="M3.5 7.5h9v6h-9zM5.5 7.5v-2a2.5 2.5 0 0 1 5 0v2"/></symbol>
+  <symbol id="i-open" viewBox="0 0 16 16"><path d="M3.5 7.5h9v6h-9zM5.5 7.5v-2a2.5 2.5 0 0 1 4.7-1.2"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 16 16"><path d="M2.5 2.5h11v11h-11z"/><path d="M5.5 5.5h.01M10.5 5.5h.01M8 8h.01M5.5 10.5h.01M10.5 10.5h.01" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.5 3.5L13 4.5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 16 16"><path d="M3 5.5h9M9.5 3 12 5.5 9.5 8M13 10.5H4M6.5 8 4 10.5 6.5 13"/></symbol>
+</svg>
+
+<claude-header id="top">
+  <h1>The Traceable Gallery of Babel</h1>
+  <p id="universe"></p>
+  <span class="gap"></span>
+  <button id="undo" class="bare icon" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg><use href="#i-undo"/></svg></button>
+  <button id="redo" class="bare icon" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg><use href="#i-redo"/></svg></button>
+  <button id="help" class="bare">How it works</button>
+</claude-header>
+
+<main id="main">
+
+  <!-- ======================= center: image and address ======================= -->
+  <section id="mid" aria-label="Image and address">
+
+    <div class="bar" id="viewbar">
+      <button id="grid" aria-pressed="false" title="Show the cells of the selected scale (G)">Grid</button>
+      <div class="seg" id="sampling" role="radiogroup" aria-label="How pixels are enlarged"></div>
+      <div class="join" role="group" aria-label="Zoom">
+        <button id="zoomout" class="icon" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+        <button id="zoomfit" class="num" title="Back to the whole image">1×</button>
+        <button id="zoomin" class="icon" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+      </div>
+      <span class="gap"></span>
+      <div class="row">
+        <label class="inline" for="pngscale">PNG at</label>
+        <select id="pngscale"></select>
+        <button id="png">Export PNG</button>
+      </div>
+    </div>
+
+    <div id="stage">
+      <div id="plate">
+        <canvas id="view" role="img" aria-label="The current image"></canvas>
+        <canvas id="over" tabindex="0" aria-label="Image grid. Arrow keys move the probe from pixel to pixel."></canvas>
+      </div>
+
+      <p id="probe" aria-live="off"></p>
+
+      <div class="bar" id="walk" role="group" aria-label="Walk">
+        <div class="join" role="group" aria-label="Step">
+          <button id="minus" class="num" title="Previous address on the selected scale (−)">−1</button>
+          <output id="stepat" class="num">L3</output>
+          <button id="plus" class="num" title="Next address on the selected scale (+)">+1</button>
+        </div>
+        <button id="nudge" title="A small random change within the budgets (N)">Nudge</button>
+        <button id="jump" title="A random address within the budgets (J)">Jump</button>
+        <button id="drift" aria-pressed="false" title="Keep nudging (D)">Drift</button>
+        <div class="dial slim"><label for="speed">Speed</label><input type="range" id="speed" min="1" max="8" value="5"></div>
+      </div>
+
+      <div id="bench">
+        <div class="tabs" role="tablist" aria-label="Beside the image">
+          <button id="tab-tree" role="tab" aria-controls="tree" aria-selected="true">Branches</button>
+          <button id="tab-sketch" role="tab" aria-controls="sketch" aria-selected="false" tabindex="-1">Sketch</button>
+        </div>
+
+        <div id="tree" role="tabpanel" aria-labelledby="tab-tree">
+          <div id="path" role="group" aria-label="The same address, cut off at each scale"></div>
+          <div class="row">
+            <button id="parent" title="Zero the finest scale in use">Parent</button>
+            <span class="gap"></span>
+            <label class="inline" for="branch">Branch at</label>
+            <select id="branch"></select>
+          </div>
+          <div id="kids"></div>
+          <div class="row">
+            <div class="join" role="group" aria-label="More children">
+              <button id="kidsprev" class="icon" aria-label="Previous set"><svg><use href="#i-prev"/></svg></button>
+              <output id="kidspage" class="num">Set 1</output>
+              <button id="kidsnext" class="icon" aria-label="Next set"><svg><use href="#i-next"/></svg></button>
+            </div>
+            <span class="gap"></span>
+            <div class="seg" id="kidsize" role="radiogroup" aria-label="Number of children"></div>
+          </div>
+          <p class="note" id="treenote"></p>
+        </div>
+
+        <div id="sketch" role="tabpanel" aria-labelledby="tab-sketch" hidden>
+          <div id="tools" role="radiogroup" aria-label="Tool"></div>
+          <div class="row">
+            <input type="color" id="ink" aria-label="Color" title="Color">
+            <button id="swapink" class="icon" aria-label="Swap the two colors"><svg><use href="#i-swap"/></svg></button>
+            <input type="color" id="ground" aria-label="Second color, for ramps and blank canvases" title="Second color: end of a ramp, ground of a blank canvas">
+            <div id="swatches" role="group" aria-label="Colors in this image"></div>
+          </div>
+          <div class="dial"><label for="brush">Size</label><input type="range" id="brush" min="1" max="16" value="3"><output id="brush-v" class="num"></output></div>
+          <label class="check"><input type="checkbox" id="solid" checked> Solid shapes</label>
+          <label class="check"><input type="checkbox" id="autohold" checked> Hold what I paint</label>
+          <div class="row">
+            <span id="heldnote" class="note"></span>
+            <span class="gap"></span>
+            <button id="holdflip" class="small">Invert</button>
+            <button id="holdclear" class="small">Release all</button>
+          </div>
+          <button id="locate" class="main">Locate exact address</button>
+          <button id="explore">Explore masked neighborhood</button>
+          <button id="blank">Blank canvas</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="address" aria-labelledby="address-h">
+      <div class="bar">
+        <h2 id="address-h">Address</h2>
+        <span class="gap"></span>
+        <button id="copy">Copy</button>
+        <button id="copylink">Copy link</button>
+        <button id="goto" title="Open any address you paste">Jump to address</button>
+        <button id="save">Save to Atlas</button>
+        <button id="verify" class="main">Verify bijection</button>
+      </div>
+      <div class="coord" id="c-structured">
+        <h3>Structured coordinate</h3><p class="note" id="s-note"></p>
+        <button id="expand" class="small" aria-expanded="false" aria-controls="scales">Show all</button>
+        <div id="scales"></div>
+      </div>
+      <div class="coord" id="c-compressed">
+        <h3>Compressed Address View</h3><p class="note" id="z-note"></p>
+        <button id="copyz" class="small">Copy</button>
+        <code id="z-text"></code>
+      </div>
+      <div class="coord" id="c-classic">
+        <h3>Classic Babel coordinate</h3><p class="note" id="k-note"></p>
+        <button id="copyk" class="small">Copy</button>
+        <code id="k-text"></code>
+      </div>
+      <div id="worlds">
+        <table>
+          <thead><tr><th scope="col">Entropy</th><th scope="col">Structured</th><th scope="col">Classic</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">of the image, bits per pixel</th><td id="w-is"></td><td id="w-ic"></td></tr>
+            <tr><th scope="row">of the address, bits per character (6 at most)</th><td id="w-as"></td><td id="w-ac"></td></tr>
+          </tbody>
+        </table>
+        <div>
+          <button id="swap">Read this same text in the other world</button>
+          <p class="note" id="swapnote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" aria-labelledby="proof-h" hidden>
+      <div class="bar"><h2 id="proof-h">Bijection self-test</h2><span class="gap"></span><button id="proofclose" class="bare icon" aria-label="Close the self-test"><svg><use href="#i-close"/></svg></button></div>
+      <p id="verdict" role="status"></p>
+      <div class="scroll"><table id="trips">
+        <caption>Image → address → image. Each figure is the number of pixels that came back different.</caption>
+        <thead><tr><th scope="col">Image</th><th scope="col">Structured</th><th scope="col">Classic</th><th scope="col">Address text</th><th scope="col">Compressed</th><th scope="col">Time</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <dl id="checks"></dl>
+    </section>
+  </section>
+
+  <div id="side">
+  <!-- ======================= left: where to walk ======================= -->
+  <section id="left" aria-label="Controls">
+
+    <details open id="p-archive">
+      <summary>Archive</summary>
+      <div class="body">
+        <div class="pair"><span id="l-size">Grid</span><div class="seg wide" id="size" role="radiogroup" aria-labelledby="l-size"></div></div>
+        <div class="pair"><span id="l-bits">Depth</span><div class="seg wide" id="bits" role="radiogroup" aria-labelledby="l-bits"></div></div>
+        <div class="pair top"><span id="l-pred">Predictor</span><div id="predictor" role="radiogroup" aria-labelledby="l-pred"></div></div>
+        <div class="pair"><span id="l-keep">Keep the</span><div class="seg wide" id="keep" role="radiogroup" aria-labelledby="l-keep" title="What stays the same when you change the predictor"></div></div>
+        <p class="note" id="prednote"></p>
+      </div>
+    </details>
+
+    <details open id="p-world">
+      <summary>Topology</summary>
+      <div class="body">
+        <div class="seg wide" id="world" role="radiogroup" aria-label="Topology"></div>
+        <p class="note" id="worldnote"></p>
+      </div>
+    </details>
+
+    <details open id="p-scales">
+      <summary>Scales</summary>
+      <div class="body">
+        <div class="dial"><label for="ceiling">Detail ceiling</label><input type="range" id="ceiling" min="0" max="6" value="6"><output id="ceiling-v" class="num"></output></div>
+        <p class="note" id="ceilingnote"></p>
+        <div id="levels">
+          <div class="level head" aria-hidden="true"><span>Scale</span><span>Budget</span><span></span><span>In use</span><span></span><span></span></div>
+        </div>
+      </div>
+    </details>
+
+    <details open id="p-dials">
+      <summary>Entropy dials</summary>
+      <div class="body">
+        <div class="chips" id="presets" role="group" aria-label="Presets"></div>
+        <div class="dial" title="Share of cells that leave their prediction. Finer scales are always sparser."><label for="density">Density</label><input type="range" id="density" min="0" max="100"><output id="density-v" class="num"></output></div>
+        <div class="dial" title="How often red, green and blue deviate separately instead of together"><label for="freedom">Color freedom</label><input type="range" id="freedom" min="0" max="100"><output id="freedom-v" class="num"></output></div>
+        <div class="dial" title="Off: every block is drawn freely. Otherwise each scale repeats this many blocks."><label for="motifs">Repeat motifs</label><input type="range" id="motifs" min="0" max="8"><output id="motifs-v" class="num"></output></div>
+        <p class="note" id="stratum"></p>
+      </div>
+    </details>
+
+    <details open id="p-hunter">
+      <summary>Signal hunter <span id="huntdot" class="dot" hidden></span></summary>
+      <div class="body">
+        <div id="huntmode" class="options" role="radiogroup" aria-label="Where to look"></div>
+        <div id="weights" role="group" aria-label="What counts as a signal"></div>
+        <div class="row" id="targetrow">
+          <canvas id="targetpic" class="thumb" width="1" height="1" hidden></canvas>
+          <span class="note" id="targetnote"></span><span class="gap"></span>
+          <button id="targetset" class="small">Use image</button><button id="targetclear" class="small" hidden>Clear</button>
+        </div>
+        <label class="check"><input type="checkbox" id="breed" checked> Breed from the best hits</label>
+        <div class="row"><button id="hunt" class="main">Start hunting</button><button id="huntnew" hidden>Start over</button></div>
+        <dl class="facts" id="huntfacts">
+          <div><dt>Rate</dt><dd id="h-rate">Not running</dd></div>
+          <div><dt>Examined</dt><dd id="h-count">0</dd></div>
+          <div><dt>Share of archive</dt><dd id="h-share">0</dd></div>
+          <div><dt>To see it all</dt><dd id="h-time"></dd></div>
+        </dl>
+      </div>
+    </details>
+  </section>
+
+  <!-- ======================= right: what we know ======================= -->
+  <section id="right" aria-label="Inspector and collections">
+
+    <details open id="p-inspect">
+      <summary>Inspector</summary>
+      <div class="body">
+        <dl class="facts">
+          <div><dt>Resolution</dt><dd id="f-size"></dd></div>
+          <div><dt>Color depth</dt><dd id="f-depth"></dd></div>
+          <div><dt>Archive size</dt><dd id="f-archive"></dd></div>
+          <div><dt>Shannon entropy</dt><dd id="f-entropy"></dd></div>
+          <div><dt>Colors in use</dt><dd id="f-colors"></dd></div>
+          <div><dt>Deflate</dt><dd id="f-deflate"></dd></div>
+          <div><dt>Coded address</dt><dd id="f-coded"></dd></div>
+          <div><dt>This short or shorter</dt><dd id="f-rare"></dd></div>
+          <div><dt>Round trip</dt><dd id="f-trip"></dd></div>
+        </dl>
+        <table id="energy">
+          <caption>Information at each scale</caption>
+          <thead><tr><th scope="col">Scale</th><th scope="col"><span class="sr">Share</span></th><th scope="col">Bits</th><th scope="col">Deviating</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+    <details open id="p-seed">
+      <summary>Start from your own</summary>
+      <div class="body">
+        <div class="seg wide" id="seedkind" role="radiogroup" aria-label="Kind of start"></div>
+        <div id="seed-upload">
+          <input type="file" id="file" accept="image/*" class="sr">
+          <label class="dropzone" for="file"><strong>Choose an image</strong><span>or drop or paste one anywhere on the page</span></label>
+          <div class="pair"><span id="l-fit">Shape</span><div class="seg wide" id="fit" role="radiogroup" aria-labelledby="l-fit"></div></div>
+          <div id="uploaded" hidden>
+            <canvas id="origin" class="thumb" width="1" height="1"></canvas>
+            <p class="note" id="uploadnote"></p>
+          </div>
+          <button id="lookalikes" hidden>Hunt for lookalikes</button>
+        </div>
+        <div id="seed-text" hidden>
+          <input type="text" id="words" maxlength="40" placeholder="Type a word or a symbol" aria-label="Text to stamp" autocomplete="off" spellcheck="false">
+          <div class="pair"><span id="l-face">Letters</span><div class="seg wide" id="face" role="radiogroup" aria-labelledby="l-face"></div></div>
+          <div class="pair"><span>Colors</span><div class="row">
+            <input type="color" id="ink2" aria-label="Letter color" title="Letter color">
+            <input type="color" id="ground2" aria-label="Ground color" title="Ground color">
+            <label class="check"><input type="checkbox" id="clearground" checked> Plain ground</label>
+          </div></div>
+          <label class="check"><input type="checkbox" id="holdglyph"> Hold the letters still</label>
+          <div class="row"><button id="stamp" class="main">Stamp</button><button id="outward">Walk outward</button></div>
+        </div>
+      </div>
+    </details>
+
+    <details open id="p-film">
+      <summary>Discoveries <span id="filmcount" class="num"></span></summary>
+      <div class="body">
+        <p class="note" id="filmnote"><b>E</b>&nbsp;entropy, bits per pixel. <b>S</b>&nbsp;symmetry. <b>C</b>&nbsp;coherence. <b>R</b>&nbsp;compression ratio.</p>
+        <div id="film"></div>
+      </div>
+    </details>
+
+    <details open id="p-atlas">
+      <summary>Atlas <span id="atlascount" class="num"></span></summary>
+      <div class="body">
+        <div class="row">
+          <input type="search" id="search" placeholder="Search titles and notes" aria-label="Search the Atlas" autocomplete="off">
+        </div>
+        <div id="atlas"></div>
+        <div class="row">
+          <button id="export" class="small">Export JSON</button>
+          <input type="file" id="import" accept="application/json,.json" class="sr">
+          <label class="small btn" for="import">Import JSON</label>
+        </div>
+        <p class="note" id="atlasnote"></p>
+      </div>
+    </details>
+  </section>
+  </div>
+</main>
+
+<dialog id="d-goto" aria-labelledby="goto-h">
+  <form method="dialog">
+    <h2 id="goto-h">Jump to an address</h2>
+    <p class="note">Paste a structured, compressed or classic address, or a gallery link. The grid, depth and predictor are read from it.</p>
+    <textarea id="goto-text" rows="7" spellcheck="false" autocomplete="off" aria-label="Address"></textarea>
+    <p id="goto-error" class="bad" role="alert"></p>
+    <div class="row"><span class="gap"></span><button type="button" data-close>Cancel</button><button id="goto-go" class="main" value="go">Open</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-save" aria-labelledby="save-h">
+  <form method="dialog">
+    <h2 id="save-h">Save to Atlas</h2>
+    <label for="save-title">Title</label><input type="text" id="save-title" maxlength="120" autocomplete="off">
+    <label for="save-notes">Notes</label><textarea id="save-notes" rows="4" maxlength="2000"></textarea>
+    <p class="note" id="save-what"></p>
+    <div class="row"><span class="gap"></span><button type="button" data-close>Cancel</button><button id="save-go" class="main" value="go">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-file" aria-labelledby="file-h">
+  <form method="dialog">
+    <h2 id="file-h"></h2>
+    <p class="note" id="file-note"></p>
+    <img id="file-img" alt="" hidden>
+    <textarea id="file-text" rows="10" readonly spellcheck="false" aria-label="File contents" hidden></textarea>
+    <div class="row"><span class="gap"></span><button class="main" value="close">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-help" aria-labelledby="help-h">
+  <form method="dialog"><button class="bare icon" id="help-x" aria-label="Close"><svg><use href="#i-close"/></svg></button></form>
+  <h2 id="help-h">How it works</h2>
+  <p>An image here is a list of numbers, three for each pixel. An address is a list of the same length. Each number in the address says how far one pixel is from a guess, and the guess is made from pixels that are already drawn.</p>
+
+  <div id="ruler">
+    <div class="dial"><label for="guess">If the guess is</label><input type="range" id="guess" min="0" max="15" value="5"><output id="guess-v" class="num"></output></div>
+    <div id="guessrow"></div>
+    <p class="note">The digit under each shade is its distance from the guess, counted outward. Move the guess: every shade keeps a digit of its own. That is the whole trick.</p>
+  </div>
+
+  <h3>One address, one image</h3>
+  <p>No two shades share a digit, so no two images share an address, and every image has one. Nothing is stored, hashed or rounded. You can run the same test the app runs on itself with <b>Verify bijection</b>.</p>
+
+  <h3>Coarse scales first</h3>
+  <p>Scale L0 colors the whole grid from one pixel. Each later scale splits every cell into four. The top left one keeps its color and the other three get digits. A scale left at zero adds nothing, so calm images have addresses that are mostly zeros, and those compress to a few characters.</p>
+
+  <h3>Where the static went</h3>
+  <p>Nowhere. Open every budget, or switch to Chaos, and you are back in it. Almost every image in this archive is static, as in the original Gallery of Babel. The difference is the order of the shelves: here the images with visible structure sit together, next to others like them.</p>
+
+  <h3>Classic chaos</h3>
+  <p>The same images, shelved by a six-round Feistel permutation. Neighboring addresses open unrelated images, and no address is shorter than another. Every image on screen has an address in both worlds.</p>
+
+  <h3>What a short address means</h3>
+  <p>There are far fewer short texts than images. So short addresses are rare by simple counting, and no scheme can give one to every image. The Inspector shows the limit for the image on screen.</p>
+
+  <h3>Keys</h3>
+  <dl class="facts" id="keys"></dl>
+</dialog>
+
+<div id="drop" hidden><p>Drop the image to find its address</p></div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status"></div>
+
+<!-- build:scripts -->
+</body>
+</html>

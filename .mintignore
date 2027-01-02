@@ -5,3 +5,6 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# The Traceable Gallery of Babel is a page of its own, not part of the docs
+traceable-gallery/
